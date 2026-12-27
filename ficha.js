@@ -24,7 +24,7 @@ import {
 } from "./abas/receitas.js";
 import { renderizarDeterminacoes, configurarRolagemDeterminacoes } from "./abas/determinacoes.js";
 import { renderizarPericias, configurarBuscaPericia, configurarModalSelecionarAlvo, prepararModalPericia } from "./abas/pericias.js";
-import { renderizarInventario, criarLiItem, fecharCaixaDepositarDinheiroItem, configurarDarItem, configurarSolicitarItem, resolverAtaque, salvarItemDoModal, atualizarCamposPorTag } from "./abas/inventario.js?v=20261210e-log";
+import { renderizarInventario, criarLiItem, fecharCaixaDepositarDinheiroItem, configurarDarItem, configurarSolicitarItem, resolverAtaque, salvarItemDoModal, atualizarCamposPorTag } from "./abas/inventario.js?v=20261227a-livre";
 import { renderizarVeiculos, configurarFatorPrecoMateriaisVeiculo } from "./abas/veiculos.js";
 import { renderizarDarknetENotas, configurarFatorPrecoDarknet } from "./abas/darknet.js";
 import { renderizarCenarios, configurarCenarios, configurarPerseguicaoAtiva, fecharCaixaPegarDinheiroCenario, montarGerenciadorCenario } from "./abas/cenario.js";

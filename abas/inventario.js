@@ -996,7 +996,10 @@ export function criarLiItem(id, it, { categorias, modificadoresPlanos, nivel }) 
                 return;
             }
         }
-        if (estado.isMestre) {
+        // Mestre aplica direto; jogador também, se o Mestre liberou "mover item
+        // sem aprovação" nesta mesa (fica só no Registro).
+        const aplicarDireto = estado.isMestre || await lerMoverItemLivre().catch(() => false);
+        if (aplicarDireto) {
             const dados = { dentroDe: novoContainerId || null, compartimentoId: novoContainerId ? novoCompartimentoId : null };
             // Guardar move o item junto pra categoria do recipiente;
             // tirar mantém a categoria atual dele (fica onde estava).
@@ -1052,7 +1055,10 @@ export function criarLiItem(id, it, { categorias, modificadoresPlanos, nivel }) 
         e.stopPropagation();
         const novaCategoria = e.target.value;
         if (!novaCategoria) return;
-        if (estado.isMestre) {
+        // Mestre aplica direto; jogador também, se o Mestre liberou "mover item
+        // sem aprovação" nesta mesa (fica só no Registro).
+        const aplicarDireto = estado.isMestre || await lerMoverItemLivre().catch(() => false);
+        if (aplicarDireto) {
             const dados = { categoria: novaCategoria };
             // Sai de "levando consigo" desequipa automaticamente — vale
             // tanto pra item comum/arma quanto pra container (mochila
