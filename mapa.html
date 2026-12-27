@@ -559,6 +559,16 @@
     import { db } from "./firebase-config.js?v=20261210d-auth";
     import { ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
     import { obterMesaIdAtual, caminhoMesa } from "./mesa.js";
+
+    // O firebase-config.js agora espera o login ser restaurado antes de
+    // liberar este script (await no topo do módulo). Por isso ele pode rodar
+    // DEPOIS do evento DOMContentLoaded — e aí um addEventListener nele nunca
+    // dispararia (era o que deixava o mapa em branco). Esta função roda na
+    // hora se a página já terminou de carregar.
+    function quandoPronto(fn) {
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+        else fn();
+    }
     // ===================================================================
     // Mapa por mesa: cada mesa (cada Mestre, ver auth.js do site
     // principal) tem seu PRÓPRIO conjunto de marcações, sincronizadas em
@@ -593,7 +603,7 @@
     // e não perder nada (ver prepararDadosDaMesa).
     const CHAVE_POIS_LOCAL_ANTIGA = `rpg_pois_${MESA_ID || "sem-mesa"}`;
     const CHAVE_LINHAS_LOCAL_ANTIGA = `rpg_linhas_ambiente_${MESA_ID || "sem-mesa"}`;
-    document.addEventListener("DOMContentLoaded", () => {
+    quandoPronto(() => {
         const label = document.getElementById("mesaAtualLabel");
         if (label) label.innerText = MESA_ID || "nenhuma (sessão não encontrada)";
     });
@@ -1363,7 +1373,7 @@
         }));
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
+    quandoPronto(() => {
         const imgTemp = new Image();
         imgTemp.onload = function() { console.log("IMAGEM CARREGOU"); iniciarMapa(this); };
         imgTemp.onerror = function() { console.log("ERRO CRÍTICO ALVO: Não foi possível carregar a imagem do mapa."); };
