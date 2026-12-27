@@ -2,7 +2,9 @@
 // CHUVA DE NEON — Ficha (orquestração principal)
 // =====================================================================
 
-import { db } from "./firebase-config.js?v=20260916-bfcachefix";
+import { db, auth } from "./firebase-config.js?v=20261210d-auth";
+import { signOut } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+import { iniciarObservadorLog } from "./log-ficha.js?v=20261210e-log";
 import { ref, set, get, update, remove, onValue, off } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 import { caminhoMesa } from "./mesa.js";
 import { estado, definirLimpezaPainelMestre } from "./estado.js";
@@ -22,14 +24,14 @@ import {
 } from "./abas/receitas.js";
 import { renderizarDeterminacoes, configurarRolagemDeterminacoes } from "./abas/determinacoes.js";
 import { renderizarPericias, configurarBuscaPericia, configurarModalSelecionarAlvo, prepararModalPericia } from "./abas/pericias.js";
-import { renderizarInventario, criarLiItem, fecharCaixaDepositarDinheiroItem, configurarDarItem, configurarSolicitarItem, resolverAtaque, salvarItemDoModal, atualizarCamposPorTag } from "./abas/inventario.js?v=20260926c-popupdireto";
+import { renderizarInventario, criarLiItem, fecharCaixaDepositarDinheiroItem, configurarDarItem, configurarSolicitarItem, resolverAtaque, salvarItemDoModal, atualizarCamposPorTag } from "./abas/inventario.js?v=20261210e-log";
 import { renderizarVeiculos, configurarFatorPrecoMateriaisVeiculo } from "./abas/veiculos.js";
 import { renderizarDarknetENotas, configurarFatorPrecoDarknet } from "./abas/darknet.js";
 import { renderizarCenarios, configurarCenarios, configurarPerseguicaoAtiva, fecharCaixaPegarDinheiroCenario, montarGerenciadorCenario } from "./abas/cenario.js";
 import { renderizarLojas, configurarLojas } from "./abas/lojas.js";
 import { renderizarCombate, renderizarManobrasCombate, configurarCombateAtivo, configurarAvisoTorniquete, renderizarAlertaIniciativaCombate, montarPainelIniciativaJogador, montarGerenciadorCombate } from "./abas/combate.js";
-import { configurarAcoesPendentes, montarPainelAcoesPendentes, renderizarReacaoPendente, abrirAcaoMestre } from "./mestre/acoes-pendentes.js";
-import { configurarPainelMestre, montarPainelXpMultiplo, montarPainelCondicaoMestre, configurarGodmode } from "./mestre/painel-mestre.js";
+import { configurarAcoesPendentes, montarPainelAcoesPendentes, renderizarReacaoPendente, abrirAcaoMestre } from "./mestre/acoes-pendentes.js?v=20261210e-log";
+import { configurarPainelMestre, montarPainelXpMultiplo, montarPainelCondicaoMestre, configurarGodmode } from "./mestre/painel-mestre.js?v=20261210e-log";
 import { montarPainelNpcs, montarFormularioNpcDetalhado } from "./mestre/npcs.js";
 import { configurarCalendario, configurarRegistroSessoes, configurarLogDados } from "./mestre/calendario.js";
 import {
@@ -56,7 +58,7 @@ import {
 } from "./calendario.js";
 import {
     PADROES_DE_VIDA, custoSemanalTotal, ouvirTodasAsFichas, darXp, ouvirXpHistorico, ouvirFatorPrecoDarknet, aplicarDano, causarDanoVeiculo, testarSangramentoProfundo, ouvirNpcs, criarAcaoPendente, confirmarAcaoPendente, iniciarIniciativaCombate, avancarTurnoCombate, consumirAcaoCombate, consumirAcaoExtraCQC, participantesElegiveisCQCIniciativa, adicionarEsquivaExtra, consumirContraAtaquePendente, definirAgarrado, definirDerrubado, levantarDerrubado, definirImobilizado, soltarImobilizado, marcarDispararAvancarUsado, definirAlcanceLimitado, soltarAlcanceLimitado, definirDesacordado, definirOssosQuebrados, aplicarSangramento, aplicarInfeccao, reverterComaGodmode, acordarDesmaioGodmode, adicionarItemCenario, adicionarVeiculoCenario, editarVeiculoCenario, aparecerVeiculoNoCenario, removerVeiculoDoCenario, adicionarExplosivoCenario, adicionarQuimicoCenario, liberarQuimicoCenario, curarAlvo, aplicarDanoContinuoQuimico, aplicarPenalidadeTemporizada, aplicarDesmaioTemporizado, aplicarTesteAtrasado, aplicarPerdaAcaoTemporizada, registrarPontosPerseguicao, registrarTentativaRotaFugaPerseguicao, dispararFlashbang, ouvirFlashbang
-} from "./mestre.js?v=20260830-npcnivelpv";
+} from "./mestre.js?v=20261210e-log";
 import {
     criarFerida, ouvirFeridas, tratarFerida, removerFerida, aplicarTickSangramento
 } from "./saude.js";
@@ -90,8 +92,31 @@ if (!estado.sessao) {
     throw new Error("Sem sessão válida — redirecionando para o login."); // interrompe a execução do módulo
 }
 
+// O localStorage é só um cache da tela — quem manda é o login do Firebase.
+// Sem login válido (ou de outra pessoa), volta pro login. E, logo abaixo,
+// o papel/mesa gravados no servidor (`usuarios/{uid}`) são conferidos: se o
+// localStorage foi mexido à mão (ex.: role "mestre" pelo console), a sessão
+// é descartada. As Regras do banco barram o acesso de qualquer jeito.
+if (!auth.currentUser || (estado.sessao.uid && estado.sessao.uid !== auth.currentUser.uid)) {
+    localStorage.removeItem("cdn_session");
+    window.location.href = "index.html";
+    throw new Error("Sem login válido — redirecionando para o login.");
+}
+get(ref(db, `usuarios/${auth.currentUser.uid}`)).then((snapUsuario) => {
+    const u = snapUsuario.val();
+    if (!u || u.role !== estado.sessao.role || u.mesaId !== estado.sessao.mesaId) {
+        localStorage.removeItem("cdn_session");
+        window.location.href = "index.html";
+    }
+}).catch((err) => console.warn("Não consegui conferir a sessão no servidor:", err));
+
 estado.isMestre = estado.sessao.role === "mestre";
 estado.fichaAtualId = estado.isMestre ? "" : estado.sessao.idLimpo;
+// Registro de alterações das fichas (ver log-ficha.js): só o site do
+// Mestre observa, e enquanto a página dele estiver aberta.
+if (estado.isMestre) {
+    try { iniciarObservadorLog(estado.sessao.mesaId); } catch (e) { console.warn("Registro indisponível:", e); }
+}
 
 // Campos que só o Mestre pode editar diretamente na ficha de um jogador.
 // Saldos (dinheiro) não entram mais aqui — viraram uma lista dinâmica
@@ -643,6 +668,7 @@ export const el = {
     chkUsaEsteroides: document.getElementById("chk-usa-esteroides"),
     linhaEsteroides: document.getElementById("linha-esteroides"),
     chkGodmodeIgnorarSaude: document.getElementById("chk-godmode-ignorar-saude"),
+    chkMoverItemLivre: document.getElementById("chk-mover-item-livre"),
     inputFatorPrecoMateriaisVeiculo: document.getElementById("input-fator-preco-materiais-veiculo"),
     inputFatorPrecoDarknet: document.getElementById("input-fator-preco-darknet"),
     modalCustoVida: document.getElementById("modal-custo-vida"),
@@ -744,8 +770,9 @@ async function init() {
         if (estado.isMestre) el.btnMestreAplicarFerida.addEventListener("click", abrirModalMestreAplicarFerida);
     }
 
-    el.btnLogout.addEventListener("click", () => {
+    el.btnLogout.addEventListener("click", async () => {
         localStorage.removeItem("cdn_session");
+        try { await signOut(auth); } catch (e) { console.warn(e); }
         window.location.href = "index.html";
     });
 
@@ -2831,6 +2858,85 @@ export async function desanexarAcessorioArma(armaId, armaItem, acessorioId) {
 }
 
 // ---------------------------------------------------------------------
+// Módulo de detonação acoplado ao explosivo (manual pg. 80: "são acoplados
+// ao item explosivo ... Não é necessário nenhum teste para juntar os
+// itens"). Mesmo padrão dos acessórios de arma acima: o módulo é um item
+// com tag "modulo_detonacao" e o explosivo guarda só o id dele em
+// arma.moduloItemId. Enquanto estiver acoplado, o módulo some da lista do
+// inventário (ver moduloEstaAcoplado); desacoplar devolve ele solto.
+// Sem aprovação do Mestre e sem teste (regra do manual). Um módulo por
+// explosivo. Ao ARMAR o explosivo, o módulo vai junto (é consumido com
+// ele — ver abrirModalArmarExplosivo).
+// ---------------------------------------------------------------------
+function normalizarNomeModulo(txt) {
+    return String(txt || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+export function moduloEstaAcoplado(fichaAtual, moduloId) {
+    if (!moduloId) return false;
+    return Object.values(fichaAtual.inventario || {})
+        .some(it => ehExplosivo(it.tag) && it.arma && it.arma.moduloItemId === moduloId);
+}
+
+// Módulos soltos no inventário (ainda não acoplados em nenhum explosivo).
+export function listaModulosInventario(fichaAtual) {
+    return Object.entries(fichaAtual.inventario || {})
+        .filter(([id, it]) => it.tag === "modulo_detonacao" && !it.dentroDe && !moduloEstaAcoplado(fichaAtual, id))
+        .map(([id, it]) => ({ id, ...it }));
+}
+
+// Módulo acoplado num explosivo específico ({ id, item }) ou null.
+// Ignora id órfão (item apagado depois de acoplado).
+export function moduloAcopladoDe(fichaAtual, explosivoItem) {
+    const id = explosivoItem && explosivoItem.arma && explosivoItem.arma.moduloItemId;
+    if (!id) return null;
+    const item = fichaAtual.inventario?.[id];
+    return item ? { id, item } : null;
+}
+
+// Módulo que vale na hora de armar: primeiro o item acoplado; se não
+// houver, cai no campo antigo "Módulo de detonação" da edição do item.
+// Se o item acoplado não bater com nenhum módulo do manual pelo nome, usa
+// a descrição do próprio item como efeito.
+export function moduloEfetivoDoExplosivo(fichaAtual, explosivoItem) {
+    const acoplado = moduloAcopladoDe(fichaAtual, explosivoItem);
+    if (acoplado) {
+        const nomeNorm = normalizarNomeModulo(acoplado.item.nome);
+        const doManual = MODULOS_DETONACAO.find(m => normalizarNomeModulo(m.nome) === nomeNorm);
+        return {
+            nome: acoplado.item.nome,
+            efeito: doManual ? doManual.efeito : (acoplado.item.descricao || "")
+        };
+    }
+    const nomeLegado = explosivoItem && explosivoItem.arma && explosivoItem.arma.moduloDetonacao;
+    return MODULOS_DETONACAO.find(m => m.nome === nomeLegado) || null;
+}
+
+export async function acoplarModuloExplosivo(explosivoId, explosivoItem, moduloId) {
+    if (!ehExplosivo(explosivoItem.tag)) { toast("Só dá pra acoplar módulo em explosivo.", "erro"); return; }
+    if (explosivoItem.categoria !== "levando") { toast("O explosivo precisa estar em \"Levando consigo\".", "erro"); return; }
+    const modulo = estado.fichaAtual.inventario?.[moduloId];
+    if (!modulo || modulo.tag !== "modulo_detonacao") { toast("Item inválido pra acoplar como módulo.", "erro"); return; }
+    if (moduloEstaAcoplado(estado.fichaAtual, moduloId)) { toast("Este módulo já está acoplado em outro explosivo.", "erro"); return; }
+    if (moduloAcopladoDe(estado.fichaAtual, explosivoItem)) {
+        toast(`"${explosivoItem.nome}" já tem um módulo acoplado — desacople antes de trocar.`, "erro");
+        return;
+    }
+    const armaAtualizada = { ...(explosivoItem.arma || {}), moduloItemId: moduloId };
+    estado.fichaAtual.inventario[explosivoId] = { ...explosivoItem, arma: armaAtualizada };
+    await update(ref(db, `${caminhoBase()}/inventario/${explosivoId}/arma`), armaAtualizada);
+    toast(`${modulo.nome} acoplado em ${explosivoItem.nome}.`);
+}
+
+export async function desacoplarModuloExplosivo(explosivoId, explosivoItem) {
+    const acoplado = moduloAcopladoDe(estado.fichaAtual, explosivoItem);
+    const armaAtualizada = { ...(explosivoItem.arma || {}), moduloItemId: null };
+    estado.fichaAtual.inventario[explosivoId] = { ...explosivoItem, arma: armaAtualizada };
+    await update(ref(db, `${caminhoBase()}/inventario/${explosivoId}/arma`), armaAtualizada);
+    toast(`${acoplado ? acoplado.item.nome : "Módulo"} desacoplado de ${explosivoItem.nome} e devolvido ao inventário.`);
+}
+
+// ---------------------------------------------------------------------
 // "Colocar bala na agulha": carrega 1 projétil direto na câmara de uma
 // arma com Capacidade +1, gastando 1 unidade do estoque de munição
 // compatível em "Levando consigo" (mesma fonte que descontarProjetilDireto-
@@ -3431,7 +3537,7 @@ function abrirModalArmarExplosivo(it, modificadoresPlanos) {
         document.body.appendChild(modal);
     }
     const cfg = it.arma || {};
-    const modulo = MODULOS_DETONACAO.find(m => m.nome === cfg.moduloDetonacao);
+    const modulo = moduloEfetivoDoExplosivo(estado.fichaAtual, it);
     const nomePericia = it.periciaUso || "Explosivos";
     const ocasionaisExplosivo = modificadoresOcasionaisDaPericia(estado.fichaAtual, nomePericia);
     modal.innerHTML = `
@@ -3443,7 +3549,7 @@ function abrirModalArmarExplosivo(it, modificadoresPlanos) {
             ${cfg.danoBase ? `Dano: <strong>${cfg.danoBase}</strong>${cfg.raio ? ` em raio de <strong>${cfg.raio}m</strong>` : ""} — aplique manualmente a quem estiver na área quando detonar.<br>` : ""}
             Dificuldade de armar: <strong>${cfg.dificuldadeArmar || "não definida"}</strong> (perícia ${escapeHtml(nomePericia)}).<br>
             ${modulo
-                ? `Módulo de detonação: <strong>${escapeHtml(modulo.nome)}</strong> — ${escapeHtml(modulo.efeito)}`
+                ? `Módulo de detonação: <strong>${escapeHtml(modulo.nome)}</strong>${modulo.efeito ? ` — ${escapeHtml(modulo.efeito)}` : ""}`
                 : "Nenhum módulo de detonação cadastrado neste item — o Mestre decide como ele detona."}
         </p>
         <div id="explosivo-ocasionais-lista">${htmlCheckboxesOcasionais(ocasionaisExplosivo, nomePericia)}</div>
@@ -3488,6 +3594,13 @@ function abrirModalArmarExplosivo(it, modificadoresPlanos) {
             armadoPorNome: nomeAtacanteOuNpc,
             criadoEm: Date.now()
         });
+        // O módulo acoplado é consumido junto com o explosivo — sem isso ele
+        // voltaria solto pro inventário (o "acoplado" é derivado do explosivo).
+        const moduloAcopladoAoArmar = moduloAcopladoDe(estado.fichaAtual, it);
+        if (moduloAcopladoAoArmar) {
+            delete estado.fichaAtual.inventario[moduloAcopladoAoArmar.id];
+            await remove(ref(db, `${caminhoBase()}/inventario/${moduloAcopladoAoArmar.id}`));
+        }
         delete estado.fichaAtual.inventario[it.id];
         await remove(ref(db, `${caminhoBase()}/inventario/${it.id}`));
 
@@ -9125,7 +9238,10 @@ export function lerConfigArmaDoModal(periciaUso, calibre, armaExistente, tag) {
         modeloPadrao: tag === "explosivo" ? (el.modalExplosivoModelo.value || null) : null,
         dificuldadeArmar: tag === "explosivo" ? (Number(el.modalExplosivoDificuldadeArmar.value) || 0) : null,
         raio: tag === "explosivo" ? (Number(el.modalExplosivoRaio.value) || 0) : null,
-        moduloDetonacao: tag === "explosivo" ? (el.modalExplosivoModulo.value || null) : null
+        moduloDetonacao: tag === "explosivo" ? (el.modalExplosivoModulo.value || null) : null,
+        // Módulo acoplado como item (ver acoplarModuloExplosivo): o modal não
+        // edita isso, só preserva o que já estava gravado.
+        moduloItemId: tag === "explosivo" ? ((armaExistente && armaExistente.moduloItemId) || null) : null
     };
 }
 

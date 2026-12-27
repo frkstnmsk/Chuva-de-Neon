@@ -24,7 +24,7 @@
 // pra decisão futura de correção.
 // ---------------------------------------------------------------------
 
-import { db } from "../firebase-config.js?v=20260916-bfcachefix";
+import { db } from "../firebase-config.js?v=20261210d-auth";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 import { estado } from "../estado.js";
 import {
@@ -34,7 +34,7 @@ import {
     removerReceitaConhecida, receitasExtrasDaPericia, checarConsumoDeAcao, lerDeltaOcasionais,
     gerarIdLocal, nomeDeFicha, categoriasDistintas, abrirModalNovo, resolverTesteAprenderReceita,
     htmlCheckboxesOcasionais,
-} from "../ficha.js?v=20260926b-difacertarcontraataque";
+} from "../ficha.js?v=20261210e-log";
 import {
     rolarD20, modificadoresOcasionaisDaPericia, calcularTotalPericia,
 } from "../regras.js";
@@ -42,7 +42,7 @@ import {
     PERICIAS_CRIACAO_ITEM, qualidadesDoMaterial, MATERIAIS_CRIACAO,
     atendeRequisitoCriarReceita, rotuloTag,
 } from "../dados-manual.js";
-import { criarAcaoPendente } from "../mestre.js?v=20260830-npcnivelpv";
+import { criarAcaoPendente } from "../mestre.js?v=20261210e-log";
 import { registrarRolagem } from "../calendario.js";
 import { salvarReceitaNoBanco, atualizarReceitaBanco } from "../receitas-globais.js";
 import { buscarItemBancoPorId, autopreencherItemDoBanco } from "../itens-globais.js";

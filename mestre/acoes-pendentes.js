@@ -26,8 +26,8 @@ import {
     participanteIdPorAlvo, buscarConstituicaoAlvo, combateComIniciativaAtivo,
     criarSelectFichas, abrirModalEdicao,
     ROTULOS_ACAO_MESTRE,
-} from "../ficha.js?v=20260926b-difacertarcontraataque";
-import { montarPainelXpMultiplo, montarPainelCondicaoMestre } from "./painel-mestre.js";
+} from "../ficha.js?v=20261210e-log";
+import { montarPainelXpMultiplo, montarPainelCondicaoMestre } from "./painel-mestre.js?v=20261210e-log";
 import { montarPainelNpcs } from "./npcs.js";
 import { montarPainelBibliotecaItens, montarPainelBibliotecaReceitas, montarDashboardFichas } from "./bibliotecas.js";
 import {
@@ -42,7 +42,7 @@ import {
     ouvirAcoesPendentes, rejeitarAcaoPendente, confirmarAcaoPendente,
     mestreRolarDado, aplicarDano, testarSangramentoProfundo,
     aplicarEfeitoQuimicoAlvo, responderReacaoPendente,
-} from "../mestre.js?v=20260830-npcnivelpv";
+} from "../mestre.js?v=20261210e-log";
 import { montarGerenciadorCombate } from "../abas/combate.js";
 import { renderizarDeterminacoes } from "../abas/determinacoes.js";
 

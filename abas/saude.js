@@ -28,7 +28,7 @@
 // ---------------------------------------------------------------------
 
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../firebase-config.js?v=20260916-bfcachefix";
+import { db } from "../firebase-config.js?v=20261210d-auth";
 import { caminhoMesa } from "../mesa.js";
 import { estado } from "../estado.js";
 import {
@@ -39,7 +39,7 @@ import {
     decrementarItemMedico, implantesContagemELimite, resumoModificadores,
     testarAdaptacaoImplante, mestreInstalarImplanteSemTeste, aplicarDanoUsoImplanteGodmode,
     avaliarAvisoCustoVida,
-} from "../ficha.js?v=20260926b-difacertarcontraataque";
+} from "../ficha.js?v=20261210e-log";
 import {
     TRATAMENTOS_FERIDA, DIFICULDADE_INFECCAO_MINIMA, DIFICULDADE_INFECCAO_MAXIMA,
     somaModificadoresPara, modificadoresOcasionaisDoAlvo, rotuloAlvo,
@@ -54,7 +54,7 @@ import {
 } from "../saude.js";
 import {
     reverterComaGodmode, acordarDesmaioGodmode, pagarCustoSemanal, curarInfeccaoPersistente,
-} from "../mestre.js?v=20260830-npcnivelpv";
+} from "../mestre.js?v=20261210e-log";
 import { registrarRolagem, ouvirAvisoCustoVida } from "../calendario.js";
 import { renderizarRecuperacaoPV, atualizarStatusTopoCarrossel } from "./atributos.js";
 

@@ -34,7 +34,7 @@ import {
     resolverAgarrar, resolverDesarmar, resolverDerrubar,
     resolverDelimitarAlcance, resolverRetomarAlcance, resolverImobilizar,
     resolverImobilizarJiuJitsu, resolverQuebrarOssosJiuJitsu
-} from "../ficha.js?v=20260926b-difacertarcontraataque";
+} from "../ficha.js?v=20261210e-log";
 import { resolverAtaque } from "./inventario.js";
 import { calcularTotalPericia, modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo, somaModificadoresPara } from "../regras.js";
 import { listaPericiasPorCategoria, buscarPericiaPorNome } from "../dados-manual.js";

@@ -63,7 +63,7 @@ import {
     pegarItemCenario, pegarDinheiroCenario, testarDirigirVeiculosPerseguicao,
     tentarRotaFugaPerseguicao, abrirModalManobraVeiculo, toast, nomeDeFicha,
     abrirModalNovoItemParaCenario, criarSelectFichas
-} from "../ficha.js?v=20260926b-difacertarcontraataque";
+} from "../ficha.js?v=20261210e-log";
 import { pontosPorResultadoTesteFuga } from "../regras.js";
 import {
     rotuloTag, rotuloTipoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada,
@@ -80,7 +80,7 @@ import {
     definirTrancaVeiculoJogador, iniciarPerseguicao, encerrarPerseguicao,
     avancarVoltaManualPerseguicao, registrarPontosPerseguicao,
     registrarTentativaRotaFugaPerseguicao, removerParticipantePerseguicao
-} from "../mestre.js?v=20260830-npcnivelpv";
+} from "../mestre.js?v=20261210e-log";
 
 // ---------------------------------------------------------------------
 // CENÁRIO (ver plano-cenario.txt, Fase 4) — mostra os cenários

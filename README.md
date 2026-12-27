@@ -11,9 +11,11 @@ O único dado que continua compartilhado entre TODAS as mesas, de
 propósito, é o Banco Global de Itens (`itensGlobais`) — assim os Mestres
 podem reaproveitar o mesmo catálogo de armas/equipamentos.
 
-Pra adicionar um novo Mestre (nova mesa): edite o array `MESTRES` em
-`auth.js` e adicione `{ login, senha, mesaId, mesaNome }` — `mesaId`
-normalmente igual ao `login`.
+Mesas e Mestres são criados e apagados no **Gerenciador de Mesas**
+(`admin.html`, só administrador) — não precisa mexer no código. O login de
+todo mundo (Mestre e jogador) é o **Firebase Authentication**: nenhuma
+senha fica no código nem no banco. As regras de quem pode ler/gravar o quê
+estão em `database.rules.json` (cole em Realtime Database → Regras).
 
 Jogador escolhe a mesa (o Mestre) na aba **"Registrar Nova Ficha"**, na
 tela de login. Essa escolha fica salva na ficha e não muda mais sozinha.

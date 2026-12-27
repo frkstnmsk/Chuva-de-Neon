@@ -69,7 +69,7 @@
 // (abas/lojas.js) mostra um aviso de "modo de teste" antes de chamar.
 // =====================================================================
 
-import { db } from "./firebase-config.js?v=20260916-bfcachefix";
+import { db } from "./firebase-config.js?v=20261210d-auth";
 import { ref, set, get, update, remove, push, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 import { caminhoMesa } from "./mesa.js";
 import { arredondarMoeda, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, saldoIdEhVirtual } from "./dados-manual.js";

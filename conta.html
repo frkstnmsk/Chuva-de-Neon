@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Chuva de Neon</title>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<link rel="stylesheet" href="style.css">
+<style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; box-sizing: border-box; }
+    .caixa { width: 100%; max-width: 420px; padding: 22px; }
+    .caixa h1 { margin: 0 0 4px; font-size: 22px; }
+    .caixa p { margin: 4px 0 14px; font-size: 14px; opacity: .85; }
+    .campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .campo input { padding: 10px; font-size: 16px; }
+    #msg { display: none; margin: 8px 0 12px; font-size: 14px; }
+    #msg.erro { color: var(--neon-red); }
+    #msg.ok { color: var(--neon-lime); }
+    .acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="caixa panel">
+    <h1>Minha conta</h1>
+    <p id="quem">Carregando...</p>
+
+    <div class="campo">
+        <label for="senha-atual">Senha atual</label>
+        <input type="password" id="senha-atual" autocomplete="current-password">
+    </div>
+    <div class="campo">
+        <label for="senha-nova">Nova senha (6+ caracteres; Mestre: 10+)</label>
+        <input type="password" id="senha-nova" autocomplete="new-password">
+    </div>
+    <div class="campo">
+        <label for="senha-nova2">Repita a nova senha</label>
+        <input type="password" id="senha-nova2" autocomplete="new-password">
+    </div>
+
+    <div id="msg"></div>
+
+    <div class="acoes">
+        <button id="btn-trocar" class="btn-lime" type="button">Trocar senha</button>
+        <a href="ficha.html" class="btn-ghost" style="text-decoration:none; padding:8px 12px; display:inline-block;">Voltar à ficha</a>
+    </div>
+</div>
+
+<script type="module">
+    import { db, auth, EMAIL_DOMINIO, prepararSenha } from "./firebase-config.js?v=20261210d-auth";
+    import { ref, get } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
+    import {
+        EmailAuthProvider, reauthenticateWithCredential, updatePassword
+    } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+    const quem = document.getElementById("quem");
+    const msg = document.getElementById("msg");
+    const btn = document.getElementById("btn-trocar");
+
+    function mostrar(txt, tipo) {
+        msg.textContent = txt;
+        msg.className = tipo;
+        msg.style.display = "block";
+    }
+
+    const user = auth.currentUser;
+    let role = "jogador";
+    if (!user) {
+        window.location.href = "index.html";
+    } else {
+        const login = (user.email || "").replace("@" + EMAIL_DOMINIO, "");
+        quem.textContent = `Logado como: ${login}`;
+        get(ref(db, `usuarios/${user.uid}`)).then(snap => {
+            if (snap.exists() && snap.val().role) role = snap.val().role;
+        }).catch(() => {});
+    }
+
+    btn.addEventListener("click", async () => {
+        const atual = document.getElementById("senha-atual").value;
+        const nova = document.getElementById("senha-nova").value;
+        const nova2 = document.getElementById("senha-nova2").value;
+        if (!atual || !nova) { mostrar("Preencha a senha atual e a nova.", "erro"); return; }
+        if (nova !== nova2) { mostrar("As duas senhas novas não são iguais.", "erro"); return; }
+        const minimo = role === "mestre" ? 10 : 6;
+        if (nova.length < minimo) { mostrar(`A senha nova precisa ter pelo menos ${minimo} caracteres.`, "erro"); return; }
+        btn.disabled = true;
+        try {
+            const cred = EmailAuthProvider.credential(user.email, prepararSenha(atual));
+            await reauthenticateWithCredential(user, cred);
+            await updatePassword(user, prepararSenha(nova));
+            document.getElementById("senha-atual").value = "";
+            document.getElementById("senha-nova").value = "";
+            document.getElementById("senha-nova2").value = "";
+            mostrar("Senha trocada com sucesso.", "ok");
+        } catch (err) {
+            console.error(err);
+            const c = err && err.code;
+            if (c === "auth/invalid-credential" || c === "auth/wrong-password") mostrar("A senha atual está errada.", "erro");
+            else if (c === "auth/too-many-requests") mostrar("Muitas tentativas. Espere alguns minutos.", "erro");
+            else mostrar("Não consegui trocar a senha. Tente de novo.", "erro");
+        } finally {
+            btn.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

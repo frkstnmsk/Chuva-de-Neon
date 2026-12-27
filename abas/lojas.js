@@ -45,10 +45,10 @@
 // desenhar a lista, sem chamada de rede a cada render.
 // ---------------------------------------------------------------------
 
-import { db } from "../firebase-config.js?v=20260916-bfcachefix";
+import { db } from "../firebase-config.js?v=20261210d-auth";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 import { estado } from "../estado.js";
-import { escapeHtml, toast, abrirModalNovo, caminhoBase, gerarIdLocal } from "../ficha.js?v=20260926b-difacertarcontraataque";
+import { escapeHtml, toast, abrirModalNovo, caminhoBase, gerarIdLocal } from "../ficha.js?v=20261210e-log";
 import {
     ouvirLojas, criarLoja, editarLoja, excluirLoja,
     adicionarItemNaLoja, editarItemDaLoja, removerItemDaLoja,

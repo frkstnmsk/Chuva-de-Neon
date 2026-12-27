@@ -11,7 +11,7 @@
 // // exatamente com o que já existe no seu projeto.
 // ============================================================
 
-import { db } from './firebase-config.js?v=20260916-bfcachefix';
+import { db } from './firebase-config.js?v=20261210d-auth';
 import {
   ref,
   get,
@@ -22,7 +22,7 @@ import {
 
 // // ADAPTAR: troque pelos imports reais do seu projeto, se os
 // // nomes/caminhos forem diferentes destes:
-import { pausarSync, retornarSync, toast } from './ficha.js?v=20260926b-difacertarcontraataque';
+import { pausarSync, retornarSync, toast } from './ficha.js?v=20261210e-log';
 
 const CAMINHO_COMBATE = 'combates/ativo';
 

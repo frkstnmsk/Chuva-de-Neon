@@ -52,8 +52,8 @@ import {
     nomeDeFicha,
     npcParticipanteIdCombate, resetarDisparosTurno, tentarLevantarDerrubado,
     tentarLibertarImobilizado
-} from "../ficha.js?v=20260926b-difacertarcontraataque";
-import { montarPainelAcoesPendentes } from "../mestre/acoes-pendentes.js";
+} from "../ficha.js?v=20261210e-log";
+import { montarPainelAcoesPendentes } from "../mestre/acoes-pendentes.js?v=20261210e-log";
 import { montarFormularioNpcDetalhado } from "../mestre/npcs.js";
 import { atributoPrimarioEfetivo, calcularDanoDesarmado, calcularTotalPericia, somaModificadoresPara } from "../regras.js";
 import {
@@ -72,7 +72,7 @@ import {
     adicionarParticipanteCombate, avancarTurnoCombate, curarOssosQuebrados, encerrarCombate,
     iniciarIniciativaCombate, participantesElegiveisCQCIniciativa, removerParticipanteCombate,
     soltarAgarrado, soltarDesacordado, ouvirNpcs
-} from "../mestre.js?v=20260830-npcnivelpv";
+} from "../mestre.js?v=20261210e-log";
 
 // ---------------------------------------------------------------------
 // COMBATE

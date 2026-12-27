@@ -37,7 +37,7 @@ import {
     abrirModalInstalarAcessorioVeiculo, removerAcessorioVeiculo, testarAcessorioVeiculo,
     usarAcessorioVeiculo, abrirModalInstalarArmaVeiculo, removerArmaDoVeiculo,
     motivoMecanicoVeiculoIndisponivel
-} from "../ficha.js?v=20260926b-difacertarcontraataque";
+} from "../ficha.js?v=20261210e-log";
 import {
     calcularModificadoresVeiculo, custoReparoVeiculo, custoUpgradeVeiculo,
     itensArmaInstaladosEmVeiculo, modificadoresQueAfetam, slotsAcessoriosUsados,
@@ -50,7 +50,7 @@ import {
 import { itemPodeUsar } from "../inventario.js";
 import {
     ouvirFatorPrecoMateriaisVeiculo, definirFatorPrecoMateriaisVeiculo
-} from "../mestre.js?v=20260830-npcnivelpv";
+} from "../mestre.js?v=20261210e-log";
 
 // ---------------------------------------------------------------------
 // VEÍCULOS (manual pg. 36-43) — Fase 4 do plano (ver plano-veiculos.txt):

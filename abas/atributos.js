@@ -21,7 +21,7 @@ import { estado } from "../estado.js";
 import {
     el, toast, idAtivo, textoDetalhamento, podeEditarPericiaAtributo, maximoComOverride,
     meuParticipanteIdCombate, npcParticipanteIdCombate,
-} from "../ficha.js?v=20260926b-difacertarcontraataque";
+} from "../ficha.js?v=20261210e-log";
 import {
     renderizarEstadoSaude, renderizarEstadoEnergia, renderizarComaBadge, renderizarDesmaioBadge,
 } from "./saude.js";
@@ -32,7 +32,7 @@ import {
     horasTotaisCalendario, calcularAbstinenciaVicio, feridaEstaFechada,
     calcularTempoRecuperacaoPV, aplicarReducaoTratamentoHospital, aplicarFatoresRecuperacaoItens,
 } from "../regras.js";
-import { PADROES_DE_VIDA, limiteRecuperacaoSemTratamento, criarAcaoPendente, aplicarTickSangramentoNpc } from "../mestre.js?v=20260830-npcnivelpv";
+import { PADROES_DE_VIDA, limiteRecuperacaoSemTratamento, criarAcaoPendente, aplicarTickSangramentoNpc } from "../mestre.js?v=20261210e-log";
 import { aplicarTickSangramento } from "../saude.js";
 
 // ---------------------------------------------------------------------

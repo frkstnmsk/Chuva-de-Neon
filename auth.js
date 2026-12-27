@@ -1,40 +1,27 @@
 // =====================================================================
 // CHUVA DE NEON — Autenticação (login / registro / sessão)
 // =====================================================================
-// Como funciona:
-// - Cada Mestre listado em MESTRES tem sua PRÓPRIA mesa (mesaId = o
-//   login dele). "Login do Mestre" dá acesso total, mas só à mesa
-//   daquele Mestre — nunca às mesas dos outros.
-// - Qualquer outro login cria (ou acessa) uma ficha de jogador. Ao
-//   REGISTRAR, o jogador escolhe em qual mesa (qual Mestre) vai jogar;
-//   essa escolha fica gravada na ficha e não muda mais sozinha.
-// - O login em si é único em toda a rede (não só dentro de uma mesa),
-//   pra manter o fluxo de "entrar" simples — sem precisar escolher a
-//   mesa de novo toda vez que loga. Um índice separado (`loginIndex`)
-//   guarda em qual mesa cada login mora, só pra resolver isso no login.
-// - A sessão fica salva no localStorage do navegador, então ao recarregar
-//   a página o jogador continua logado até clicar em "Sair".
-//
-// ATENÇÃO SOBRE SEGURANÇA:
-// As senhas ficam salvas em texto simples dentro do Firebase Realtime
-// Database. Isso é suficiente para uma mesa entre amigos, mas NÃO é uma
-// autenticação de verdade — alguém com conhecimento técnico que acesse
-// a URL do banco consegue ler as senhas. Para travar isso de verdade,
-// configure as "Regras" do Realtime Database no painel do Firebase
-// (veja o README.md do repositório para o trecho de regras sugerido).
+// Como funciona (Firebase Authentication):
+// - Todo mundo (Mestre ou jogador) entra com login + senha. O login vira
+//   um e-mail "de mentira" (ver emailDoLogin em firebase-config.js) e quem
+//   guarda e confere a senha é o Firebase — NENHUMA senha fica no código
+//   nem no banco de dados.
+// - Quem é Mestre de qual mesa (e quem é jogador de qual mesa) fica em
+//   `usuarios/{uid}` no banco. Só o Gerenciador de Mesas (admin.html)
+//   consegue criar um Mestre; o jogador só consegue criar a si mesmo como
+//   "jogador". As Regras do banco (database.rules.json) exigem isso — por
+//   isso mexer no localStorage pelo console não dá acesso de Mestre.
+// - As mesas são criadas/apagadas pelo Gerenciador de Mesas (admin.html)
+//   e a lista pública delas (só o nome) fica em `mesasPublicas`, que é o
+//   que preenche o seletor de mesa na hora de registrar uma ficha.
+// - A sessão (localStorage "cdn_session") é só um cache da tela: a ficha
+//   confere com o servidor ao abrir (ver ficha.js).
 
-import { db } from "./firebase-config.js?v=20260916-bfcachefix";
+import { db, auth, emailDoLogin, prepararSenha } from "./firebase-config.js?v=20261210d-auth";
 import { ref, set, get } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-
-// ACESSO DO(S) MESTRE(S) CANÔNICO(S) — um por mesa. `mesaId` é o
-// identificador da mesa no banco (`mesas/{mesaId}/...`); `mesaNome` é
-// só o rótulo bonito mostrado pro jogador na hora de escolher a mesa.
-const MESTRES = [
-    { login: "frkstnmsk", senha: "31outcaseri", mesaId: "frkstnmsk", mesaNome: "77³" },
-    { login: "yan", senha: "ian", mesaId: "yan", mesaNome: "Mesa do Yan" },
-    { login: "cyberpunk", senha: "cyberpunk", mesaId: "cyberpunk", mesaNome: "isso não é cyberpunk" },
-    { login: "lukethemaster", senha: "@master556", mesaId: "lukethemaster", mesaNome: "luke" }
-];
+import {
+    signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
 
 let modoAtual = "entrar";
 
@@ -51,31 +38,73 @@ const inputPass = document.getElementById("login-pass");
 const inputNomeExibicao = document.getElementById("login-nome-exibicao");
 
 popularSelectMesas();
+redirecionarSeJaLogado();
 
-// Se já existe sessão válida, manda direto pra ficha.
-(function redirecionarSeJaLogado() {
-    const saved = localStorage.getItem("cdn_session");
-    if (saved) {
-        try {
-            const sessao = JSON.parse(saved);
-            if (sessao && sessao.idLimpo !== undefined && sessao.role && sessao.mesaId) {
-                window.location.href = "ficha.html";
-            }
-        } catch (e) {
-            localStorage.removeItem("cdn_session");
-        }
+// Se o Firebase já lembra do login, monta a sessão a partir do SERVIDOR
+// (não do localStorage) e manda direto pra ficha.
+async function redirecionarSeJaLogado() {
+    if (!auth.currentUser) {
+        localStorage.removeItem("cdn_session");
+        return;
     }
-})();
+    travarBotao(true);
+    try {
+        const sessao = await montarSessaoDoServidor(auth.currentUser);
+        if (sessao) {
+            definirSessao(sessao);
+            return;
+        }
+    } catch (err) {
+        console.error(err);
+    }
+    travarBotao(false);
+}
 
-function popularSelectMesas() {
+// Lê `usuarios/{uid}` (role e mesa verdadeiros, definidos no servidor).
+async function montarSessaoDoServidor(user) {
+    const snapUsuario = await get(ref(db, `usuarios/${user.uid}`));
+    if (!snapUsuario.exists()) return null;
+    const u = snapUsuario.val();
+    if (!u.role || !u.mesaId) return null;
+    let nome = u.nome || "Mestre";
+    let idLimpo = "";
+    if (u.role === "jogador") {
+        idLimpo = u.login;
+        try {
+            const snapNome = await get(ref(db, `mesas/${u.mesaId}/fichas/${u.login}/config/nomeExibicao`));
+            if (snapNome.exists()) nome = snapNome.val();
+        } catch (e) { /* sem o nome bonito, usa o do cadastro */ }
+    }
+    return { role: u.role, nome, idLimpo, mesaId: u.mesaId, uid: user.uid };
+}
+
+async function popularSelectMesas() {
     if (!selectMesa) return;
     selectMesa.innerHTML = "";
-    MESTRES.forEach(m => {
+    try {
+        const snap = await get(ref(db, "mesasPublicas"));
+        const mesas = snap.exists() ? snap.val() : {};
+        const ids = Object.keys(mesas);
+        if (!ids.length) {
+            const opt = document.createElement("option");
+            opt.value = "";
+            opt.innerText = "Nenhuma mesa criada ainda";
+            selectMesa.appendChild(opt);
+            return;
+        }
+        ids.forEach(id => {
+            const opt = document.createElement("option");
+            opt.value = id;
+            opt.innerText = (mesas[id] && mesas[id].nome) || id;
+            selectMesa.appendChild(opt);
+        });
+    } catch (err) {
+        console.error(err);
         const opt = document.createElement("option");
-        opt.value = m.mesaId;
-        opt.innerText = m.mesaNome;
+        opt.value = "";
+        opt.innerText = "Não consegui carregar as mesas";
         selectMesa.appendChild(opt);
-    });
+    }
 }
 
 tabEntrar.addEventListener("click", () => {
@@ -85,6 +114,7 @@ tabEntrar.addEventListener("click", () => {
     btnAcao.innerText = "Inicializar Link";
     campoNomeExibicao.style.display = "none";
     if (campoMesa) campoMesa.style.display = "none";
+    inputPass.autocomplete = "current-password";
     ocultarErro();
 });
 
@@ -95,6 +125,7 @@ tabCriar.addEventListener("click", () => {
     btnAcao.innerText = "Registrar Nova Ficha";
     campoNomeExibicao.style.display = "flex";
     if (campoMesa) campoMesa.style.display = "flex";
+    inputPass.autocomplete = "new-password";
     ocultarErro();
 });
 
@@ -105,11 +136,23 @@ btnAcao.addEventListener("click", executarAcao);
     });
 });
 
+function mensagemDeErroAuth(err) {
+    const codigo = (err && err.code) || "";
+    if (codigo === "auth/email-already-in-use") return "ERRO: esse login já está em uso. Escolha outro ou entre com a senha dele.";
+    if (codigo === "auth/too-many-requests") return "ACESSO BLOQUEADO TEMPORARIAMENTE: muitas tentativas. Espere alguns minutos e tente de novo.";
+    if (codigo === "auth/network-request-failed") return "FALHA DE CONEXÃO COM A REDE. Tente novamente em alguns segundos.";
+    if (codigo === "auth/weak-password") return "SENHA FRACA DEMAIS: use pelo menos 6 caracteres.";
+    if (codigo === "auth/invalid-credential" || codigo === "auth/user-not-found" || codigo === "auth/wrong-password" || codigo === "auth/invalid-email") {
+        return "CORTA-FOGO: login ou senha incorretos. (Ficha antiga que ainda não foi migrada? Fale com o Mestre.)";
+    }
+    return "FALHA DE CONEXÃO COM A REDE. Tente novamente em alguns segundos.";
+}
+
 async function executarAcao() {
     const rawUser = inputUser.value.trim();
     const pass = inputPass.value;
     const nomeExibicao = inputNomeExibicao.value.trim();
-    const mesaEscolhida = selectMesa ? selectMesa.value : (MESTRES[0] && MESTRES[0].mesaId);
+    const mesaEscolhida = selectMesa ? selectMesa.value : "";
 
     if (rawUser === "" || pass === "") {
         mostrarErro("SINAL INCOMPLETO: preencha login e senha.");
@@ -123,71 +166,64 @@ async function executarAcao() {
         mostrarErro("SINAL INCOMPLETO: escolha em qual mesa você vai jogar.");
         return;
     }
+    if (modoAtual === "criar" && pass.length < 6) {
+        mostrarErro("SENHA FRACA DEMAIS: use pelo menos 6 caracteres.");
+        return;
+    }
 
     const userClean = rawUser.toLowerCase().replace(/[^a-z0-9]/g, "-");
-
-    if (userClean === "" ) {
+    if (userClean === "") {
         mostrarErro("LOGIN INVÁLIDO: use letras, números ou hífen.");
         return;
     }
 
-    // Validação do Mestre — sempre tratado de forma especial, em qualquer aba.
-    // Cada Mestre só acessa a própria mesa (mesaId = o login dele).
-    const mestreEncontrado = MESTRES.find(m => m.login === rawUser.toLowerCase());
-    if (mestreEncontrado) {
-        if (pass === mestreEncontrado.senha) {
-            definirSessao("mestre", "Mestre", "", mestreEncontrado.mesaId);
-        } else {
-            mostrarErro("CORTA-FOGO: senha de mestre inválida.");
-        }
-        return;
-    }
-
+    ocultarErro();
     travarBotao(true);
     try {
+        const email = emailDoLogin(userClean);
         if (modoAtual === "criar") {
-            const indiceRef = ref(db, `loginIndex/${userClean}`);
-            const snapIndice = await get(indiceRef);
-            if (snapIndice.exists()) {
-                mostrarErro("ERRO: esse login já está em uso. Escolha outro ou entre com a senha dele.");
-                return;
-            }
-            await criarFichaNova(userClean, pass, nomeExibicao, mesaEscolhida);
-            definirSessao("jogador", nomeExibicao, userClean, mesaEscolhida);
+            await criarContaJogador(userClean, email, pass, nomeExibicao, mesaEscolhida);
         } else {
-            // "Entrar" não sabe de antemão em qual mesa o login mora —
-            // o loginIndex resolve isso antes de ler a ficha em si.
-            const snapIndice = await get(ref(db, `loginIndex/${userClean}`));
-            if (!snapIndice.exists()) {
-                mostrarErro("ERRO: ficha inexistente. Use a aba \"Registrar Nova Ficha\" pra criar uma.");
-                return;
-            }
-            const mesaId = snapIndice.val();
-            const configRef = ref(db, `mesas/${mesaId}/fichas/${userClean}/config`);
-            const snapshot = await get(configRef);
-            if (!snapshot.exists()) {
-                mostrarErro("ERRO: ficha inexistente. Use a aba \"Registrar Nova Ficha\" pra criar uma.");
-                return;
-            }
-            const config = snapshot.val();
-            if (config.senha === pass) {
-                definirSessao("jogador", config.nomeExibicao || rawUser, userClean, mesaId);
-            } else {
-                mostrarErro("CORTA-FOGO: senha incorreta.");
-            }
+            await signInWithEmailAndPassword(auth, email, prepararSenha(pass));
         }
+        const sessao = await montarSessaoDoServidor(auth.currentUser);
+        if (!sessao) {
+            await signOut(auth);
+            mostrarErro("ERRO: esse login existe, mas não está ligado a nenhuma mesa. Fale com o Mestre.");
+            return;
+        }
+        definirSessao(sessao);
     } catch (err) {
         console.error(err);
-        mostrarErro("FALHA DE CONEXÃO COM A REDE. Tente novamente em alguns segundos.");
+        mostrarErro(mensagemDeErroAuth(err));
     } finally {
         travarBotao(false);
     }
 }
 
-async function criarFichaNova(idLimpo, senha, nomeExibicao, mesaId) {
+// Cria a conta no Firebase, o registro em `usuarios/{uid}` (sempre como
+// "jogador" — as Regras recusam qualquer outro papel) e a ficha vazia.
+// Se algo falhar no meio, apaga a conta recém-criada pra não sobrar login
+// "órfão" travando esse nome.
+async function criarContaJogador(idLimpo, email, senha, nomeExibicao, mesaId) {
+    const cred = await createUserWithEmailAndPassword(auth, email, prepararSenha(senha));
+    try {
+        await set(ref(db, `usuarios/${cred.user.uid}`), {
+            role: "jogador",
+            login: idLimpo,
+            mesaId,
+            nome: nomeExibicao
+        });
+        await set(ref(db, `mesas/${mesaId}/fichas/${idLimpo}`), montarFichaVazia(idLimpo, nomeExibicao, mesaId));
+    } catch (err) {
+        try { await cred.user.delete(); } catch (e) { /* melhor esforço */ }
+        throw err;
+    }
+}
+
+function montarFichaVazia(idLimpo, nomeExibicao, mesaId) {
     const fichaVazia = {
         config: {
-            senha,
             nomeExibicao,
             mesaId,
             criadoEm: Date.now()
@@ -244,15 +280,10 @@ async function criarFichaNova(idLimpo, senha, nomeExibicao, mesaId) {
         determinacoes: [],
         notas: ""
     };
-    // Grava a ficha dentro da mesa escolhida E registra no índice global
-    // de logins (só {mesaId}, pra achar a mesa certa num próximo login)
-    // — as duas escritas precisam acontecer juntas pro login funcionar.
-    await set(ref(db, `mesas/${mesaId}/fichas/${idLimpo}`), fichaVazia);
-    await set(ref(db, `loginIndex/${idLimpo}`), mesaId);
+    return fichaVazia;
 }
 
-function definirSessao(role, nome, idLimpo, mesaId) {
-    const sessao = { role, nome, idLimpo, mesaId };
+function definirSessao(sessao) {
     localStorage.setItem("cdn_session", JSON.stringify(sessao));
     window.location.href = "ficha.html";
 }

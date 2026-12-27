@@ -11,8 +11,8 @@
 // propósito, pra Mestres diferentes poderem reaproveitar o mesmo
 // catálogo de armas/equipamentos sem recriar tudo.
 //
-// `mesaId` é sempre o login do Mestre dono da mesa (ver MESTRES em
-// auth.js) — simples, legível no banco, e garante 1 mesa por Mestre.
+// `mesaId` é sempre o login do Mestre dono da mesa (criado no Gerenciador
+// de Mesas, admin.html) — simples, legível no banco, e garante 1 mesa por Mestre.
 
 const CHAVE_SESSAO = "cdn_session";
 

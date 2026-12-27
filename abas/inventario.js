@@ -36,6 +36,7 @@ import {
     alternarAtivoEntidade, alternarEquipadaItem, armaUsaCarregador, resumoModificadores,
     carregarCarregador, recarregarArma, retirarCarregadorArma, carregarCamaraArma,
     anexarAcessorioArma, desanexarAcessorioArma,
+    acoplarModuloExplosivo, desacoplarModuloExplosivo, moduloEstaAcoplado, listaModulosInventario, moduloAcopladoDe,
     iniciarUsoItem, abrirModalDarItem, cenarioAtualDoPersonagem,
     depositarDinheiroItem, consumirDroga, usarEquipamentoMedico,
     ativarPreviewFlutuanteImagem, contextoDarItem, checarConsumoDeAcao,
@@ -50,13 +51,14 @@ import {
     lerReducaoDanoDoModal, lerSaldoDoItemDoModal, montarListaCompartimentos, montarListaEfeitosMedicos,
     montarModificacoesArma, montarReducaoDanoChecklist, popularSelectSubtipoPorte,
     recalcularQuimicoAutoPreenchido, renderizarLinhasMateriaisQuimico, modificadoresAtuais
-} from "../ficha.js?v=20260926b-difacertarcontraataque";
+} from "../ficha.js?v=20261210e-log";
 import { ref, get, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../firebase-config.js?v=20260916-bfcachefix";
+import { db } from "../firebase-config.js?v=20261210d-auth";
 import {
     criarAcaoPendente, abrirReacaoPendente, aplicarDano, registrarFeridasDeSangramento,
+    transferirItemEntreFichas, lerMoverItemLivre,
     testarSangramento, testarSangramentoProfundo
-} from "../mestre.js?v=20260830-npcnivelpv";
+} from "../mestre.js?v=20261210e-log";
 import {
     listaCategorias, nomeCategoria, pesoTotalPorCategoria, calcularCargaAtual,
     listaSubcategorias, nomeSubcategoria, pesoComFilhos,
@@ -267,6 +269,7 @@ export function renderizarInventario(modificadoresPlanos) {
         (!mostraSubcategorias || !estado.subcategoriaInventarioAtiva || it.subcategoriaId === estado.subcategoriaInventarioAtiva) &&
         !(ehCarregador(it.tag) && carregadorEstaAnexado(estado.fichaAtual, id)) &&
         !(ehAcessorioArma(it.tag) && acessorioEstaAnexado(estado.fichaAtual, id)) &&
+        !(it.tag === "modulo_detonacao" && moduloEstaAcoplado(estado.fichaAtual, id)) &&
         !estaDentroDeAlgo(it)
     );
 
@@ -511,6 +514,10 @@ export function criarLiItem(id, it, { categorias, modificadoresPlanos, nivel }) 
     const camaraCarregadaItem = temCamaraExtraItem && !!(it.arma && it.arma.camaraCarregada);
     const ehArmaItem = ehArma(it.tag);
     const ehExplosivoItem = ehExplosivo(it.tag);
+    const moduloAcopladoItem = ehExplosivoItem ? moduloAcopladoDe(estado.fichaAtual, it) : null;
+    const modulosDisponiveisItem = ehExplosivoItem
+        ? listaModulosInventario(estado.fichaAtual).filter(m => m.categoria === "levando")
+        : [];
     const ehEquipavelItem = itemEhEquipavel(it);
     const equipadaItem = !!it.equipada;
     const podeEquipar = itemPodeEquipar(it);
@@ -808,6 +815,18 @@ export function criarLiItem(id, it, { categorias, modificadoresPlanos, nivel }) 
                 ${acessoriosDisponiveisItem.map(a => `<option value="${a.id}">${escapeHtml(a.nome)}</option>`).join("")}
             </select>
         </div>` : ""}
+        ${ehExplosivoItem ? `
+        <div class="item-modulo-explosivo" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px; padding:0 10px 8px;">
+            ${moduloAcopladoItem ? `
+                <span class="chip-detalhe" style="display:inline-flex; align-items:center; gap:4px;" title="${escapeHtml(moduloAcopladoItem.item.descricao || "Módulo de detonação acoplado")}">
+                    🔌 Módulo: ${escapeHtml(moduloAcopladoItem.item.nome)}
+                    <button type="button" class="btn-ghost btn-desacoplar-modulo" title="Desacoplar '${escapeHtml(moduloAcopladoItem.item.nome)}' e devolver solto ao inventário" style="padding:0 6px; line-height:1;">×</button>
+                </span>` : `
+            <select class="select-acoplar-modulo" ${(!modulosDisponiveisItem.length || it.categoria !== "levando") ? "disabled" : ""} title="${it.categoria !== "levando" ? "O explosivo precisa estar em Levando consigo" : "Acoplar um módulo de detonação (tag Módulo de Detonação) que esteja solto em Levando consigo — sem teste"}">
+                <option value="" selected disabled>+ Acoplar módulo...</option>
+                ${modulosDisponiveisItem.map(m => `<option value="${m.id}">${escapeHtml(m.nome)}</option>`).join("")}
+            </select>`}
+        </div>` : ""}
     `;
     if (temEfeitoItem) {
         li.querySelector(".btn-toggle-ativo").addEventListener("click", (e) => {
@@ -831,6 +850,26 @@ export function criarLiItem(id, it, { categorias, modificadoresPlanos, nivel }) 
                 if (!acessorioId) return;
                 await anexarAcessorioArma(id, it, acessorioId);
                 selectAnexarAcessorio.value = "";
+            });
+        }
+    }
+    if (ehExplosivoItem) {
+        const btnDesacoplarModulo = li.querySelector(".btn-desacoplar-modulo");
+        if (btnDesacoplarModulo) {
+            btnDesacoplarModulo.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                await desacoplarModuloExplosivo(id, it);
+            });
+        }
+        const selectAcoplarModulo = li.querySelector(".select-acoplar-modulo");
+        if (selectAcoplarModulo) {
+            selectAcoplarModulo.addEventListener("click", (e) => e.stopPropagation());
+            selectAcoplarModulo.addEventListener("change", async (e) => {
+                e.stopPropagation();
+                const moduloId = e.target.value;
+                if (!moduloId) return;
+                await acoplarModuloExplosivo(id, it, moduloId);
+                selectAcoplarModulo.value = "";
             });
         }
     }
@@ -2351,6 +2390,21 @@ export function configurarDarItem() {
         const { itemId, item } = contextoDarItem.atual;
         const nomeJogador = estado.fichaAtual?.config?.nomeExibicao || estado.sessao?.nome || estado.fichaAtualId;
         const nomeDestino = (estado.todasAsFichasCache[fichaDestinoId] && estado.todasAsFichasCache[fichaDestinoId].config && estado.todasAsFichasCache[fichaDestinoId].config.nomeExibicao) || fichaDestinoId;
+        // Se o Mestre liberou "mover item sem aprovação" nesta mesa, a
+        // entrega acontece na hora (e só fica registrada no Registro).
+        let moverLivre = false;
+        try { moverLivre = await lerMoverItemLivre(); } catch (e) { console.warn(e); }
+        if (moverLivre) {
+            const resultado = await transferirItemEntreFichas(estado.fichaAtualId, itemId, fichaDestinoId);
+            if (!resultado.ok) {
+                toast(`Não deu pra entregar: ${resultado.motivo}`, "erro");
+            } else {
+                toast(`"${item.nome}" entregue para ${nomeDestino}.`);
+                el.modalDarItem.classList.remove("active");
+                contextoDarItem.atual = null;
+            }
+            return;
+        }
         await criarAcaoPendente({
             tipo: "dar_item",
             fichaId: estado.fichaAtualId,

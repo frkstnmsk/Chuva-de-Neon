@@ -1,0 +1,120 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "usuarios": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('role').val() === 'jogador' && newData.child('login').val() + '@chuvadeneon.example.com' === auth.token.email && root.child('mesasPublicas').child(newData.child('mesaId').val()).exists()",
+        ".validate": "newData.hasChildren(['role', 'login', 'mesaId']) && (newData.child('role').val() === 'jogador' || newData.child('role').val() === 'mestre')"
+      }
+    },
+    "mesasPublicas": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$mesaId": {
+        "nome": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length < 80"
+        }
+      }
+    },
+    "loginIndex": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "itensGlobais": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('usuarios').child(auth.uid).child('role').val() === 'mestre')"
+    },
+    "receitasGlobais": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('usuarios').child(auth.uid).child('role').val() === 'mestre')"
+    },
+    "mesas": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$mesaId": {
+        ".read": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId",
+        ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && root.child('usuarios').child(auth.uid).child('role').val() === 'mestre'",
+        "fichas": {
+          "$login": {
+            ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && root.child('usuarios').child(auth.uid).child('login').val() === $login",
+            "inventario": {
+              ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && root.child('mesas').child($mesaId).child('moverItemLivre').val() === true"
+            }
+          }
+        },
+        "acoesPendentes": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId"
+        },
+        "logDados": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId"
+        },
+        "avisoCustoVida": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId"
+        },
+        "avisoTorniquete": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId"
+        },
+        "flashbang": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId"
+        },
+        "popupTreinamento": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId"
+        },
+        "combateAtivo": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId"
+        },
+        "perseguicaoAtiva": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId"
+        },
+        "mapaPois": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId"
+        },
+        "mapaLinhas": {
+          ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId"
+        },
+        "lojas": {
+          "$lojaId": {
+            "itens": {
+              "$itemId": {
+                "estoque": {
+                  ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && newData.isNumber()"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "logs": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$mesaId": {
+        ".read": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && root.child('usuarios').child(auth.uid).child('role').val() === 'mestre'",
+        "$login": {
+          ".read": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && (root.child('usuarios').child(auth.uid).child('role').val() === 'mestre' || root.child('usuarios').child(auth.uid).child('login').val() === $login)",
+          "$entrada": {
+            ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && root.child('usuarios').child(auth.uid).child('role').val() === 'mestre' && !data.exists()",
+            ".validate": "newData.hasChildren(['t', 'tipo', 'texto']) && newData.child('t').val() === now && newData.child('tipo').isString() && newData.child('texto').isString() && newData.child('texto').val().length < 400"
+          }
+        }
+      }
+    },
+    "logBase": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$mesaId": {
+        ".read": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && root.child('usuarios').child(auth.uid).child('role').val() === 'mestre'",
+        ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && root.child('usuarios').child(auth.uid).child('role').val() === 'mestre'"
+      }
+    }
+  }
+}

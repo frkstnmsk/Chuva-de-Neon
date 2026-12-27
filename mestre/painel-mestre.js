@@ -20,12 +20,13 @@ import { estado, definirLimpezaPainelMestre } from "../estado.js";
 import {
     el, escapeHtml, toast, renderizarTudo,
     nomeDeFicha, participanteIdPorAlvo, combateComIniciativaAtivo,
-} from "../ficha.js?v=20260926b-difacertarcontraataque";
+} from "../ficha.js?v=20261210e-log";
 import { LOCAIS_MIRA } from "../dados-manual.js";
 import { registrarRolagem } from "../calendario.js";
 import {
     darXp, ouvirGodmode, definirGodmode,
     ouvirIgnorarPenalidadeSaude, definirIgnorarPenalidadeSaude,
+    ouvirMoverItemLivre, definirMoverItemLivre,
     adicionarParticipanteCombate, ouvirNpcs,
     definirDerrubado, levantarDerrubado,
     definirImobilizado, soltarImobilizado,
@@ -34,10 +35,10 @@ import {
     definirOssosQuebrados, curarOssosQuebrados,
     aplicarSangramento, aplicarInfeccao, curarInfeccao,
     registrarFeridasDeSangramento, aplicarSangramentoForaDeCombate, removerSangramentosNpc,
-} from "../mestre.js?v=20260830-npcnivelpv";
+} from "../mestre.js?v=20261210e-log";
 import { montarGerenciadorCombate } from "../abas/combate.js";
 import { montarGerenciadorCenario } from "../abas/cenario.js";
-import { abrirAcaoMestre } from "./acoes-pendentes.js";
+import { abrirAcaoMestre } from "./acoes-pendentes.js?v=20261210e-log";
 
 export function configurarPainelMestre() {
     // O Painel do Mestre não é mais um painel à parte que se abre por
@@ -476,6 +477,15 @@ export function configurarGodmode() {
 
         el.chkGodmodeIgnorarSaude.addEventListener("change", async (e) => {
             await definirIgnorarPenalidadeSaude(e.target.checked);
+        });
+    }
+
+    // Mover item entre inventários: com a opção ligada, o jogador entrega
+    // item pra outro sem pedir aprovação (só fica no Registro).
+    if (el.chkMoverItemLivre) {
+        ouvirMoverItemLivre((ativo) => { el.chkMoverItemLivre.checked = ativo; });
+        el.chkMoverItemLivre.addEventListener("change", async (e) => {
+            await definirMoverItemLivre(e.target.checked);
         });
     }
 }

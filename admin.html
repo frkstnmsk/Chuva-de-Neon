@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Chuva de Neon</title>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<link rel="stylesheet" href="style.css">
+<style>
+    body { padding: 16px; box-sizing: border-box; max-width: 860px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    h2 { margin: 0 0 8px; font-size: 18px; color: var(--neon-purple); }
+    .panel { padding: 16px; margin-bottom: 16px; }
+    .topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .campo input, .campo select { padding: 10px; font-size: 16px; }
+    .dica { font-size: 13px; opacity: .8; margin: 2px 0 10px; }
+    .linha { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mesa { border: 1px solid var(--neon-purple); border-radius: 6px; padding: 10px; margin-bottom: 8px; }
+    .mesa .nome { font-weight: bold; }
+    .mesa .meta { font-size: 13px; opacity: .85; margin: 2px 0 8px; }
+    .tag-aviso { color: var(--neon-gold); }
+    .btn-perigo { border-color: var(--neon-red); color: var(--neon-red); }
+    .btn-perigo:hover { background: var(--neon-red); color: #050505; }
+    #log { white-space: pre-wrap; word-break: break-word; font-size: 13px; max-height: 260px; overflow: auto; background: rgba(0,0,0,.35); padding: 10px; border-radius: 6px; display: none; }
+    #erro-login { color: var(--neon-red); display: none; margin: 6px 0; font-size: 14px; }
+    .oculto { display: none; }
+</style>
+</head>
+<body>
+
+<div class="topo">
+    <div>
+        <h1>Gerenciador de mesas</h1>
+        <div class="dica" id="quem">Carregando...</div>
+    </div>
+    <div class="linha">
+        <a href="ficha.html" class="btn-ghost" style="text-decoration:none; padding:8px 12px;">Voltar ao site</a>
+        <a href="conta.html" class="btn-ghost" style="text-decoration:none; padding:8px 12px;">Minha conta</a>
+        <button id="btn-sair" class="btn-ghost oculto" type="button">Sair</button>
+    </div>
+</div>
+
+<!-- LOGIN (aparece se não estiver logado ou não for admin) -->
+<div id="area-login" class="panel oculto">
+    <h2>Entrar como administrador</h2>
+    <div class="campo"><label for="login-user">Login</label><input id="login-user" autocomplete="username"></div>
+    <div class="campo"><label for="login-pass">Senha</label><input id="login-pass" type="password" autocomplete="current-password"></div>
+    <div id="erro-login"></div>
+    <button id="btn-entrar" class="btn-lime" type="button">Entrar</button>
+</div>
+
+<div id="area-admin" class="oculto">
+
+    <div class="panel">
+        <h2>Criar mesa</h2>
+        <p class="dica">Cada mesa tem um Mestre. O <b>id</b> é também o login do Mestre. Se já existir uma mesa antiga com esse id no banco, os dados dela são mantidos e ela só é "ativada" aqui.</p>
+        <div class="campo"><label for="nova-id">Id da mesa / login do Mestre (letras, números e hífen)</label><input id="nova-id" autocomplete="off" placeholder="ex: yan"></div>
+        <div class="campo"><label for="nova-nome">Nome da mesa (aparece pros jogadores)</label><input id="nova-nome" autocomplete="off" placeholder="ex: Mesa do Yan"></div>
+        <div class="campo"><label for="nova-senha">Senha do Mestre (10+ caracteres)</label><input id="nova-senha" type="text" autocomplete="off"></div>
+        <button id="btn-criar" class="btn-lime" type="button">Criar mesa</button>
+    </div>
+
+    <div class="panel">
+        <h2>Mesas</h2>
+        <div class="linha" style="margin-bottom:10px;"><button id="btn-recarregar" class="btn-ghost" type="button">Recarregar lista</button></div>
+        <div id="lista-mesas">Carregando...</div>
+    </div>
+
+    <div class="panel">
+        <h2>Migrar jogadores antigos</h2>
+        <p class="dica">Fichas criadas antes do login seguro ainda guardam a senha em texto no banco. Esta ferramenta cria o login seguro de cada uma (com a <b>mesma senha</b> que o jogador já usa) e apaga a senha em texto do banco. Rode uma vez, ANTES de publicar as Regras novas.</p>
+        <div class="linha">
+            <button id="btn-procurar-antigas" class="btn-ghost" type="button">Procurar fichas antigas</button>
+            <button id="btn-migrar" class="btn-lime oculto" type="button">Migrar todas</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Jogador esqueceu a senha</h2>
+        <p class="dica">O Firebase não deixa o administrador ver nem trocar a senha de outra pessoa. O caminho é: (1) apague o usuário dele em <b>Authentication</b> no console do Firebase; (2) aqui, defina a senha nova — a ficha é religada ao novo login, sem perder nada.</p>
+        <div class="campo"><label for="re-mesa">Mesa</label><select id="re-mesa"></select></div>
+        <div class="campo"><label for="re-login">Login do jogador (o da ficha)</label><input id="re-login" autocomplete="off"></div>
+        <div class="campo"><label for="re-senha">Senha nova (6+ caracteres)</label><input id="re-senha" type="text" autocomplete="off"></div>
+        <button id="btn-reatribuir" class="btn-lime" type="button">Religar ficha com a senha nova</button>
+    </div>
+
+    <pre id="log"></pre>
+</div>
+
+<script type="module">
+    import { db, auth, firebaseConfig, emailDoLogin, EMAIL_DOMINIO, prepararSenha } from "./firebase-config.js?v=20261210d-auth";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+    import {
+        getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut
+    } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+    import { ref, get, set, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
+
+    // Segundo "app" do Firebase só pra criar contas dos outros sem derrubar
+    // o login do administrador.
+    const appSec = initializeApp(firebaseConfig, "secundario");
+    const authSec = getAuth(appSec);
+
+    const $ = (id) => document.getElementById(id);
+    const logEl = $("log");
+    let legados = [];
+
+    function log(txt) {
+        logEl.style.display = "block";
+        logEl.textContent += txt + "\n";
+        logEl.scrollTop = logEl.scrollHeight;
+    }
+    function limparLog() { logEl.textContent = ""; }
+    function slug(s) { return String(s || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "-"); }
+
+    // Lista só as chaves de um caminho (sem baixar os dados) pela API REST.
+    async function chaves(caminho) {
+        const token = await auth.currentUser.getIdToken();
+        const resp = await fetch(`${firebaseConfig.databaseURL}/${caminho}.json?shallow=true&auth=${token}`);
+        if (!resp.ok) throw new Error(`Falha ao listar ${caminho} (${resp.status})`);
+        const dados = await resp.json();
+        return dados ? Object.keys(dados) : [];
+    }
+
+    // Cria a conta no Firebase (ou, se o login já existir com ESSA senha,
+    // só pega o uid). Sempre no app secundário.
+    async function criarOuObterUid(login, senhaDigitada) {
+        const email = emailDoLogin(login);
+        const senha = prepararSenha(senhaDigitada);
+        try {
+            const c = await createUserWithEmailAndPassword(authSec, email, senha);
+            return c.user.uid;
+        } catch (e) {
+            if (e.code === "auth/email-already-in-use") {
+                try {
+                    const c = await signInWithEmailAndPassword(authSec, email, senha);
+                    return c.user.uid;
+                } catch (e2) {
+                    throw new Error(`o login "${login}" já existe no Firebase com OUTRA senha (apague esse usuário em Authentication no console, ou use a senha dele)`);
+                }
+            }
+            throw e;
+        }
+    }
+
+    // ---------------- entrada / permissão ----------------
+    async function ehAdmin(user) {
+        try {
+            const snap = await get(ref(db, `admins/${user.uid}`));
+            return snap.exists() && snap.val() === true;
+        } catch (e) { return false; }
+    }
+
+    async function iniciar() {
+        const user = auth.currentUser;
+        if (!user) { $("quem").textContent = "Não logado."; $("area-login").classList.remove("oculto"); return; }
+        if (!(await ehAdmin(user))) {
+            $("quem").textContent = "Esta conta não é de administrador.";
+            $("area-login").classList.remove("oculto");
+            $("erro-login").textContent = "Sem permissão: o seu usuário não está em 'admins' no banco (veja o passo a passo).";
+            $("erro-login").style.display = "block";
+            $("btn-sair").classList.remove("oculto");
+            return;
+        }
+        $("quem").textContent = `Administrador: ${(user.email || "").replace("@" + EMAIL_DOMINIO, "")}`;
+        $("area-login").classList.add("oculto");
+        $("area-admin").classList.remove("oculto");
+        $("btn-sair").classList.remove("oculto");
+        await carregarMesas();
+    }
+
+    $("btn-entrar").addEventListener("click", async () => {
+        const login = slug($("login-user").value);
+        const pass = $("login-pass").value;
+        if (!login || !pass) return;
+        try {
+            await signInWithEmailAndPassword(auth, emailDoLogin(login), prepararSenha(pass));
+            location.reload();
+        } catch (e) {
+            $("erro-login").textContent = "Login ou senha incorretos.";
+            $("erro-login").style.display = "block";
+        }
+    });
+    $("btn-sair").addEventListener("click", async () => {
+        localStorage.removeItem("cdn_session");
+        await signOut(auth);
+        location.reload();
+    });
+
+    // ---------------- mesas ----------------
+    async function carregarMesas() {
+        const lista = $("lista-mesas");
+        lista.textContent = "Carregando...";
+        try {
+            const [snapPub, idsMesas, snapUsuarios] = await Promise.all([
+                get(ref(db, "mesasPublicas")), chaves("mesas"), get(ref(db, "usuarios"))
+            ]);
+            const pub = snapPub.exists() ? snapPub.val() : {};
+            const usuarios = snapUsuarios.exists() ? snapUsuarios.val() : {};
+            const todos = Array.from(new Set([...Object.keys(pub), ...idsMesas])).sort();
+
+            $("re-mesa").innerHTML = "";
+            lista.textContent = "";
+            if (!todos.length) { lista.textContent = "Nenhuma mesa ainda."; return; }
+
+            for (const id of todos) {
+                const fichas = idsMesas.includes(id) ? await chaves(`mesas/${id}/fichas`) : [];
+                const mestres = Object.values(usuarios).filter(u => u.role === "mestre" && u.mesaId === id);
+                const cadastrada = !!pub[id];
+
+                const card = document.createElement("div");
+                card.className = "mesa";
+                const nome = document.createElement("div");
+                nome.className = "nome";
+                nome.textContent = `${(pub[id] && pub[id].nome) || id}  (id: ${id})`;
+                const meta = document.createElement("div");
+                meta.className = "meta";
+                meta.textContent = `Mestre: ${mestres.length ? mestres.map(m => m.login).join(", ") : "—"} · Fichas: ${fichas.length}`;
+                card.append(nome, meta);
+                if (!cadastrada) {
+                    const aviso = document.createElement("div");
+                    aviso.className = "meta tag-aviso";
+                    aviso.textContent = "Mesa antiga sem cadastro: use \"Criar mesa\" com este id pra ativar (os dados são mantidos).";
+                    card.append(aviso);
+                }
+                const botoes = document.createElement("div");
+                botoes.className = "linha";
+                if (!cadastrada) {
+                    const b = document.createElement("button");
+                    b.className = "btn-ghost"; b.type = "button"; b.textContent = "Ativar esta mesa";
+                    b.addEventListener("click", () => {
+                        $("nova-id").value = id;
+                        $("nova-nome").focus();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    });
+                    botoes.append(b);
+                }
+                const apagar = document.createElement("button");
+                apagar.className = "btn-ghost btn-perigo"; apagar.type = "button"; apagar.textContent = "Apagar mesa";
+                apagar.addEventListener("click", () => apagarMesa(id));
+                botoes.append(apagar);
+                card.append(botoes);
+                lista.append(card);
+
+                if (cadastrada) {
+                    const opt = document.createElement("option");
+                    opt.value = id; opt.textContent = (pub[id] && pub[id].nome) || id;
+                    $("re-mesa").append(opt);
+                }
+            }
+        } catch (e) {
+            console.error(e);
+            lista.textContent = "Erro ao carregar as mesas: " + e.message;
+        }
+    }
+
+    $("btn-recarregar").addEventListener("click", carregarMesas);
+
+    $("btn-criar").addEventListener("click", async () => {
+        const id = slug($("nova-id").value);
+        const nome = $("nova-nome").value.trim();
+        const senha = $("nova-senha").value;
+        if (!id || !nome) { alert("Preencha o id e o nome da mesa."); return; }
+        if (senha.length < 10) { alert("A senha do Mestre precisa ter pelo menos 10 caracteres."); return; }
+        limparLog();
+        $("btn-criar").disabled = true;
+        try {
+            const jaExiste = await get(ref(db, `mesasPublicas/${id}`));
+            if (jaExiste.exists()) throw new Error("já existe uma mesa cadastrada com esse id");
+            log(`Criando o login do Mestre "${id}"...`);
+            const uid = await criarOuObterUid(id, senha);
+            await set(ref(db, `usuarios/${uid}`), { role: "mestre", login: id, mesaId: id, nome: "Mestre" });
+            await set(ref(db, `mesasPublicas/${id}`), { nome });
+            await update(ref(db, `mesas/${id}/info`), { nome, criadoEm: Date.now() });
+            log(`OK: mesa "${nome}" pronta. O Mestre entra no site com o login "${id}" e a senha que você definiu.`);
+            $("nova-senha").value = "";
+            await carregarMesas();
+        } catch (e) {
+            console.error(e);
+            log("ERRO: " + e.message);
+        } finally {
+            try { await signOut(authSec); } catch (e) {}
+            $("btn-criar").disabled = false;
+        }
+    });
+
+    async function apagarMesa(id) {
+        const digitado = prompt(`Isso APAGA a mesa "${id}" com TODAS as fichas, NPCs e dados dela. Não tem volta.\n\nPra confirmar, digite o id da mesa:`);
+        if (digitado === null) return;
+        if (slug(digitado) !== id) { alert("Id não confere. Nada foi apagado."); return; }
+        limparLog();
+        try {
+            const snapUsuarios = await get(ref(db, "usuarios"));
+            const usuarios = snapUsuarios.exists() ? snapUsuarios.val() : {};
+            const doGrupo = Object.entries(usuarios).filter(([, u]) => u.mesaId === id);
+            const logins = new Set(doGrupo.map(([, u]) => u.login));
+            (await chaves(`mesas/${id}/fichas`).catch(() => [])).forEach(l => logins.add(l));
+
+            for (const [uid] of doGrupo) await remove(ref(db, `usuarios/${uid}`));
+            for (const l of logins) { try { await remove(ref(db, `loginIndex/${l}`)); } catch (e) {} }
+            await remove(ref(db, `mesas/${id}`));
+            await remove(ref(db, `mesasPublicas/${id}`));
+            try { await remove(ref(db, `logs/${id}`)); } catch (e) {}
+            try { await remove(ref(db, `logBase/${id}`)); } catch (e) {}
+            log(`Mesa "${id}" apagada (${doGrupo.length} acesso(s) removidos).`);
+            if (logins.size) {
+                log("Os logins abaixo continuam existindo em Authentication (o navegador não consegue apagar contas dos outros). Apague no console se quiser liberar esses nomes:\n  " + Array.from(logins).map(emailDoLogin).join("\n  "));
+            }
+            await carregarMesas();
+        } catch (e) {
+            console.error(e);
+            log("ERRO ao apagar: " + e.message);
+        }
+    }
+
+    // ---------------- migração de fichas antigas ----------------
+    $("btn-procurar-antigas").addEventListener("click", async () => {
+        limparLog();
+        legados = [];
+        $("btn-migrar").classList.add("oculto");
+        try {
+            const mesas = await chaves("mesas");
+            for (const mesaId of mesas) {
+                const logins = await chaves(`mesas/${mesaId}/fichas`);
+                for (const login of logins) {
+                    const snap = await get(ref(db, `mesas/${mesaId}/fichas/${login}/config`));
+                    const cfg = snap.exists() ? snap.val() : null;
+                    if (cfg && cfg.senha) legados.push({ mesaId, login, senha: String(cfg.senha), nome: cfg.nomeExibicao || login });
+                }
+            }
+            if (!legados.length) { log("Nenhuma ficha antiga com senha em texto. Tudo certo."); return; }
+            log(`${legados.length} ficha(s) antiga(s):\n` + legados.map(l => `  ${l.mesaId} / ${l.login} (${l.nome})`).join("\n"));
+            $("btn-migrar").classList.remove("oculto");
+        } catch (e) {
+            console.error(e);
+            log("ERRO: " + e.message);
+        }
+    });
+
+    $("btn-migrar").addEventListener("click", async () => {
+        if (!legados.length) return;
+        $("btn-migrar").disabled = true;
+        let ok = 0;
+        for (const l of legados) {
+            try {
+                const uid = await criarOuObterUid(l.login, l.senha);
+                await set(ref(db, `usuarios/${uid}`), { role: "jogador", login: l.login, mesaId: l.mesaId, nome: l.nome });
+                await update(ref(db, `mesas/${l.mesaId}/fichas/${l.login}/config`), { senha: null });
+                try { await remove(ref(db, `loginIndex/${l.login}`)); } catch (e) {}
+                log(`OK   ${l.mesaId} / ${l.login}`);
+                ok++;
+            } catch (e) {
+                console.error(e);
+                log(`FALHOU ${l.mesaId} / ${l.login}: ${e.message}`);
+            } finally {
+                try { await signOut(authSec); } catch (e) {}
+            }
+        }
+        log(`\nMigração terminada: ${ok} de ${legados.length}.`);
+        legados = [];
+        $("btn-migrar").classList.add("oculto");
+        $("btn-migrar").disabled = false;
+        await carregarMesas();
+    });
+
+    // ---------------- esqueci a senha ----------------
+    $("btn-reatribuir").addEventListener("click", async () => {
+        const mesaId = $("re-mesa").value;
+        const login = slug($("re-login").value);
+        const senha = $("re-senha").value;
+        if (!mesaId || !login) { alert("Escolha a mesa e escreva o login do jogador."); return; }
+        if (senha.length < 6) { alert("A senha nova precisa ter pelo menos 6 caracteres."); return; }
+        limparLog();
+        try {
+            const snapFicha = await get(ref(db, `mesas/${mesaId}/fichas/${login}/config`));
+            if (!snapFicha.exists()) throw new Error(`não existe ficha "${login}" na mesa "${mesaId}"`);
+            const nome = snapFicha.val().nomeExibicao || login;
+            const uid = await criarOuObterUid(login, senha);
+            const snapUsuarios = await get(ref(db, "usuarios"));
+            const usuarios = snapUsuarios.exists() ? snapUsuarios.val() : {};
+            for (const [u, dados] of Object.entries(usuarios)) {
+                if (u !== uid && dados.login === login && dados.mesaId === mesaId) await remove(ref(db, `usuarios/${u}`));
+            }
+            await set(ref(db, `usuarios/${uid}`), { role: "jogador", login, mesaId, nome });
+            log(`OK: a ficha "${login}" agora entra com a senha nova.`);
+            $("re-senha").value = "";
+        } catch (e) {
+            console.error(e);
+            log("ERRO: " + e.message);
+        } finally {
+            try { await signOut(authSec); } catch (e) {}
+        }
+    });
+
+    iniciar();
+</script>
+</body>
+</html>

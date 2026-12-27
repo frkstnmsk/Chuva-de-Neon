@@ -52,6 +52,10 @@
                 Ignorar penalidade de Machucado/Muito Machucado (requer Godmode ativo)
             </label>
             <label class="godmode-toggle">
+                <input type="checkbox" id="chk-mover-item-livre">
+                Jogadores movem itens entre inventários sem pedir aprovação (só aparece no Registro)
+            </label>
+            <label class="godmode-toggle">
                 Ajuste de preço de materiais — veículos (%)
                 <input type="number" id="input-fator-preco-materiais-veiculo" value="0" step="1" style="width:70px;margin-left:8px;" title="Percentual somado/subtraído ao CN$ de referência de Melhorar/Reparar veículo (Fase 3). 0 = preço padrão do manual. Ex.: 20 = +20%, -10 = -10%. Não muda os materiais consumidos, só o valor em dinheiro mostrado como referência.">
             </label>
@@ -119,6 +123,8 @@
                 <i data-lucide="menu"></i>
             </button>
             <button id="btn-abrir-mapa" class="btn-ghost" type="button">Mapa</button>
+            <a href="registro.html" class="btn-ghost" style="text-decoration:none; display:inline-block;" title="Registro de alterações da ficha">Registro</a>
+            <a href="conta.html" class="btn-ghost" style="text-decoration:none; display:inline-block;" title="Trocar minha senha">Conta</a>
             <button id="btn-logout" class="btn-ghost" type="button">Sair</button>
         </div>
     </header>
@@ -1158,7 +1164,7 @@
                     <input type="number" id="modal-explosivo-raio" min="0" step="1" value="0">
                 </div>
                 <div class="modal-field">
-                    <label for="modal-explosivo-modulo">Módulo de detonação acoplado (manual pg. 81 — acoplado na criação, sem teste pra juntar; é ele que "ativa" quando o explosivo é usado/armado)</label>
+                    <label for="modal-explosivo-modulo">Módulo de detonação (só pra quando NÃO houver item de módulo — o jeito normal é usar "+ Acoplar módulo..." no explosivo, no Inventário; se houver módulo acoplado, ele vale no lugar deste campo)</label>
                     <select id="modal-explosivo-modulo">
                         <option value="">Nenhum / a definir</option>
                     </select>
@@ -1623,6 +1629,6 @@
      data-lucide="nome-do-icone" viram SVG automaticamente quando
      lucide.createIcons() roda (ver atualizarIcones() em ficha.js). -->
 <script src="https://unpkg.com/lucide@latest"></script>
-<script type="module" src="ficha.js?v=20260926b-difacertarcontraataque"></script>
+<script type="module" src="ficha.js?v=20261210e-log"></script>
 </body>
 </html>

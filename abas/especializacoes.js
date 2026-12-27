@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------
 
 import { estado } from "../estado.js";
-import { el, renderizarListaSimples, resumoModificadores, escapeHtml } from "../ficha.js?v=20260926b-difacertarcontraataque";
+import { el, renderizarListaSimples, resumoModificadores, escapeHtml } from "../ficha.js?v=20261210e-log";
 import { CATALOGO_DROGAS } from "../dados-manual.js";
 import { ATRIBUTOS_PRIMARIOS } from "../regras.js";
 import { categoriaEspecializacao, resumoSlotsEspecializacaoAtributo } from "../levelup.js";
