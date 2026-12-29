@@ -39,7 +39,7 @@ import {
     decrementarItemMedico, implantesContagemELimite, resumoModificadores,
     testarAdaptacaoImplante, mestreInstalarImplanteSemTeste, aplicarDanoUsoImplanteGodmode,
     avaliarAvisoCustoVida,
-} from "../ficha.js?v=20261210e-log";
+} from "../ficha.js?v=20261228c-tipo";
 import {
     TRATAMENTOS_FERIDA, DIFICULDADE_INFECCAO_MINIMA, DIFICULDADE_INFECCAO_MAXIMA,
     somaModificadoresPara, modificadoresOcasionaisDoAlvo, rotuloAlvo,
@@ -54,7 +54,7 @@ import {
 } from "../saude.js";
 import {
     reverterComaGodmode, acordarDesmaioGodmode, pagarCustoSemanal, curarInfeccaoPersistente,
-} from "../mestre.js?v=20261210e-log";
+} from "../mestre.js?v=20261228c-tipo";
 import { registrarRolagem, ouvirAvisoCustoVida } from "../calendario.js";
 import { renderizarRecuperacaoPV, atualizarStatusTopoCarrossel } from "./atributos.js";
 

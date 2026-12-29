@@ -34,7 +34,7 @@ import {
     removerReceitaConhecida, receitasExtrasDaPericia, checarConsumoDeAcao, lerDeltaOcasionais,
     gerarIdLocal, nomeDeFicha, categoriasDistintas, abrirModalNovo, resolverTesteAprenderReceita,
     htmlCheckboxesOcasionais,
-} from "../ficha.js?v=20261210e-log";
+} from "../ficha.js?v=20261228c-tipo";
 import {
     rolarD20, modificadoresOcasionaisDaPericia, calcularTotalPericia,
 } from "../regras.js";
@@ -42,7 +42,7 @@ import {
     PERICIAS_CRIACAO_ITEM, qualidadesDoMaterial, MATERIAIS_CRIACAO,
     atendeRequisitoCriarReceita, rotuloTag,
 } from "../dados-manual.js";
-import { criarAcaoPendente } from "../mestre.js?v=20261210e-log";
+import { criarAcaoPendente } from "../mestre.js?v=20261228c-tipo";
 import { registrarRolagem } from "../calendario.js";
 import { salvarReceitaNoBanco, atualizarReceitaBanco } from "../receitas-globais.js";
 import { buscarItemBancoPorId, autopreencherItemDoBanco } from "../itens-globais.js";

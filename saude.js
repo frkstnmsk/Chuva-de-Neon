@@ -15,13 +15,13 @@
 import { db } from "./firebase-config.js?v=20261210d-auth";
 import { ref, get, set, update, remove, push, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 import { caminhoMesa } from "./mesa.js";
-import { normalizarFicha } from "./normalizacao.js?v=20260822-fixhistorico";
+import { normalizarFicha } from "./normalizacao.js?v=20261228c-tipo";
 import {
     rolarD20, coletarModificadores, calcularDificuldadeDefesaJogador,
     TRATAMENTOS_FERIDA, feridaAceitaSutura, feridaEstaFechada, modificadorPorSituacaoItem,
     danoPorMargemFalha
 } from "./regras.js";
-import { aplicarDano, criarAcaoPendente, cancelarStatusSangramentoPorFerida } from "./mestre.js?v=20261210e-log";
+import { aplicarDano, criarAcaoPendente, cancelarStatusSangramentoPorFerida } from "./mestre.js?v=20261228c-tipo";
 import { SUB_LOCAIS_FERIDA, ZONAS_SILHUETA } from "./dados-manual.js";
 
 // Nível de uma perícia pelo nome, direto do objeto `pericias` da ficha

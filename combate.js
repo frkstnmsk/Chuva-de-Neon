@@ -22,7 +22,7 @@ import {
 
 // // ADAPTAR: troque pelos imports reais do seu projeto, se os
 // // nomes/caminhos forem diferentes destes:
-import { pausarSync, retornarSync, toast } from './ficha.js?v=20261210e-log';
+import { pausarSync, retornarSync, toast } from './ficha.js?v=20261228c-tipo';
 
 const CAMINHO_COMBATE = 'combates/ativo';
 

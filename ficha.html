@@ -979,6 +979,21 @@
             </select>
             <p class="hint">Só conta quando o item está de fato equipado/segurado (arma, item equipável comum, ou bolsa de mão) — ver indicador "Mãos livres" no topo do inventário.</p>
         </div>
+        <div class="modal-field" id="modal-campo-improviso" style="display:none;">
+            <label class="checkbox-inline">
+                <input type="checkbox" id="modal-arremesso">
+                Feita para arremesso (mantém a escala quando é arremessado)
+            </label>
+            <div id="modal-campo-improviso-dano" style="display:none;">
+                <label for="modal-improviso-dano">Dano (ao ser usado como arma ou arremessado)</label>
+                <input type="number" id="modal-improviso-dano" min="0" step="1" placeholder="ex.: 4">
+                <label for="modal-improviso-escala">Escala (ao ser usado como arma ou arremessado)</label>
+                <select id="modal-improviso-escala"></select>
+                <label for="modal-improviso-tipo">Tipo de dano (ao ser usado como arma ou arremessado)</label>
+                <select id="modal-improviso-tipo"></select>
+                <p class="hint">Arremessado, o item só soma a escala se for feito para arremesso.</p>
+            </div>
+        </div>
         <div class="modal-field" id="modal-campo-pericia-uso" style="display:none;">
             <label for="modal-pericia-uso" id="modal-label-pericia-uso">Perícia vinculada (obrigatória)</label>
             <select id="modal-pericia-uso"></select>
@@ -1629,6 +1644,6 @@
      data-lucide="nome-do-icone" viram SVG automaticamente quando
      lucide.createIcons() roda (ver atualizarIcones() em ficha.js). -->
 <script src="https://unpkg.com/lucide@latest"></script>
-<script type="module" src="ficha.js?v=20261210e-log"></script>
+<script type="module" src="ficha.js?v=20261228c-tipo"></script>
 </body>
 </html>

@@ -63,7 +63,7 @@ import {
     pegarItemCenario, pegarDinheiroCenario, testarDirigirVeiculosPerseguicao,
     tentarRotaFugaPerseguicao, abrirModalManobraVeiculo, toast, nomeDeFicha,
     abrirModalNovoItemParaCenario, criarSelectFichas
-} from "../ficha.js?v=20261210e-log";
+} from "../ficha.js?v=20261228c-tipo";
 import { pontosPorResultadoTesteFuga } from "../regras.js";
 import {
     rotuloTag, rotuloTipoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada,
@@ -80,7 +80,7 @@ import {
     definirTrancaVeiculoJogador, iniciarPerseguicao, encerrarPerseguicao,
     avancarVoltaManualPerseguicao, registrarPontosPerseguicao,
     registrarTentativaRotaFugaPerseguicao, removerParticipantePerseguicao
-} from "../mestre.js?v=20261210e-log";
+} from "../mestre.js?v=20261228c-tipo";
 
 // ---------------------------------------------------------------------
 // CENÁRIO (ver plano-cenario.txt, Fase 4) — mostra os cenários
@@ -295,6 +295,7 @@ export function renderizarCenarios() {
                 <div class="veiculo-header">
                     <span class="veiculo-nome">🎬 ${escapeHtml(cenario.titulo)}</span>
                 </div>
+                ${cenario.descricao ? `<p class="hint">${escapeHtml(cenario.descricao)}</p>` : ""}
                 <div class="cenario-participantes">${participantesHtml}</div>
                 <div class="section-header" style="margin-top:8px;">Itens</div>
                 ${itensHtml}
@@ -492,6 +493,13 @@ function montarDetalheCenario(detalhe, cenario) {
         el.cenarioMestreCorpo.innerHTML = "";
         montarGerenciadorCenario(el.cenarioMestreCorpo);
     };
+
+    if (cenario.descricao) {
+        const pDescricao = document.createElement("p");
+        pDescricao.className = "hint";
+        pDescricao.innerText = cenario.descricao;
+        detalhe.appendChild(pDescricao);
+    }
 
     // ---- Renomear ----
     const linhaTitulo = document.createElement("div");

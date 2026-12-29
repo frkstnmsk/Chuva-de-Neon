@@ -22,8 +22,8 @@
 // ---------------------------------------------------------------------
 
 import { estado } from "../estado.js";
-import { toast, idAtivo, agendarSalvamento } from "../ficha.js?v=20261210e-log";
-import { criarAcaoPendente } from "../mestre.js?v=20261210e-log";
+import { toast, idAtivo, agendarSalvamento } from "../ficha.js?v=20261228c-tipo";
+import { criarAcaoPendente } from "../mestre.js?v=20261228c-tipo";
 
 // Quantidade de slots de Determinação liberados pelo Nível do
 // personagem: 3 no nível 1, 6 no nível 3, 9 no nível 6, 10 a partir do

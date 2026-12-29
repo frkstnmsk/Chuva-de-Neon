@@ -229,6 +229,21 @@ export function limiteAcessoriosArma(armaItem) {
     return (Number(armaItem.nivelTag) || 0) + 1;
 }
 
+// Itens que o personagem tem NAS MÃOS e dá pra arremessar (perícia
+// Arremessar). Ficam de fora: o que é vestido (colete, recipientes), peça
+// anexada a arma, implante, dinheiro, veículo, e explosivo/químico (que
+// têm fluxo próprio de uso).
+const TAGS_NAO_ARREMESSAVEIS = ["colete", "biomecanica", "dinheiro", "veiculo", "explosivo", "produto_quimico"];
+
+export function listaItensNasMaos(fichaAtual) {
+    return Object.entries(fichaAtual.inventario || {})
+        .filter(([id, it]) => it.categoria === "levando" && it.equipada && !it.dentroDe
+            && !ehContainer(it.tag) && !TAGS_NAO_ARREMESSAVEIS.includes(it.tag)
+            && !(ehCarregador(it.tag) && carregadorEstaAnexado(fichaAtual, id))
+            && !(ehAcessorioArma(it.tag) && acessorioEstaAnexado(fichaAtual, id)))
+        .map(([id, it]) => ({ id, ...it }));
+}
+
 export function listaArmasInventario(fichaAtual) {
     return Object.entries(fichaAtual.inventario || {})
         .filter(([, it]) => ehArmaOuExplosivo(it.tag))

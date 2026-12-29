@@ -48,7 +48,7 @@
 import { db } from "../firebase-config.js?v=20261210d-auth";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 import { estado } from "../estado.js";
-import { escapeHtml, toast, abrirModalNovo, caminhoBase, gerarIdLocal } from "../ficha.js?v=20261210e-log";
+import { escapeHtml, toast, abrirModalNovo, caminhoBase, gerarIdLocal } from "../ficha.js?v=20261228c-tipo";
 import {
     ouvirLojas, criarLoja, editarLoja, excluirLoja,
     adicionarItemNaLoja, editarItemDaLoja, removerItemDaLoja,

@@ -20,8 +20,8 @@
 import { estado } from "../estado.js";
 import {
     el, toast, idAtivo, textoDetalhamento, podeEditarPericiaAtributo, maximoComOverride,
-    meuParticipanteIdCombate, npcParticipanteIdCombate,
-} from "../ficha.js?v=20261210e-log";
+    pidDaFichaAberta,
+} from "../ficha.js?v=20261228c-tipo";
 import {
     renderizarEstadoSaude, renderizarEstadoEnergia, renderizarComaBadge, renderizarDesmaioBadge,
 } from "./saude.js";
@@ -32,7 +32,7 @@ import {
     horasTotaisCalendario, calcularAbstinenciaVicio, feridaEstaFechada,
     calcularTempoRecuperacaoPV, aplicarReducaoTratamentoHospital, aplicarFatoresRecuperacaoItens,
 } from "../regras.js";
-import { PADROES_DE_VIDA, limiteRecuperacaoSemTratamento, criarAcaoPendente, aplicarTickSangramentoNpc } from "../mestre.js?v=20261210e-log";
+import { PADROES_DE_VIDA, limiteRecuperacaoSemTratamento, criarAcaoPendente, aplicarTickSangramentoNpc } from "../mestre.js?v=20261228c-tipo";
 import { aplicarTickSangramento } from "../saude.js";
 
 // ---------------------------------------------------------------------
@@ -406,7 +406,7 @@ function coletarStatusAtivosTopo() {
     // Status só existentes durante combate (ver estado.combateAtivoCache) —
     // lidos do mesmo participante usado por meuStatusAgarrado/
     // meuStatusImobilizado/meuStatusDesacordado acima.
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     const participante = meuPid && estado.combateAtivoCache.participantes ? estado.combateAtivoCache.participantes[meuPid] : null;
     if (participante) {
         if (participante.derrubado && participante.derrubado.ativo) {

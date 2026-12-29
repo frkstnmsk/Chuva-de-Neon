@@ -18,7 +18,7 @@ import {
     el, escapeHtml, toast,
     montarBarraFiltro, montarListaComScrollInfinito, itemPassaFiltroCategoria,
     categoriasDistintas, criarInput,
-} from "../ficha.js?v=20261210e-log";
+} from "../ficha.js?v=20261228c-tipo";
 import {
     ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS,
 } from "../regras.js";
@@ -31,7 +31,7 @@ import {
 } from "../npc-detalhado.js";
 import {
     ouvirNpcs, excluirNpc, criarNpcDetalhado, atualizarNpcDetalhado,
-} from "../mestre.js?v=20261210e-log";
+} from "../mestre.js?v=20261228c-tipo";
 
 export function montarPainelNpcs(corpo) {
     const { busca, selectCategoria, popularSelectCategoria } = montarBarraFiltro(corpo, { placeholderBusca: "Buscar por nome..." });

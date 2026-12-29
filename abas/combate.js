@@ -51,20 +51,20 @@ import {
     combateComIniciativaAtivo, criarSelectFichas, meuParticipanteIdCombate,
     nomeDeFicha,
     npcParticipanteIdCombate, resetarDisparosTurno, tentarLevantarDerrubado,
-    tentarLibertarImobilizado
-} from "../ficha.js?v=20261210e-log";
-import { montarPainelAcoesPendentes } from "../mestre/acoes-pendentes.js?v=20261210e-log";
+    tentarLibertarImobilizado, tentarContraAtaqueDoAparar
+} from "../ficha.js?v=20261228c-tipo";
+import { montarPainelAcoesPendentes, atualizarBadgePendentesLateral } from "../mestre/acoes-pendentes.js?v=20261228c-tipo";
 import { montarFormularioNpcDetalhado } from "../mestre/npcs.js";
 import { atributoPrimarioEfetivo, calcularDanoDesarmado, calcularTotalPericia, somaModificadoresPara } from "../regras.js";
 import {
     TIPOS_DANO, ESCALAS_ARMA, MANOBRAS_COMBATE, MANOBRA_ARREMESSAR_CQC,
     MANOBRA_IMOBILIZAR_CQC, MANOBRA_IMOBILIZAR_JIUJITSU, MANOBRA_QUEBRAR_OSSOS_JIUJITSU,
-    bonusCQCDesarmar, bonusEsquivaBoxe, calcularEspecificidadeGolpe, ehArmaDeFogo,
+    bonusCQCDesarmar, bonusEsquivaBoxe, calcularEspecificidadeGolpe, ehArma, ehArmaDeFogo,
     ehGolpeDesarmadoComDano, rotuloAlcanceArmaFogo, rotuloCalibre, rotuloClasseProtecao,
     rotuloPadraoRecuo
 } from "../dados-manual.js";
 import {
-    itemPodeEquipar, itemPodeSerLevadoSolto, itemPodeUsar, listaArmasInventario, maosDisponiveis
+    itemPodeEquipar, itemPodeSerLevadoSolto, itemPodeUsar, listaArmasInventario, listaItensNasMaos, maosDisponiveis
 } from "../inventario.js";
 import { atualizarStatusTopoCarrossel } from "./atributos.js";
 import {
@@ -72,7 +72,7 @@ import {
     adicionarParticipanteCombate, avancarTurnoCombate, curarOssosQuebrados, encerrarCombate,
     iniciarIniciativaCombate, participantesElegiveisCQCIniciativa, removerParticipanteCombate,
     soltarAgarrado, soltarDesacordado, ouvirNpcs
-} from "../mestre.js?v=20261210e-log";
+} from "../mestre.js?v=20261228c-tipo";
 
 // ---------------------------------------------------------------------
 // COMBATE
@@ -185,7 +185,76 @@ export function renderizarCombate() {
         });
     }
 
+    renderizarItensArremessaveis(modificadoresPlanos);
     renderizarManobrasCombate();
+}
+
+// Itens nas mãos: arremessar (quem tem a perícia Arremessar) e atacar com
+// o objeto (quando tem dano/escala de improviso preenchido).
+const PERICIAS_ATAQUE_IMPROVISADO = ["Briga de Rua", "Contundentes Curtas", "Contundentes Longas", "Lâminas Curtas", "Lâminas Longas", "Armas Brancas Exóticas"];
+
+function renderizarItensArremessaveis(modificadoresPlanos) {
+    const periciasFicha = Object.values(estado.fichaAtual.pericias || {}).map(p => p.nome);
+    const temArremessar = periciasFicha.includes("Arremessar");
+    const periciasAtaque = PERICIAS_ATAQUE_IMPROVISADO.filter(n => periciasFicha.includes(n));
+
+    listaItensNasMaos(estado.fichaAtual).forEach(it => {
+        // Arma que não é de fogo usa o dano próprio; o resto (inclusive
+        // arma de fogo, cujo dano cadastrado é o do tiro) usa o de improviso.
+        const armaBranca = ehArma(it.tag) && !!it.arma && !ehArmaDeFogo(it.periciaUso);
+        const danoBase = Number(armaBranca ? it.arma.danoBase : it.danoImproviso) || 0;
+        const escala = (armaBranca ? it.arma.escala : it.escalaImproviso) || null;
+        const tipoDano = armaBranca ? it.arma.tipoDano : (it.tipoImproviso || "contusao");
+        const extra = armaBranca && it.arma.tipoDanoExtra ? { tipoDanoExtra: it.arma.tipoDanoExtra } : {};
+
+        const podeArremessar = temArremessar && it.periciaUso !== "Arremessar";
+        const podeAtacar = !armaBranca && (danoBase > 0 || !!escala) && periciasAtaque.length > 0;
+        if (!podeArremessar && !podeAtacar) return;
+
+        const rotuloEscala = k => ESCALAS_ARMA.find(e => e.key === k)?.label;
+        const textoDano = (comEscala) => `${danoBase}${comEscala && escala ? " + " + rotuloEscala(escala) : ""}`;
+        const rotuloTipo = TIPOS_DANO.find(t => t.key === tipoDano)?.label;
+        const resumo = [
+            podeAtacar ? `Como arma: ${textoDano(true)}` : "",
+            podeArremessar ? `Arremessado: ${textoDano(!!it.arremesso)}` : "",
+            rotuloTipo || ""
+        ].filter(Boolean).join(" · ");
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <div class="entity-main">
+                <span class="entity-nome">${escapeHtml(it.nome)} <span class="mod-pill tag">na mão</span></span>
+                <span class="entity-sub">${escapeHtml(resumo)}</span>
+            </div>
+            <div class="entity-badges">
+                ${podeAtacar ? `
+                    <select class="select-pericia-improviso" aria-label="Perícia do ataque">${periciasAtaque.map(n => `<option>${escapeHtml(n)}</option>`).join("")}</select>
+                    <button type="button" class="btn-atacar-item btn-blue">Atacar 🎲</button>` : ""}
+                ${podeArremessar ? `<button type="button" class="btn-arremessar-item btn-blue" title="Rolar d20 + Arremessar">Arremessar 🎲</button>` : ""}
+            </div>
+        `;
+        const atacarCom = (periciaUso, comEscala) => {
+            if (!combateTemParticipantes()) {
+                toast("Precisa de um combate com participantes cadastrado.", "erro");
+                return;
+            }
+            const arma = { danoBase, tipoDano, ...extra, ...(comEscala && escala ? { escala } : {}) };
+            abrirModalSelecionarAlvo({ ...it, periciaUso, arma, limitarRolagemPorNivel: false }, modificadoresPlanos);
+        };
+        const select = li.querySelector(".select-pericia-improviso");
+        select?.addEventListener("click", e => e.stopPropagation());
+        li.querySelector(".btn-atacar-item")?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            atacarCom(select.value, true);
+        });
+        li.querySelector(".btn-arremessar-item")?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            atacarCom("Arremessar", !!it.arremesso);
+        });
+        li.addEventListener("click", () => abrirModalEdicao("inventario", it.id));
+        el.listaArmasCombate.querySelector(".entity-list-empty")?.remove();
+        el.listaArmasCombate.appendChild(li);
+    });
 }
 
 // Manobras de combate (lista fixa do manual). Cada perícia listada na
@@ -257,11 +326,8 @@ export function renderizarManobrasCombate() {
             }).join(", ") + ` <button type="button" class="btn-pericia-golpe btn-ghost" data-pericia-golpe="Sem Perícia" data-quick-key="manobra:${escapeHtml(m.nome)}:Sem Perícia" title="Rolar sem perícia treinada (-1 fixo)">Sem Perícia 🎲</button>`;
 
         // Boxe dá bônus passivo pra esquivar desarmado (+2) e contra
-        // armas brancas (+1) — manual pg. 22. Mostramos o bônus já
-        // calculado pra referência (a rolagem em si soma Agilidade, ver
-        // botão acima; o bônus de Boxe entra como parte do modificador
-        // de Agilidade se você já tiver isso configurado como
-        // modificador estruturado — aqui é só o texto informativo).
+        // armas brancas (+1) — manual pg. 22. Aqui é o texto informativo;
+        // a soma na rolagem é feita em executarManobraEsquivar (ficha.js).
         let efeitoTexto = m.efeito;
         if (m.nome === "Esquivar") {
             const entradaBoxe = Object.entries(estado.fichaAtual.pericias || {}).find(([, p]) => p.nome === "Boxe");
@@ -477,6 +543,9 @@ export function renderizarManobrasCombate() {
                         }
                     };
                     if (combateTemParticipantes()) {
+                        // Se o personagem acabou de Aparar, o golpe vira o
+                        // contra-ataque imediato (-1, já mirando em quem atacou).
+                        if (await tentarContraAtaqueDoAparar(itemDesarmado, modificadoresPlanos)) return;
                         abrirModalSelecionarAlvo(itemDesarmado, modificadoresPlanos);
                     } else {
                         const modificador = semPericia ? (-1 + penalidadeTestesAtual() + penalidadeEnergiaPara("fisica")) : calcularTotalPericia(entrada[1], estado.fichaAtual.dados, modificadoresPlanos, penalidadeTestesAtual() + penalidadeEnergiaParaPericia(nomePericia)).total;
@@ -518,6 +587,14 @@ export function configurarCombateAtivo() {
             if (estado.painelIniciativaJogadorAberto) montarPainelIniciativaJogador();
         }
         avaliarReacaoPendente();
+        // Mestre: selo da lateral e gaveta de Ações Pendentes (onde fica o
+        // cartão de reação do golpe) acompanham o combate em tempo real.
+        if (estado.isMestre) {
+            atualizarBadgePendentesLateral();
+            if (el.drawerPendentes && el.drawerPendentes.classList.contains("aberto")) {
+                montarPainelAcoesPendentes(el.drawerPendentesCorpo);
+            }
+        }
         // Status só de combate (Derrubado, Agarrado, Imobilizado,
         // Inconsciente, Sangramento...) mudam aqui, não em renderizarTudo()
         // — precisa atualizar o carrossel do topo também neste listener.

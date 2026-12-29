@@ -28,12 +28,12 @@
 // ---------------------------------------------------------------------
 
 import { estado } from "../estado.js";
-import { el, toast, idAtivo, agendarSalvamento, gerarIdLocal, rolarERegistrar, nomeDeFicha } from "../ficha.js?v=20261210e-log";
+import { el, toast, idAtivo, agendarSalvamento, gerarIdLocal, rolarERegistrar, nomeDeFicha } from "../ficha.js?v=20261228c-tipo";
 import { renderizarDeterminacoes } from "./determinacoes.js";
 import { renderizarNotas } from "./notas.js";
 import { modificadorDarknet, sortearItemPorResultado } from "../regras.js";
 import { registrarRolagem } from "../calendario.js";
-import { ouvirFatorPrecoDarknet, definirFatorPrecoDarknet } from "../mestre.js?v=20261210e-log";
+import { ouvirFatorPrecoDarknet, definirFatorPrecoDarknet } from "../mestre.js?v=20261228c-tipo";
 
 // Sites da Dark Net previstos no manual — "The Corridor" fica de fora
 // de propósito (não representado nesta ficha).

@@ -4,7 +4,7 @@
 
 import { db, auth } from "./firebase-config.js?v=20261210d-auth";
 import { signOut } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
-import { iniciarObservadorLog } from "./log-ficha.js?v=20261210e-log";
+import { iniciarObservadorLog } from "./log-ficha.js?v=20261228c-tipo";
 import { ref, set, get, update, remove, onValue, off } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 import { caminhoMesa } from "./mesa.js";
 import { estado, definirLimpezaPainelMestre } from "./estado.js";
@@ -24,14 +24,14 @@ import {
 } from "./abas/receitas.js";
 import { renderizarDeterminacoes, configurarRolagemDeterminacoes } from "./abas/determinacoes.js";
 import { renderizarPericias, configurarBuscaPericia, configurarModalSelecionarAlvo, prepararModalPericia } from "./abas/pericias.js";
-import { renderizarInventario, criarLiItem, fecharCaixaDepositarDinheiroItem, configurarDarItem, configurarSolicitarItem, resolverAtaque, salvarItemDoModal, atualizarCamposPorTag } from "./abas/inventario.js?v=20261227a-livre";
+import { renderizarInventario, criarLiItem, fecharCaixaDepositarDinheiroItem, configurarDarItem, configurarSolicitarItem, resolverAtaque, salvarItemDoModal, atualizarCamposPorTag } from "./abas/inventario.js?v=20261228c-tipo";
 import { renderizarVeiculos, configurarFatorPrecoMateriaisVeiculo } from "./abas/veiculos.js";
 import { renderizarDarknetENotas, configurarFatorPrecoDarknet } from "./abas/darknet.js";
 import { renderizarCenarios, configurarCenarios, configurarPerseguicaoAtiva, fecharCaixaPegarDinheiroCenario, montarGerenciadorCenario } from "./abas/cenario.js";
 import { renderizarLojas, configurarLojas } from "./abas/lojas.js";
-import { renderizarCombate, renderizarManobrasCombate, configurarCombateAtivo, configurarAvisoTorniquete, renderizarAlertaIniciativaCombate, montarPainelIniciativaJogador, montarGerenciadorCombate } from "./abas/combate.js";
-import { configurarAcoesPendentes, montarPainelAcoesPendentes, renderizarReacaoPendente, abrirAcaoMestre } from "./mestre/acoes-pendentes.js?v=20261210e-log";
-import { configurarPainelMestre, montarPainelXpMultiplo, montarPainelCondicaoMestre, configurarGodmode } from "./mestre/painel-mestre.js?v=20261210e-log";
+import { renderizarCombate, renderizarManobrasCombate, configurarCombateAtivo, configurarAvisoTorniquete, renderizarAlertaIniciativaCombate, montarPainelIniciativaJogador, montarGerenciadorCombate } from "./abas/combate.js?v=20261228c-tipo";
+import { configurarAcoesPendentes, montarPainelAcoesPendentes, renderizarReacaoPendente, abrirAcaoMestre } from "./mestre/acoes-pendentes.js?v=20261228c-tipo";
+import { configurarPainelMestre, montarPainelXpMultiplo, montarPainelCondicaoMestre, configurarGodmode } from "./mestre/painel-mestre.js?v=20261228c-tipo";
 import { montarPainelNpcs, montarFormularioNpcDetalhado } from "./mestre/npcs.js";
 import { configurarCalendario, configurarRegistroSessoes, configurarLogDados } from "./mestre/calendario.js";
 import {
@@ -43,7 +43,8 @@ import {
 import {
     PERICIAS_MANUAL, CATEGORIAS_PERICIA, buscarPericiaPorNome, TAGS_ITEM, NIVEIS_ARMA, TIPOS_DANO, ESCALAS_ARMA, MODIFICACOES_ARMA_SUGERIDAS, ehArma, ehAcessorioArma, ehExplosivo, ehArmaOuExplosivo, ehDroga, ehProdutoQuimico, MODULOS_DETONACAO, ehProjetil, tagTemNivel, tagPermiteLimiteRolagemPorNivel, rotuloTag, tagExigePericiaUso, tagTemPericiaUso, ehTagMultiPericia, periciaUsoComoArray, tagTemQuantidadeGeral, ehTagQuePodeSerSaldo, todosOsSaldos, CLASSES_PROTECAO, ehArmaDeFogo, tagExigeClasseProtecao, calibresPorClasse, rotuloCalibre, calibreSugereDilacera, tagUsaCalibreEspecifico, ehCalibreEscopeta, tagExigeCapacidadeCarregador, tagExigeQuantidadeProjetil, tagPodeReduzirDano, LOCAIS_PROTECAO, tagExigeLocalProtegido, ALCANCES_ARMA_FOGO, PADROES_RECUO, bonusEsquivaBoxe, atendeRequisitoPericia, atendeRequisitoCriarReceita, PERICIAS_APARAR, LOCAIS_MIRA, difModLocalMira, labelLocalFerida, MANOBRA_ARREMESSAR_CQC, MANOBRA_IMOBILIZAR_CQC, PERICIAS_IMOBILIZAR_CQC, danoQuedaJiuJitsu, MANOBRA_IMOBILIZAR_JIUJITSU, MANOBRA_QUEBRAR_OSSOS_JIUJITSU, danoQuebrarOssosJiuJitsu, MATERIAIS_CRIACAO, qualidadesDoMaterial, ehFerramentaCriacaoGeral, PERICIAS_FERRAMENTA_CRIACAO, CATALOGO_DROGAS, rotuloAtributoVeiculo, ATRIBUTOS_VEICULO, TIPOS_VEICULO, escalaVeiculo, ehChaveVeiculo, PERICIAS_MECANICO_VEICULO, MANOBRAS_VEICULO, buscarManobraVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga, CATALOGO_ACESSORIOS_VEICULO, buscarAcessorioVeiculo, calcularDificuldadeQuimico, EFEITOS_MATERIAL_QUIMICO, resolverNivelMaterial, NOME_MATERIAL_VEICULO_TRANSPORTE, resolverTipoEntregaQuimico, rotuloSubtipoImplante, subtipoContaComoImplante, PERICIAS_FERRAMENTA_CRIACAO_BIOMECANICA, TOMADA_NIVEIS, CHIP_NIVEIS, slotsTomada, efeitoChip, ZONAS_SILHUETA, CATALOGO_EFEITOS_MEDICOS, efeitoMedicoPorKey, TRATAMENTOS_FERIDA_MEDICO, TIPOS_FERIDA_MEDICO
 } from "./dados-manual.js";
-import { normalizarFicha, normalizarNpcComoFicha } from "./normalizacao.js?v=20260822-fixhistorico";
+import { carregarAlvo } from "./alvo.js?v=20261228c-tipo";
+import { normalizarFicha, normalizarNpcComoFicha } from "./normalizacao.js?v=20261228c-tipo";
 import {
     listaCategorias, nomeCategoria, criarCategoriaCustom, listaSubcategorias, criarSubcategoriaCustom, pesoTotalPorCategoria, itemPodeUsar, itemPodeUsarEmCasa, itemPodeEquipar, itemEhEquipavel, listaArmasInventario, listaCarregadoresInventario, listaProjeteisInventario, carregadorEstaAnexado, limiteAcessoriosArma, ehContainer, itensDentroDe, listaContainersDisponiveis, TAMANHOS_ITEM, volumeTotalDentroDe, SUBTIPOS_PORTE, itemPodeSerLevadoSolto
 } from "./inventario.js";
@@ -58,7 +59,7 @@ import {
 } from "./calendario.js";
 import {
     PADROES_DE_VIDA, custoSemanalTotal, ouvirTodasAsFichas, darXp, ouvirXpHistorico, ouvirFatorPrecoDarknet, aplicarDano, causarDanoVeiculo, testarSangramentoProfundo, ouvirNpcs, criarAcaoPendente, confirmarAcaoPendente, iniciarIniciativaCombate, avancarTurnoCombate, consumirAcaoCombate, consumirAcaoExtraCQC, participantesElegiveisCQCIniciativa, adicionarEsquivaExtra, consumirContraAtaquePendente, definirAgarrado, definirDerrubado, levantarDerrubado, definirImobilizado, soltarImobilizado, marcarDispararAvancarUsado, definirAlcanceLimitado, soltarAlcanceLimitado, definirDesacordado, definirOssosQuebrados, aplicarSangramento, aplicarInfeccao, reverterComaGodmode, acordarDesmaioGodmode, adicionarItemCenario, adicionarVeiculoCenario, editarVeiculoCenario, aparecerVeiculoNoCenario, removerVeiculoDoCenario, adicionarExplosivoCenario, adicionarQuimicoCenario, liberarQuimicoCenario, curarAlvo, aplicarDanoContinuoQuimico, aplicarPenalidadeTemporizada, aplicarDesmaioTemporizado, aplicarTesteAtrasado, aplicarPerdaAcaoTemporizada, registrarPontosPerseguicao, registrarTentativaRotaFugaPerseguicao, dispararFlashbang, ouvirFlashbang
-} from "./mestre.js?v=20261210e-log";
+} from "./mestre.js?v=20261228c-tipo";
 import {
     criarFerida, ouvirFeridas, tratarFerida, removerFerida, aplicarTickSangramento
 } from "./saude.js";
@@ -1835,10 +1836,10 @@ export async function alternarAtivoEntidade(lista, id, novoValor) {
 // do array `modificadores` daquela entidade. Mesma lógica de
 // alternarAtivoEntidade — grava e deixa a sincronização em tempo real
 // re-renderizar sozinha.
-export async function alternarModificadorOcasional(o, novoValor) {
-    if (!idAtivo() || !o) return;
+export async function alternarModificadorOcasional(o, novoValor, baseAlvo = null) {
+    if ((!baseAlvo && !idAtivo()) || !o) return;
     try {
-        await update(ref(db, `${caminhoBase()}/${caminhoLista(o.lista)}/${o.entidadeId}/modificadores/${o.modIndex}`), { ativoOcasional: novoValor });
+        await update(ref(db, `${baseAlvo || caminhoBase()}/${baseAlvo ? o.lista : caminhoLista(o.lista)}/${o.entidadeId}/modificadores/${o.modIndex}`), { ativoOcasional: novoValor });
     } catch (e) {
         toast("Não foi possível atualizar o modificador de ocasião especial. Tente de novo.", "erro");
     }
@@ -1946,8 +1947,8 @@ export function penalidadeTestesAtual() {
 // atual aplica sobre uma categoria de teste específica ("fisica" ou
 // "mental" — ver CATEGORIAS_PERICIA em dados-manual.js). Testes sociais
 // e perícias "legado" sem categoria conhecida não são afetados.
-export function penalidadeEnergiaPara(categoria) {
-    const estado = window._estadoEnergiaAtual;
+export function penalidadeEnergiaPara(categoria, estadoEnergia = window._estadoEnergiaAtual) {
+    const estado = estadoEnergia;
     if (!estado || !estado.estado) return 0;
     if (categoria === "fisica") return estado.penalidadeFisica || 0;
     if (categoria === "mental") return estado.penalidadeMental || 0;
@@ -1956,9 +1957,9 @@ export function penalidadeEnergiaPara(categoria) {
 
 // Mesma ideia acima, mas resolvendo a categoria a partir do nome da
 // perícia (consulta a lista fechada do manual em dados-manual.js).
-export function penalidadeEnergiaParaPericia(nomePericia) {
+export function penalidadeEnergiaParaPericia(nomePericia, estadoEnergia) {
     const info = buscarPericiaPorNome(nomePericia);
-    return info ? penalidadeEnergiaPara(info.categoria) : 0;
+    return info ? penalidadeEnergiaPara(info.categoria, estadoEnergia) : 0;
 }
 
 // Badge de "Machucado"/"Muito Machucado"/"Morte" pra uma linha de
@@ -2413,7 +2414,19 @@ export async function executarManobraEsquivar(modificadoresPlanos) {
     const participanteIdParaGastarAcao = consumo.participanteId;
 
     const derivados = calcularDerivados(estado.fichaAtual.dados, modificadoresPlanos);
-    const modAgilidadeBase = derivados.secundarios.agilidade.total + penalidadeTestesAtual() + penalidadeEnergiaPara("fisica");
+    const modAgilidadeBase = derivados.secundarios.agilidade.total + penalidadeTestesAtual() + penalidadeEnergiaPara("fisica")
+        + somaModificadoresPara("testes_fisicos", modificadoresPlanos);
+
+    // Bônus de Boxe depende do tipo de golpe (+2 desarmado, +1 arma
+    // branca) — a ficha não sabe qual é, então pergunta antes de rolar.
+    const boxe = Object.values(estado.fichaAtual.pericias || {}).find(p => p.nome === "Boxe");
+    const bonusBoxe = boxe ? bonusEsquivaBoxe(boxe.nivel) : null;
+    let extraBoxe = 0;
+    if (bonusBoxe) {
+        const tipoGolpe = await abrirModalGolpeBoxe(bonusBoxe);
+        if (!tipoGolpe) return;
+        extraBoxe = bonusBoxe[tipoGolpe];
+    }
 
     // Ocasião Especial (ver abrirModalDeltaOcasionais acima): Esquivar
     // rola Agilidade (secundario:agilidade) — se algum modificador
@@ -2421,10 +2434,13 @@ export async function executarManobraEsquivar(modificadoresPlanos) {
     // checkbox antes de rolar; sem nenhum, segue direto (comportamento
     // antigo). Fica ANTES do d20 pra não gastar o dado se o jogador
     // fechar o modal sem confirmar.
-    const ocasionaisEsquivar = modificadoresOcasionaisDoAlvo(estado.fichaAtual, "secundario:agilidade");
+    const ocasionaisEsquivar = [
+        ...modificadoresOcasionaisDoAlvo(estado.fichaAtual, "secundario:agilidade"),
+        ...modificadoresOcasionaisDoAlvo(estado.fichaAtual, "testes_fisicos")
+    ];
     const { confirmado, delta } = await abrirModalDeltaOcasionais("Esquivar (Agilidade)", ocasionaisEsquivar);
     if (!confirmado) return;
-    const modAgilidade = modAgilidadeBase + delta;
+    const modAgilidade = modAgilidadeBase + extraBoxe + delta;
 
     const bruto = rolarD20();
     const resultado = bruto + modAgilidade;
@@ -2455,6 +2471,30 @@ export async function executarManobraEsquivar(modificadoresPlanos) {
     }
 }
 
+function abrirModalGolpeBoxe(bonus) {
+    return new Promise((resolve) => {
+        document.getElementById("modal-golpe-boxe")?.remove();
+        const modal = document.createElement("div");
+        modal.id = "modal-golpe-boxe";
+        modal.className = "panel combate-painel-jogador";
+        modal.innerHTML = `
+            <div class="combate-painel-topo">
+                <span class="eyebrow">Esquivar (Boxe)</span>
+                <button type="button" class="combate-fechar" aria-label="Fechar">×</button>
+            </div>
+            <p class="hint">Você está esquivando de que tipo de golpe?</p>
+            <div class="modal-btns">
+                <button type="button" class="btn-lime" data-golpe="desarmado">Desarmado (+${bonus.desarmado})</button>
+                <button type="button" class="btn-lime" data-golpe="armaBranca">Arma branca (+${bonus.armaBranca})</button>
+            </div>
+        `;
+        const fechar = (valor) => { modal.remove(); resolve(valor); };
+        modal.querySelector(".combate-fechar").addEventListener("click", () => fechar(null));
+        modal.querySelectorAll("[data-golpe]").forEach(btn => btn.addEventListener("click", () => fechar(btn.dataset.golpe)));
+        document.body.appendChild(modal);
+    });
+}
+
 // Calcula o modificador de perícia a aplicar numa rolagem de uso/ataque,
 // já respeitando a regra global: nível 0 (ou perícia inexistente na
 // ficha) vira -1 fixo, em vez do total calculado normalmente.
@@ -2462,9 +2502,9 @@ export async function executarManobraEsquivar(modificadoresPlanos) {
 // tagPermiteLimiteRolagemPorNivel/nivelTag do item que gerou a rolagem
 // (chamado por rolarComPericiaDoItem etc.). Sem treino (-1 fixo) não
 // aplica limite — não faz sentido capar algo que já não usa o nível.
-export function modificadorDePericiaComPenalidade(nomePericia, dadosPrimarios, pericias, modificadoresPlanos, penalidadeSaude = 0, limiteNivel = null) {
+export function modificadorDePericiaComPenalidade(nomePericia, dadosPrimarios, pericias, modificadoresPlanos, penalidadeSaude = 0, limiteNivel = null, estadoEnergia = undefined) {
     const entrada = Object.entries(pericias || {}).find(([, p]) => p.nome === nomePericia);
-    const penalidadeTotal = (Number(penalidadeSaude) || 0) + penalidadeEnergiaParaPericia(nomePericia);
+    const penalidadeTotal = (Number(penalidadeSaude) || 0) + penalidadeEnergiaParaPericia(nomePericia, estadoEnergia);
     if (!entrada || (Number(entrada[1].nivel) || 0) <= 0) {
         // Sem treino: penalidade fixa -1, mas um bônus genérico por
         // categoria (ex.: Vantagem "Instinto Físico Apurado", testes_fisicos)
@@ -2997,7 +3037,7 @@ export function htmlCheckboxesOcasionais(ocasionais, nomePericia) {
 // cada modificador que mudou de estado (mesmo padrão fire-and-forget
 // de alternarAtivoEntidade — a sincronização em tempo real cuida do
 // resto, inclusive de refletir na aba Perícias depois).
-export function lerDeltaOcasionais(container, ocasionais) {
+export function lerDeltaOcasionais(container, ocasionais, baseAlvo = null) {
     let delta = 0;
     if (!container) return delta;
     container.querySelectorAll(".ocasional-check").forEach(chk => {
@@ -3005,7 +3045,7 @@ export function lerDeltaOcasionais(container, ocasionais) {
         if (!o) return;
         if (chk.checked !== o.ativo) {
             delta += (chk.checked ? o.valor : -o.valor);
-            alternarModificadorOcasional(o, chk.checked);
+            alternarModificadorOcasional(o, chk.checked, baseAlvo);
         }
     });
     return delta;
@@ -3068,6 +3108,15 @@ function ocasionaisDificuldadeAcertarDoGolpe(nomePericia) {
 // 2 em Derrubar), nunca sobrescreve. Devolve a lista de ocasionais
 // (pode vir vazia) pra guardar no contexto da manobra e reaproveitar
 // depois, em alvoConfirmar, na hora de ler o delta.
+function anexarDificuldadeNoCampoExtra(nomePericia) {
+    const ocasionais = ocasionaisDificuldadeAcertarDoGolpe(nomePericia);
+    if (ocasionais.length) {
+        el.alvoCampoExtra.style.display = "block";
+        el.alvoCampoExtra.innerHTML += htmlCheckboxesOcasionaisDificuldade(ocasionais);
+    }
+    return ocasionais;
+}
+
 function anexarOcasionaisNoCampoExtra(nomePericia) {
     const ocasionais = modificadoresOcasionaisDaPericia(estado.fichaAtual, nomePericia);
     if (ocasionais.length) {
@@ -3438,6 +3487,34 @@ function abrirModalEscolherItemDestrave(itensDestrave, veiculoNome) {
 // de sempre: só rola a perícia, sem alvo. Arma de fogo de verdade exige
 // carregador anexado com munição — puxar o gatilho gasta 1 projétil na
 // hora, acerte ou erre.
+// Contra-ataque imediato do Aparar (manual: "pode atacar imediatamente com
+// modificador -1"). Vale pra QUALQUER golpe do personagem que aparou — arma
+// do inventário OU golpe da aba de Combate (Soco, Chute, Joelhada...) — e
+// mira sozinho em quem atacou. O contra-ataque guardado só é consumido
+// depois de confirmar (cancelar não perde ele). Devolve true quando tratou o
+// golpe (não deve seguir pro ataque normal).
+export async function tentarContraAtaqueDoAparar(it, modificadoresPlanos) {
+    const meuPid = pidDaFichaAberta();
+    if (!meuPid) return false;
+    const guardados = estado.combateAtivoCache && estado.combateAtivoCache.contraAtaquePendente;
+    const contraAtaque = guardados ? guardados[meuPid] : null;
+    if (!contraAtaque) return false;
+    const participanteAlvo = (estado.combateAtivoCache.participantes || {})[contraAtaque.contraAlvoPid];
+    if (!participanteAlvo) {
+        // Quem foi aparado já saiu do combate: descarta e segue o fluxo normal.
+        await consumirContraAtaquePendente(meuPid);
+        return false;
+    }
+    // Dificuldade: Acertar em Ocasião Especial (mesmo checkbox do ataque normal).
+    const ocasionaisDificuldadeContra = ocasionaisDificuldadeAcertarDoGolpe(it.periciaUso);
+    const { confirmado, delta } = await abrirModalDeltaOcasionaisDificuldade(`Contra-ataque: ${it.nome}`, ocasionaisDificuldadeContra);
+    if (!confirmado) return true;
+    await consumirContraAtaquePendente(meuPid);
+    toast(`Contra-ataque do Aparar: atacando ${contraAtaque.contraAlvoNome} com modificador ${contraAtaque.modificador}.`);
+    await resolverAtaque(it, modificadoresPlanos, { ...participanteAlvo, _pid: contraAtaque.contraAlvoPid }, { modificadorExtra: contraAtaque.modificador, ehContraAtaque: true, reducaoDificuldadeOcasional: delta });
+    return true;
+}
+
 export async function iniciarUsoItem(it, modificadoresPlanos) {
     if (ehArmaComCarregador(it)) {
         const podeDisparar = await consumirMunicaoSeArmaDeFogo(it);
@@ -3477,24 +3554,7 @@ export async function iniciarUsoItem(it, modificadoresPlanos) {
         // guardado, o próximo "Usar" de uma arma/manobra já mira
         // automaticamente em quem atacou, sem passar pela seleção manual
         // de alvo, e some sozinho depois de usado (é de 1 uso só).
-        const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
-        const contraAtaque = meuPid ? await consumirContraAtaquePendente(meuPid) : null;
-        if (contraAtaque) {
-            const participanteAlvo = (estado.combateAtivoCache.participantes || {})[contraAtaque.contraAlvoPid];
-            if (participanteAlvo) {
-                // Dificuldade: Acertar em Ocasião Especial (ver
-                // abrirModalDeltaOcasionaisDificuldade acima) — mesmo
-                // checkbox oferecido em abrirModalSelecionarAlvo pro
-                // ataque normal, só que este golpe pula aquele modal
-                // (contra-ataque mira automaticamente em quem atacou).
-                const ocasionaisDificuldadeContra = ocasionaisDificuldadeAcertarDoGolpe(it.periciaUso);
-                const { confirmado, delta } = await abrirModalDeltaOcasionaisDificuldade(`Contra-ataque: ${it.nome}`, ocasionaisDificuldadeContra);
-                if (!confirmado) return;
-                toast(`Contra-ataque do Aparar: atacando ${contraAtaque.contraAlvoNome} com modificador ${contraAtaque.modificador}.`);
-                await resolverAtaque(it, modificadoresPlanos, { ...participanteAlvo, _pid: contraAtaque.contraAlvoPid }, { modificadorExtra: contraAtaque.modificador, ehContraAtaque: true, reducaoDificuldadeOcasional: delta });
-                return;
-            }
-        }
+        if (await tentarContraAtaqueDoAparar(it, modificadoresPlanos)) return;
         abrirModalSelecionarAlvo(it, modificadoresPlanos);
     } else if (ehArma(it.tag) && it.quimico && Array.isArray(it.quimico.efeitos) && it.quimico.efeitos.length) {
         // Seringa/Spray (Parte 9 — Veículo de transporte) fora de
@@ -4262,7 +4322,8 @@ export function abrirModalSelecionarAlvoAgarrar(nomePericia, modificador) {
     el.alvoCampoExtra.style.display = "none";
     el.alvoCampoExtra.innerHTML = "";
     const ocasionais = anexarOcasionaisNoCampoExtra(nomePericia);
-    contextoAlvo.agarrar = { nomePericia, modificador, ocasionais };
+    const ocasionaisDif = anexarDificuldadeNoCampoExtra(nomePericia);
+    contextoAlvo.agarrar = { nomePericia, modificador, ocasionais, ocasionaisDif };
     if (!preencherOpcoesDeAlvo()) { toast("Não há outros participantes no combate pra agarrar.", "erro"); contextoAlvo.agarrar = null; return; }
     el.modalSelecionarAlvo.classList.add("active");
 }
@@ -4274,7 +4335,8 @@ export function abrirModalSelecionarAlvoDesarmar(nomePericia, modificador) {
     el.alvoCampoExtra.style.display = "none";
     el.alvoCampoExtra.innerHTML = "";
     const ocasionais = anexarOcasionaisNoCampoExtra(nomePericia);
-    contextoAlvo.desarmar = { nomePericia, modificador, ocasionais };
+    const ocasionaisDif = anexarDificuldadeNoCampoExtra(nomePericia);
+    contextoAlvo.desarmar = { nomePericia, modificador, ocasionais, ocasionaisDif };
     if (!preencherOpcoesDeAlvo()) { toast("Não há outros participantes no combate pra desarmar.", "erro"); contextoAlvo.desarmar = null; return; }
     el.modalSelecionarAlvo.classList.add("active");
 }
@@ -4301,7 +4363,8 @@ export function abrirModalSelecionarAlvoDerrubar(nomePericia, modificador, nivel
         el.alvoCampoExtra.innerHTML = "";
     }
     const ocasionais = anexarOcasionaisNoCampoExtra(nomePericia);
-    contextoAlvo.derrubar = { nomePericia, modificador, ocasionais };
+    const ocasionaisDif = anexarDificuldadeNoCampoExtra(nomePericia);
+    contextoAlvo.derrubar = { nomePericia, modificador, ocasionais, ocasionaisDif };
     if (!preencherOpcoesDeAlvo()) { toast("Não há outros participantes no combate pra derrubar.", "erro"); contextoAlvo.derrubar = null; return; }
     el.modalSelecionarAlvo.classList.add("active");
 }
@@ -4320,7 +4383,8 @@ export function abrirModalSelecionarAlvoImobilizar(nomePericia, modificador) {
     el.alvoCampoExtra.style.display = "none";
     el.alvoCampoExtra.innerHTML = "";
     const ocasionais = anexarOcasionaisNoCampoExtra(nomePericia);
-    contextoAlvo.imobilizar = { nomePericia, modificador, ocasionais };
+    const ocasionaisDif = anexarDificuldadeNoCampoExtra(nomePericia);
+    contextoAlvo.imobilizar = { nomePericia, modificador, ocasionais, ocasionaisDif };
     el.alvoSelect.innerHTML = "";
     opcoes.forEach(([pid, p]) => {
         const opt = document.createElement("option");
@@ -4355,7 +4419,8 @@ export function abrirModalSelecionarAlvoImobilizarJJ(nomeBase, modificador, nive
         el.alvoCampoExtra.innerHTML = "";
     }
     const ocasionais = anexarOcasionaisNoCampoExtra(nomeBase);
-    contextoAlvo.imobilizarJJ = { nomeBase, modificador, nivelJJ, ocasionais };
+    const ocasionaisDif = anexarDificuldadeNoCampoExtra(nomeBase);
+    contextoAlvo.imobilizarJJ = { nomeBase, modificador, nivelJJ, ocasionais, ocasionaisDif };
     el.alvoSelect.innerHTML = "";
     opcoes.forEach(([pid, p]) => {
         const opt = document.createElement("option");
@@ -4373,7 +4438,7 @@ export function abrirModalSelecionarAlvoImobilizarJJ(nomeBase, modificador, nive
 // Imobilizar (CQC/Jiu Jitsu) que filtra por Derrubado.
 export function abrirModalQuebrarOssosJJ(modificadorNaoUsado, nivelJJ) {
     const participantes = (estado.combateAtivoCache && estado.combateAtivoCache.participantes) || {};
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     const opcoes = Object.entries(participantes).filter(([, p]) => p.imobilizado && p.imobilizado.ativo && meuPid && p.imobilizado.porPid === meuPid);
     if (!opcoes.length) { toast("Você precisa estar Imobilizando alguém agora pra Quebrar ossos.", "erro"); return; }
 
@@ -4484,7 +4549,7 @@ export function abrirModalBonusIniciativaCQC(elegiveis) {
 // mesmo bypass. Só chamada quando dispararAvancarDisponivel &&
 // !dispararAvancarUsado (ver badge/botão no Gerenciador de Combate).
 export function abrirModalDispararAvancar() {
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     const meuParticipante = meuPid && estado.combateAtivoCache.participantes && estado.combateAtivoCache.participantes[meuPid];
     if (!meuParticipante || !meuParticipante.dispararAvancarDisponivel || meuParticipante.dispararAvancarUsado) {
         toast("Disparar e Avançar não está disponível agora.", "erro");
@@ -4542,7 +4607,7 @@ export function abrirModalDispararAvancar() {
 }
 
 async function resolverDispararAvancar(alvoId, itemPistola, reducaoDificuldadeOcasional = 0) {
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     const meuParticipante = meuPid && estado.combateAtivoCache.participantes && estado.combateAtivoCache.participantes[meuPid];
     if (!meuParticipante || !meuParticipante.dispararAvancarDisponivel || meuParticipante.dispararAvancarUsado) {
         toast("Disparar e Avançar não está disponível agora.", "erro");
@@ -4588,6 +4653,7 @@ export function abrirModalArremessar(nomePericia, modificadorBase) {
     // Agarrar/Desarmar/Derrubar/Delimitar/Retomar/Imobilizar — Arremessar
     // não passava por isso ainda.
     const ocasionaisArremessar = modificadoresOcasionaisDaPericia(estado.fichaAtual, nomePericia);
+    const ocasionaisDificuldade = ocasionaisDificuldadeAcertarDoGolpe(nomePericia);
 
     let modal = document.getElementById("modal-arremessar-cqc");
     if (!modal) {
@@ -4608,7 +4674,7 @@ export function abrirModalArremessar(nomePericia, modificadorBase) {
         <select id="arremessar-alvo-select">${opts}</select>
         <label for="arremessar-combatentes-input" style="margin-top:8px;">Combatentes adicionais (além de 1, máx. 2)</label>
         <input type="number" id="arremessar-combatentes-input" min="0" max="2" value="0" step="1">
-        <div id="arremessar-ocasionais-lista">${htmlCheckboxesOcasionais(ocasionaisArremessar, nomePericia)}</div>
+        <div id="arremessar-ocasionais-lista">${htmlCheckboxesOcasionais(ocasionaisArremessar, nomePericia)}${htmlCheckboxesOcasionaisDificuldade(ocasionaisDificuldade)}</div>
         <button type="button" class="btn-lime" id="btn-confirmar-arremessar" style="margin-top:10px;width:100%;">Arremessar</button>
     `;
     modal.querySelector(".combate-fechar").addEventListener("click", () => modal.remove());
@@ -4621,9 +4687,10 @@ export function abrirModalArremessar(nomePericia, modificadorBase) {
         }
         const combatentesInput = document.getElementById("arremessar-combatentes-input");
         const bonusPorAlvoExtra = Math.min(2, Math.max(0, Number(combatentesInput.value) || 0));
+        const reducaoAcertar = reducaoAcertarDaManobra(nomePericia, modal.querySelector("#arremessar-ocasionais-lista"), ocasionaisDificuldade);
         const deltaOcasional = lerDeltaOcasionais(modal.querySelector("#arremessar-ocasionais-lista"), ocasionaisArremessar);
         modal.remove();
-        await resolverArremessar(nomePericia, modificadorBase + deltaOcasional, alvoId, bonusPorAlvoExtra);
+        await resolverArremessar(nomePericia, modificadorBase + deltaOcasional, alvoId, bonusPorAlvoExtra, reducaoAcertar);
     });
 }
 
@@ -4719,35 +4786,51 @@ export async function resetarDisparosTurno() {
 // definirAgarrado em mestre.js): golpes de alcance médio/longo da
 // vítima ficam bloqueados e o dano dela sai pela metade, até alguém
 // soltar o agarrão (botão "Soltar" na lista de combate).
+// "Dificuldade: Ser acertado" (dificuldade:defesa) do alvo — vale nas
+// manobras igual vale nos ataques com arma e desarmados.
+async function bonusDefesaDoAlvo(tipo, refId) {
+    const alvo = await carregarAlvo(tipo, refId);
+    return alvo ? somaModificadoresPara("dificuldade:defesa", alvo.modificadores) : 0;
+}
+
+// "Dificuldade: Acertar" de quem ataca (geral + por perícia), já contando
+// as Ocasiões Especiais marcadas em `container`. Os permanentes são
+// somados ANTES de ler as checkboxes (ler grava a marcação).
+export function reducaoAcertarDaManobra(nomePericia, container = null, ocasionais = []) {
+    const mods = modificadoresAtuais();
+    const base = somaModificadoresPara("dificuldade:acertar", mods)
+        + somaModificadoresPara(`dificuldade:acertar:pericia:${nomePericia}`, mods);
+    return base + lerDeltaOcasionaisDificuldade(container, ocasionais);
+}
+
+// Quanto a dificuldade de uma manobra muda pra este alvo — mesmas regras
+// do ataque com arma/desarmado.
+async function ajusteDificuldadeManobra(participante, nomePericia) {
+    const reducao = participante._reducaoAcertar ?? reducaoAcertarDaManobra(nomePericia);
+    const derrubado = (participante.derrubado && participante.derrubado.ativo) ? 3 : 0;
+    return (await bonusDefesaDoAlvo(participante.tipo, participante.refId)) - reducao - derrubado;
+}
+
 export async function resolverAgarrar(nomePericia, modificador, participante) {
     const consumo = checarConsumoDeAcao(nomePericia === "CQC");
     if (!consumo) return;
     const participanteIdParaGastarAcao = consumo.participanteId;
 
     const nomeAtacante = estado.fichaAtual?.config?.nomeExibicao || estado.sessao?.nome || "Jogador";
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     const brutoAtaque = rolarD20();
     const resultadoAtaque = brutoAtaque + modificador;
 
     let dificuldade, nomeAlvo;
     try {
-        if (participante.tipo === "ficha") {
-            const snap = await get(ref(db, caminhoMesa(`fichas/${participante.refId}`)));
-            if (!snap.exists()) { toast("Ficha do alvo não encontrada (pode ter sido removida).", "erro"); return; }
-            const fichaAlvo = normalizarFicha(snap.val());
-            nomeAlvo = (fichaAlvo.config && fichaAlvo.config.nomeExibicao) || participante.nome;
-            dificuldade = calcularDificuldadeDefesaJogador(fichaAlvo.dados, "forca", coletarModificadores(fichaAlvo), 10);
-        } else {
-            const snap = await get(ref(db, caminhoMesa(`npcs/${participante.refId}`)));
-            if (!snap.exists()) { toast("NPC alvo não encontrado (pode ter sido removido).", "erro"); return; }
-            const npc = snap.val();
-            nomeAlvo = npc.nome || participante.nome;
-            // NPC "rápido" (sem mini-ficha detalhada) não tem Força
-            // cadastrada — usa Constituição como aproximação (mesma que
-            // o resto do sistema já usa pra esses NPCs mais simples).
-            const forcaAlvo = npc.modoDetalhado ? (Number(npc.atributosPrimarios?.forca) || 0) : (Number(npc.constituicao) || 0);
-            dificuldade = 10 + forcaAlvo;
-        }
+        const alvo = await carregarAlvo(participante.tipo, participante.refId);
+        if (!alvo) { toast("Alvo não encontrado (pode ter sido removido).", "erro"); return; }
+        nomeAlvo = (alvo.ficha && alvo.ficha.config && alvo.ficha.config.nomeExibicao) || alvo.raw.nome || participante.nome;
+        // NPC "rápido" só tem Constituição cadastrada.
+        dificuldade = alvo.ficha
+            ? calcularDificuldadeDefesaJogador(alvo.ficha.dados, "forca", alvo.modificadores, 10)
+            : 10 + (Number(alvo.raw.constituicao) || 0);
+        dificuldade += await ajusteDificuldadeManobra(participante, nomePericia);
     } catch (err) {
         console.error(err);
         toast("Falha ao buscar dados do alvo.", "erro");
@@ -4815,6 +4898,7 @@ export async function resolverDesarmar(nomePericia, modificador, participante) {
             nomeAlvo = snap.val().nome || participante.nome;
             caminhoInventarioAlvo = `npcs/${participante.refId}/inventario`;
         }
+        dificuldade += await ajusteDificuldadeManobra(participante, nomePericia);
     } catch (err) {
         console.error(err);
         toast("Falha ao buscar dados do alvo.", "erro");
@@ -4894,26 +4978,20 @@ export async function resolverDerrubar(nomePericia, modificador, participante, u
     const participanteIdParaGastarAcao = consumo.participanteId;
 
     const nomeAtacante = estado.fichaAtual?.config?.nomeExibicao || estado.sessao?.nome || "Jogador";
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     const brutoAtaque = rolarD20();
     const resultadoAtaque = brutoAtaque + modificador;
 
     let dificuldade, nomeAlvo;
     try {
-        if (participante.tipo === "ficha") {
-            const snap = await get(ref(db, caminhoMesa(`fichas/${participante.refId}`)));
-            if (!snap.exists()) { toast("Ficha do alvo não encontrada (pode ter sido removida).", "erro"); return; }
-            const fichaAlvo = normalizarFicha(snap.val());
-            nomeAlvo = (fichaAlvo.config && fichaAlvo.config.nomeExibicao) || participante.nome;
-            dificuldade = calcularDificuldadeDefesaJogador(fichaAlvo.dados, "constituicao", coletarModificadores(fichaAlvo), 10);
-        } else {
-            const snap = await get(ref(db, caminhoMesa(`npcs/${participante.refId}`)));
-            if (!snap.exists()) { toast("NPC alvo não encontrado (pode ter sido removido).", "erro"); return; }
-            const npc = snap.val();
-            nomeAlvo = npc.nome || participante.nome;
-            const constituicaoAlvo = npc.modoDetalhado ? (Number(npc.atributosPrimarios?.constituicao) || 0) : (Number(npc.constituicao) || 0);
-            dificuldade = 10 + constituicaoAlvo;
-        }
+        const alvo = await carregarAlvo(participante.tipo, participante.refId);
+        if (!alvo) { toast("Alvo não encontrado (pode ter sido removido).", "erro"); return; }
+        nomeAlvo = (alvo.ficha && alvo.ficha.config && alvo.ficha.config.nomeExibicao) || alvo.raw.nome || participante.nome;
+        // NPC "rápido" só tem Constituição cadastrada.
+        dificuldade = alvo.ficha
+            ? calcularDificuldadeDefesaJogador(alvo.ficha.dados, "constituicao", alvo.modificadores, 10)
+            : 10 + (Number(alvo.raw.constituicao) || 0);
+        dificuldade += await ajusteDificuldadeManobra(participante, nomePericia);
     } catch (err) {
         console.error(err);
         toast("Falha ao buscar dados do alvo.", "erro");
@@ -5042,7 +5120,7 @@ export async function resolverImobilizar(nomePericia, modificador, participante)
     const participanteIdParaGastarAcao = consumo.participanteId;
 
     const nomeAtacante = estado.fichaAtual?.config?.nomeExibicao || estado.sessao?.nome || "Jogador";
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     const brutoAtaque = rolarD20();
     const resultadoAtaque = brutoAtaque + modificador;
 
@@ -5059,6 +5137,7 @@ export async function resolverImobilizar(nomePericia, modificador, participante)
             if (!snap.exists()) { toast("NPC alvo não encontrado (pode ter sido removido).", "erro"); return; }
             nomeAlvo = snap.val().nome || participante.nome;
         }
+        dificuldade += await ajusteDificuldadeManobra(participante, nomePericia);
     } catch (err) {
         console.error(err);
         toast("Falha ao buscar dados do alvo.", "erro");
@@ -5103,31 +5182,10 @@ export async function resolverImobilizar(nomePericia, modificador, participante)
 // como aproximação, igual resolverAgarrar já faz, e não tem perícia
 // Jiu Jitsu pra comparar.
 async function calcularMelhorForcaOuJiuJitsuAlvo(alvoTipo, alvoRefId) {
-    if (alvoTipo === "ficha") {
-        const snap = await get(ref(db, caminhoMesa(`fichas/${alvoRefId}`)));
-        if (!snap.exists()) return -1;
-        const fichaAlvo = normalizarFicha(snap.val());
-        const modificadoresPlanos = coletarModificadores(fichaAlvo);
-        const pvMaxCalc = Math.round(calcularDerivados(fichaAlvo.dados, modificadoresPlanos).recursos.pv.total) + (Number(fichaAlvo.dados.pvBonusExtra) || 0);
-        const overridePv = fichaAlvo.dados.pvMaximoOverride;
-        const pvMax = (overridePv !== null && overridePv !== undefined && overridePv !== "") ? (Number(overridePv) || 0) : pvMaxCalc;
-        const pvAtual = (fichaAlvo.dados.pvAtual !== null && fichaAlvo.dados.pvAtual !== undefined) ? Number(fichaAlvo.dados.pvAtual) : pvMax;
-        const temTolerancia = temPericiaTreinada(fichaAlvo.pericias, "Tolerância");
-        const estadoSaude = calcularEstadoSaude(pvAtual, pvMax, temTolerancia, false);
-        const forcaAlvo = atributoPrimarioEfetivo(fichaAlvo.dados, "forca", modificadoresPlanos);
-        const jjAlvo = modificadorDePericiaComPenalidade("Jiu Jitsu", fichaAlvo.dados, fichaAlvo.pericias, modificadoresPlanos, estadoSaude.penalidadeTestes);
-        return Math.max(forcaAlvo, jjAlvo);
-    }
-    const snap = await get(ref(db, caminhoMesa(`npcs/${alvoRefId}`)));
-    if (!snap.exists()) return -1;
-    const npc = snap.val();
-    const forcaAlvo = npc.modoDetalhado ? (Number(npc.atributosPrimarios?.forca) || 0) : (Number(npc.constituicao) || 0);
-    let jjAlvo = -1;
-    if (npc.modoDetalhado && npc.periciasNpc) {
-        const entrada = Object.values(npc.periciasNpc).find(p => p.nome === "Jiu Jitsu");
-        jjAlvo = entrada ? (Number(entrada.nivel) || 0) : -1;
-    }
-    return Math.max(forcaAlvo, jjAlvo);
+    const alvo = await carregarAlvo(alvoTipo, alvoRefId);
+    if (!alvo) return -1;
+    if (!alvo.ficha) return Math.max(Number(alvo.raw.constituicao) || 0, -1);
+    return Math.max(atributoPrimarioEfetivo(alvo.ficha.dados, "forca", alvo.modificadores), modPericiaDoAlvo(alvo, "Jiu Jitsu"));
 }
 
 // Verifica se o alvo já tem a perícia Jiu Jitsu treinada (nível > 0) —
@@ -5163,7 +5221,7 @@ export async function resolverImobilizarJiuJitsu(nomeBase, modificador, nivelJJ,
     const participanteIdParaGastarAcao = consumo.participanteId;
 
     const nomeAtacante = estado.fichaAtual?.config?.nomeExibicao || estado.sessao?.nome || "Jogador";
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     const brutoAtaque = rolarD20();
     const resultadoAtaque = brutoAtaque + modificador;
 
@@ -5180,6 +5238,7 @@ export async function resolverImobilizarJiuJitsu(nomeBase, modificador, nivelJJ,
             if (!snap.exists()) { toast("NPC alvo não encontrado (pode ter sido removido).", "erro"); return; }
             nomeAlvo = snap.val().nome || participante.nome;
         }
+        dificuldade += await ajusteDificuldadeManobra(participante, nomeBase);
     } catch (err) {
         console.error(err);
         toast("Falha ao buscar dados do alvo.", "erro");
@@ -5355,13 +5414,13 @@ export async function tentarLibertarImobilizado(participanteId) {
 // alvo, com dificuldade +2 (mais difícil que o Derrubar corpo a corpo
 // comum), usando a mesma infraestrutura de definirDerrubado/
 // resolverDerrubar.
-async function resolverArremessar(nomePericia, modificadorBase, alvoId, bonusPorAlvoExtra) {
+async function resolverArremessar(nomePericia, modificadorBase, alvoId, bonusPorAlvoExtra, reducaoAcertar) {
     const consumo = checarConsumoDeAcao(true); // Arremessar só rola CQC (MANOBRA_ARREMESSAR_CQC)
     if (!consumo) return;
     const participanteIdParaGastarAcao = consumo.participanteId;
 
     const nomeAtacante = estado.fichaAtual?.config?.nomeExibicao || estado.sessao?.nome || "Jogador";
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     const modificadorAtaque = modificadorBase + bonusPorAlvoExtra;
     const forcaAtacante = atributoPrimarioEfetivo(estado.fichaAtual.dados, "forca", modificadoresAtuais());
     const danoArremesso = calcularDanoTotalArma({ danoBase: 0, escalaMult: 2 }, forcaAtacante); // escala C = 2x Força
@@ -5381,35 +5440,21 @@ async function resolverArremessar(nomePericia, modificadorBase, alvoId, bonusPor
     const participante = estado.combateAtivoCache.participantes && estado.combateAtivoCache.participantes[alvoId];
     if (!participante) { toast("Alvo inválido — pode ter saído do combate.", "erro"); return; }
 
-    let dificuldade, nomeAlvo, constituicaoAlvo = 0;
+    let dificuldade, nomeAlvo, constituicaoAlvo = 0, ajusteExtra = 0;
     try {
-        if (participante.tipo === "ficha") {
-            const snap = await get(ref(db, caminhoMesa(`fichas/${participante.refId}`)));
-            if (!snap.exists()) { toast(`${participante.nome}: ficha não encontrada.`, "erro"); return; }
-            const fichaAlvo = normalizarFicha(snap.val());
-            nomeAlvo = (fichaAlvo.config && fichaAlvo.config.nomeExibicao) || participante.nome;
-            const modsAlvo = coletarModificadores(fichaAlvo);
-            const agilidadeAlvo = calcularDificuldadeDefesaJogador(fichaAlvo.dados, "agilidade", modsAlvo, 0);
-            constituicaoAlvo = calcularDificuldadeDefesaJogador(fichaAlvo.dados, "constituicao", modsAlvo, 0);
-            dificuldade = 9 + agilidadeAlvo; // 10 base -1 (CQC nível 3)
+        const alvo = await carregarAlvo(participante.tipo, participante.refId);
+        if (!alvo) { toast(`${participante.nome}: alvo não encontrado.`, "erro"); return; }
+        nomeAlvo = (alvo.ficha && alvo.ficha.config && alvo.ficha.config.nomeExibicao) || alvo.raw.nome || participante.nome;
+        if (alvo.ficha) {
+            dificuldade = 9 + calcularDificuldadeDefesaJogador(alvo.ficha.dados, "agilidade", alvo.modificadores, 0); // 10 base -1 (CQC nível 3)
+            constituicaoAlvo = calcularDificuldadeDefesaJogador(alvo.ficha.dados, "constituicao", alvo.modificadores, 0);
         } else {
-            const snap = await get(ref(db, caminhoMesa(`npcs/${participante.refId}`)));
-            if (!snap.exists()) { toast(`${participante.nome}: NPC não encontrado.`, "erro"); return; }
-            const npc = snap.val();
-            nomeAlvo = npc.nome || participante.nome;
-            // Mesmo recálculo ao vivo do bloco de resolverAtaque acima —
-            // ver comentário lá pra detalhes de por que não usa mais
-            // npc.agilidade/npc.constituicao direto.
-            if (npc.modoDetalhado && npc.atributosPrimarios) {
-                const modsNpcAlvo = coletarModificadores({ vantagens: npc.vantagens });
-                const secundariosNpcAlvo = calcularSecundariosNpc(npc.atributosPrimarios, npc.secundariosOverride, modsNpcAlvo);
-                dificuldade = 9 + secundariosNpcAlvo.secundarios.agilidade.valor;
-                constituicaoAlvo = calcularDificuldadeDefesaJogador(npc.atributosPrimarios, "constituicao", modsNpcAlvo, 0);
-            } else {
-                dificuldade = 9 + (Number(npc.agilidade) || 0);
-                constituicaoAlvo = Number(npc.constituicao) || 0;
-            }
+            dificuldade = 9 + (Number(alvo.raw.agilidade) || 0);
+            constituicaoAlvo = Number(alvo.raw.constituicao) || 0;
         }
+        const ajuste = await ajusteDificuldadeManobra({ ...participante, _reducaoAcertar: reducaoAcertar }, nomePericia);
+        dificuldade += ajuste;
+        ajusteExtra = ajuste;
     } catch (err) {
         console.error(err);
         toast(`${participante.nome}: falha ao buscar dados do alvo.`, "erro");
@@ -5436,7 +5481,7 @@ async function resolverArremessar(nomePericia, modificadorBase, alvoId, bonusPor
     }
 
     // Teste de Derrubar embutido (dificuldade +2) — só se o arremesso acertou.
-    const dificuldadeDerrubar = 10 + constituicaoAlvo + 2;
+    const dificuldadeDerrubar = 10 + constituicaoAlvo + 2 + ajusteExtra;
     const brutoDerrubar = rolarD20();
     const resultadoDerrubar = brutoDerrubar + modificadorAtaque;
     let notaDerrubar;
@@ -5462,7 +5507,7 @@ export async function resolverDelimitarAlcance(nomePericia, modificador, alcance
     const participanteIdParaGastarAcao = consumo.participanteId;
 
     const nomeAtacante = estado.fichaAtual?.config?.nomeExibicao || estado.sessao?.nome || "Jogador";
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     const brutoAtaque = rolarD20();
     const resultadoAtaque = brutoAtaque + modificador;
 
@@ -8173,6 +8218,7 @@ function prepararModalItem(existente, ehBanco) {
             el.modalCategoriaBanco.value = existente.categoriaBanco || "";
         }
         atualizarCamposPorTag(existente.tag, existente.nivelTag, existente.arma, existente.periciaUso, existente.classeProtecao, existente.calibre, existente.reducoesDano, existente.carregador, existente.projetil, existente.localProtegido, { tipo: existente.materialTipo, qualidade: existente.materialQualidade, quantidade: existente.materialQuantidade }, !!existente.ehSaldo, existente.saldoValor, existente.quantidade, { subtipoPorte: existente.subtipoPorte, compartimentos: existente.compartimentos }, existente.maosNecessarias, existente.saldoNotas, existente.saldoMoedas, existente.quimico, existente.limitarRolagemPorNivel, existente.implante, existente.efeitosMedicos);
+        preencherCamposImproviso(existente);
         el.modalEquipavel.checked = !!existente.equipavel;
         // Reavalia com o checkbox "equipável" já no valor certo (a
         // chamada acima roda antes dessa linha, então via com o valor
@@ -8194,6 +8240,7 @@ function prepararModalItem(existente, ehBanco) {
             el.modalCategoriaBanco.value = "";
         }
         atualizarCamposPorTag("", null, null, null, null, null, null, null, null, null, null, false, 0, null, null, null);
+        preencherCamposImproviso(null);
         el.modalEquipavel.checked = false;
         el.modalJaEquipar.checked = false;
     }
@@ -8250,6 +8297,7 @@ function configurarAutocompleteItemBanco(ativo) {
                 el.modalDescricao.value = it.descricao || "";
                 montarListaModificadores(it.modificadores || []);
                 atualizarCamposPorTag(it.tag, it.nivelTag, it.arma, it.periciaUso, it.classeProtecao, it.calibre, it.reducoesDano, it.carregador, it.projetil, it.localProtegido, { tipo: it.materialTipo, qualidade: it.materialQualidade, quantidade: it.materialQuantidade }, !!it.ehSaldo, it.saldoValor, it.quantidade, { subtipoPorte: it.subtipoPorte, compartimentos: it.compartimentos }, it.maosNecessarias, it.saldoNotas, it.saldoMoedas, it.quimico, it.limitarRolagemPorNivel, it.implante, it.efeitosMedicos);
+                preencherCamposImproviso(it);
                 el.modalEquipavel.checked = !!it.equipavel;
                 atualizarCampoJaEquipar();
                 el.modalItemBancoOpcoes.style.display = "none";
@@ -8265,6 +8313,7 @@ function configurarAutocompleteItemBanco(ativo) {
                 el.modalNome.value = d.nome;
                 el.modalTag.value = "droga";
                 atualizarCamposPorTag("droga", null, null, null, null, null, null, null, null, null, null, false, 0, null, null, null);
+                preencherCamposImproviso(null);
                 const notas = [d.efeito, d.testeVicio ? `Vício: ${d.testeVicio}` : "", d.testeOverdose ? `Overdose: ${d.testeOverdose}` : ""].filter(Boolean).join("\n");
                 el.modalDescricao.value = notas;
                 montarListaModificadores(d.modificadores || []);
@@ -8340,7 +8389,51 @@ export function atualizarVisibilidadeCalibre(calibreAtual) {
 // só quando a tag é Arma E a perícia vinculada selecionada é uma das
 // perícias de Arma de Fogo (pequeno/médio/grande porte). Chamada ao
 // abrir o modal e sempre que a perícia vinculada mudar.
+// Dano/escala "de improviso" (ferramenta, eletrônico, arma de fogo usada
+// como porrete ou jogada) e "Feita para arremesso". Arma que não é de
+// fogo já tem dano próprio, então só mostra a marcação.
+const TAGS_SEM_IMPROVISO = ["explosivo", "produto_quimico", "colete", "biomecanica", "dinheiro", "veiculo", "recipiente", "vestimenta"];
+
+export function atualizarCamposImproviso() {
+    const campo = document.getElementById("modal-campo-improviso");
+    if (!campo) return;
+    const tagKey = el.modalTag.value;
+    const periciaAtual = el.modalCampoPericiaUso.style.display !== "none" ? el.modalPericiaUso.value : null;
+    const mostra = !!tagKey && !TAGS_SEM_IMPROVISO.includes(tagKey);
+    campo.style.display = mostra ? "block" : "none";
+    const armaBranca = ehArma(tagKey) && !ehArmaDeFogo(periciaAtual);
+    document.getElementById("modal-campo-improviso-dano").style.display = (mostra && !armaBranca) ? "block" : "none";
+}
+
+export function preencherCamposImproviso(item) {
+    const escala = document.getElementById("modal-improviso-escala");
+    if (!escala) return;
+    escala.innerHTML = `<option value="">Sem escala</option>`
+        + ESCALAS_ARMA.map(e => `<option value="${e.key}">${e.label}</option>`).join("");
+    escala.value = item?.escalaImproviso || "";
+    const tipo = document.getElementById("modal-improviso-tipo");
+    tipo.innerHTML = TIPOS_DANO.map(t => `<option value="${t.key}">${t.label}</option>`).join("");
+    tipo.value = item?.tipoImproviso || "contusao";
+    document.getElementById("modal-improviso-dano").value = item?.danoImproviso ?? "";
+    document.getElementById("modal-arremesso").checked = !!item?.arremesso;
+    atualizarCamposImproviso();
+}
+
+export function lerCamposImproviso() {
+    const campo = document.getElementById("modal-campo-improviso");
+    const visivel = campo && campo.style.display !== "none";
+    const comDano = visivel && document.getElementById("modal-campo-improviso-dano").style.display !== "none";
+    const dano = comDano ? document.getElementById("modal-improviso-dano").value.trim() : "";
+    return {
+        arremesso: visivel ? document.getElementById("modal-arremesso").checked : false,
+        danoImproviso: dano === "" ? null : Math.max(0, Number(dano) || 0),
+        escalaImproviso: comDano ? (document.getElementById("modal-improviso-escala").value || null) : null,
+        tipoImproviso: comDano ? (document.getElementById("modal-improviso-tipo").value || null) : null
+    };
+}
+
 export function atualizarVisibilidadeArmaFogo(armaConfig) {
+    atualizarCamposImproviso();
     const tagKey = el.modalTag.value;
     const periciaAtual = el.modalCampoPericiaUso.style.display !== "none" ? el.modalPericiaUso.value : null;
     const ehFogo = ehArma(tagKey) && ehArmaDeFogo(periciaAtual);
@@ -9781,6 +9874,7 @@ async function salvarItemBancoDoModal(id) {
         volumeUnitario,
         tamanho,
         maosNecessarias,
+        ...lerCamposImproviso(),
         subtipoPorte,
         compartimentos,
         quantidade,
@@ -10562,6 +10656,12 @@ export function avaliarReacaoPendente() {
         el.modalReacaoDefesa.classList.remove("active");
         return;
     }
+    // Mestre que dispensou o modal desta reação responde pelo cartão do
+    // Painel de Ações Pendentes / Gerenciador de Combate.
+    if (estado.isMestre && estado.reacaoModalDispensada === r.timestamp) {
+        el.modalReacaoDefesa.classList.remove("active");
+        return;
+    }
     renderizarReacaoPendente(r);
 }
 
@@ -10581,122 +10681,35 @@ export function avaliarReacaoPendente() {
 // "rápido" usa a Agilidade solta cadastrada nele (sem perícias, então
 // nunca tem Boxe).
 export async function calcularModEsquivarParticipante(alvoTipo, alvoRefId, ataqueArmaBranca) {
-    if (alvoTipo === "ficha") {
-        const snap = await get(ref(db, caminhoMesa(`fichas/${alvoRefId}`)));
-        if (!snap.exists()) return 0;
-        const fichaAlvo = normalizarFicha(snap.val());
-        const modificadoresPlanos = coletarModificadores(fichaAlvo);
-        const derivados = calcularDerivados(fichaAlvo.dados, modificadoresPlanos);
-        const pvMaxCalc = Math.round(derivados.recursos.pv.total) + (Number(fichaAlvo.dados.pvBonusExtra) || 0);
-        const overridePv = fichaAlvo.dados.pvMaximoOverride;
-        const pvMax = (overridePv !== null && overridePv !== undefined && overridePv !== "") ? (Number(overridePv) || 0) : pvMaxCalc;
-        const pvAtual = (fichaAlvo.dados.pvAtual !== null && fichaAlvo.dados.pvAtual !== undefined) ? Number(fichaAlvo.dados.pvAtual) : pvMax;
-        const temTolerancia = temPericiaTreinada(fichaAlvo.pericias, "Tolerância");
-        const estadoSaude = calcularEstadoSaude(pvAtual, pvMax, temTolerancia, false);
-        const energiaMax = Math.round(derivados.recursos.energia.total);
-        const energiaAtual = (fichaAlvo.dados.energiaAtual !== null && fichaAlvo.dados.energiaAtual !== undefined) ? Number(fichaAlvo.dados.energiaAtual) : energiaMax;
-        const estadoEnergia = calcularEstadoEnergia(energiaAtual, energiaMax, false);
-        const modAgilidade = Math.round(derivados.secundarios.agilidade.total) + estadoSaude.penalidadeTestes + estadoEnergia.penalidadeFisica;
-        const entradaBoxe = Object.entries(fichaAlvo.pericias || {}).find(([, p]) => p.nome === "Boxe");
-        const bonusBoxe = entradaBoxe ? bonusEsquivaBoxe(entradaBoxe[1].nivel) : null;
-        const extraBoxe = bonusBoxe ? (ataqueArmaBranca ? bonusBoxe.armaBranca : bonusBoxe.desarmado) : 0;
-        return modAgilidade + extraBoxe;
-    }
-    const snap = await get(ref(db, caminhoMesa(`npcs/${alvoRefId}`)));
-    if (!snap.exists()) return 0;
-    const npc = snap.val();
-    if (npc.modoDetalhado && npc.atributosPrimarios) {
-        const modificadoresVantagensNpc = coletarModificadores({ vantagens: npc.vantagens });
-        const secundarios = calcularSecundariosNpc(npc.atributosPrimarios, npc.secundariosOverride, modificadoresVantagensNpc);
-        const pvMax = secundarios.recursos.pv.valor;
-        const pvAtual = (npc.pvAtual !== null && npc.pvAtual !== undefined) ? Number(npc.pvAtual) : pvMax;
-        const temTolerancia = temPericiaTreinada(npc.periciasNpc, "Tolerância");
-        const estadoSaude = calcularEstadoSaude(pvAtual, pvMax, temTolerancia, false);
-        const energiaMax = secundarios.recursos.energia.valor;
-        const energiaAtual = (npc.energiaAtual !== null && npc.energiaAtual !== undefined) ? Number(npc.energiaAtual) : energiaMax;
-        const estadoEnergia = calcularEstadoEnergia(energiaAtual, energiaMax, false);
-        const modAgilidade = Math.round(secundarios.secundarios.agilidade.valor) + estadoSaude.penalidadeTestes + estadoEnergia.penalidadeFisica;
-        const entradaBoxe = npc.periciasNpc ? Object.entries(npc.periciasNpc).find(([, p]) => p.nome === "Boxe") : null;
-        const bonusBoxe = entradaBoxe ? bonusEsquivaBoxe(entradaBoxe[1].nivel) : null;
-        const extraBoxe = bonusBoxe ? (ataqueArmaBranca ? bonusBoxe.armaBranca : bonusBoxe.desarmado) : 0;
-        return modAgilidade + extraBoxe;
-    }
-    return Number(npc.agilidade) || 0;
+    const alvo = await carregarAlvo(alvoTipo, alvoRefId);
+    if (!alvo) return 0;
+    const testesFisicos = somaModificadoresPara("testes_fisicos", alvo.modificadores);
+    if (!alvo.ficha) return (Number(alvo.raw.agilidade) || 0) + somaModificadoresPara("secundario:agilidade", alvo.modificadores) + testesFisicos;
+    const modAgilidade = Math.round(alvo.derivados.secundarios.agilidade.total) + alvo.estadoSaude.penalidadeTestes + alvo.estadoEnergia.penalidadeFisica;
+    const boxe = Object.values(alvo.ficha.pericias || {}).find(p => p.nome === "Boxe");
+    const bonusBoxe = boxe ? bonusEsquivaBoxe(boxe.nivel) : null;
+    return modAgilidade + testesFisicos + (bonusBoxe ? (ataqueArmaBranca ? bonusBoxe.armaBranca : bonusBoxe.desarmado) : 0);
+}
+
+function modPericiaDoAlvo(alvo, nomePericia) {
+    return modificadorDePericiaComPenalidade(nomePericia, alvo.ficha.dados, alvo.ficha.pericias, alvo.modificadores, alvo.estadoSaude.penalidadeTestes, null, alvo.estadoEnergia);
 }
 
 // Modificador (d20 + isso) do teste de Aparar de quem RECEBEU o golpe —
-// busca os dados de perícia mais atuais direto do banco (funciona tanto
-// pra um jogador quanto pra um NPC, detalhado ou "rápido"). Segue a
-// MESMA regra de qualquer outro teste de perícia: nível 0/perícia
-// ausente vira -1 fixo (destreinado), já com a penalidade de estado de
-// saúde embutida (Machucado/Muito Machucado). NPC "rápido" (sem
-// perícias estruturadas cadastradas) não tem como saber se está
-// treinado — sempre conta como destreinado (-1).
+// mesma regra pra jogador e NPC detalhado. NPC "rápido" não tem perícias:
+// sempre destreinado (-1).
 export async function calcularModApararParticipante(alvoTipo, alvoRefId, nomePericia) {
-    if (alvoTipo === "ficha") {
-        const snap = await get(ref(db, caminhoMesa(`fichas/${alvoRefId}`)));
-        if (!snap.exists()) return -1;
-        const fichaAlvo = normalizarFicha(snap.val());
-        const modificadoresPlanos = coletarModificadores(fichaAlvo);
-        const pvMaxCalc = Math.round(calcularDerivados(fichaAlvo.dados, modificadoresPlanos).recursos.pv.total) + (Number(fichaAlvo.dados.pvBonusExtra) || 0);
-        const overridePv = fichaAlvo.dados.pvMaximoOverride;
-        const pvMax = (overridePv !== null && overridePv !== undefined && overridePv !== "") ? (Number(overridePv) || 0) : pvMaxCalc;
-        const pvAtual = (fichaAlvo.dados.pvAtual !== null && fichaAlvo.dados.pvAtual !== undefined) ? Number(fichaAlvo.dados.pvAtual) : pvMax;
-        const temTolerancia = temPericiaTreinada(fichaAlvo.pericias, "Tolerância");
-        const estadoSaude = calcularEstadoSaude(pvAtual, pvMax, temTolerancia, false);
-        return modificadorDePericiaComPenalidade(nomePericia, fichaAlvo.dados, fichaAlvo.pericias, modificadoresPlanos, estadoSaude.penalidadeTestes);
-    }
-    const snap = await get(ref(db, caminhoMesa(`npcs/${alvoRefId}`)));
-    if (!snap.exists()) return -1;
-    const npc = snap.val();
-    if (npc.modoDetalhado && npc.periciasNpc) {
-        const entrada = Object.values(npc.periciasNpc).find(p => p.nome === nomePericia);
-        const nivel = entrada ? (Number(entrada.nivel) || 0) : 0;
-        return nivel > 0 ? nivel : -1;
-    }
-    return -1;
+    const alvo = await carregarAlvo(alvoTipo, alvoRefId);
+    if (!alvo || !alvo.ficha) return -1;
+    return modPericiaDoAlvo(alvo, nomePericia);
 }
 
-// Melhor perícia do alvo dentro de uma lista fechada — usado pra
-// dificuldade de Delimitar alcance ("11 + perícia corpo a corpo do
-// alvo", lista padrão PERICIAS_APARAR, já que o manual não especifica
-// QUAL perícia) e reaproveitado pra Imobilizar (CQC nível 4, lista
-// PERICIAS_IMOBILIZAR_CQC — aí o manual É específico: "Jiu Jitsu, CQC
-// ou Briga de Rua do alvo"). Busca tudo de uma vez (não chama
-// calcularModApararParticipante em loop) pra economizar leituras.
+// Melhor perícia do alvo dentro de uma lista fechada (Delimitar alcance,
+// Imobilizar).
 async function calcularMelhorModCorpoACorpoParticipante(alvoTipo, alvoRefId, listaPericias = PERICIAS_APARAR) {
-    if (alvoTipo === "ficha") {
-        const snap = await get(ref(db, caminhoMesa(`fichas/${alvoRefId}`)));
-        if (!snap.exists()) return -1;
-        const fichaAlvo = normalizarFicha(snap.val());
-        const modificadoresPlanos = coletarModificadores(fichaAlvo);
-        const pvMaxCalc = Math.round(calcularDerivados(fichaAlvo.dados, modificadoresPlanos).recursos.pv.total) + (Number(fichaAlvo.dados.pvBonusExtra) || 0);
-        const overridePv = fichaAlvo.dados.pvMaximoOverride;
-        const pvMax = (overridePv !== null && overridePv !== undefined && overridePv !== "") ? (Number(overridePv) || 0) : pvMaxCalc;
-        const pvAtual = (fichaAlvo.dados.pvAtual !== null && fichaAlvo.dados.pvAtual !== undefined) ? Number(fichaAlvo.dados.pvAtual) : pvMax;
-        const temTolerancia = temPericiaTreinada(fichaAlvo.pericias, "Tolerância");
-        const estadoSaude = calcularEstadoSaude(pvAtual, pvMax, temTolerancia, false);
-        let melhor = -1;
-        for (const nome of listaPericias) {
-            const mod = modificadorDePericiaComPenalidade(nome, fichaAlvo.dados, fichaAlvo.pericias, modificadoresPlanos, estadoSaude.penalidadeTestes);
-            if (mod > melhor) melhor = mod;
-        }
-        return melhor;
-    }
-    const snap = await get(ref(db, caminhoMesa(`npcs/${alvoRefId}`)));
-    if (!snap.exists()) return -1;
-    const npc = snap.val();
-    if (npc.modoDetalhado && npc.periciasNpc) {
-        let melhor = -1;
-        Object.values(npc.periciasNpc).forEach(p => {
-            if (listaPericias.includes(p.nome)) {
-                const nivel = Number(p.nivel) || 0;
-                if (nivel > melhor) melhor = nivel;
-            }
-        });
-        return melhor;
-    }
-    return -1;
+    const alvo = await carregarAlvo(alvoTipo, alvoRefId);
+    if (!alvo || !alvo.ficha) return -1;
+    return Math.max(-1, ...listaPericias.map(nome => modPericiaDoAlvo(alvo, nome)));
 }
 
 export function combateTemParticipantes() {
@@ -10717,6 +10730,14 @@ export function meuParticipanteIdCombate() {
     const participantes = (estado.combateAtivoCache && estado.combateAtivoCache.participantes) || {};
     const entrada = Object.entries(participantes).find(([, p]) => p.tipo === "ficha" && p.refId === estado.fichaAtualId);
     return entrada ? entrada[0] : null;
+}
+
+// Participante da ficha que está ABERTA na tela, seja quem for: o NPC em
+// uso, a própria ficha do jogador ou a ficha de um jogador que o Mestre
+// está operando (meuParticipanteIdCombate devolve null pro Mestre).
+export function pidDaFichaAberta() {
+    if (estado.modoNpc) return npcParticipanteIdCombate();
+    return estado.isMestre ? participanteIdPorAlvo("ficha", estado.fichaAtualId) : meuParticipanteIdCombate();
 }
 
 // Equivalente a meuParticipanteIdCombate(), pro NPC que o Mestre está
@@ -10754,25 +10775,11 @@ export function participanteIdPorAlvo(tipo, refId) {
 // de Constituição (ex.: Adaptação de implante).
 export async function buscarConstituicaoAlvo(tipo, refId, somenteBruta = false) {
     try {
-        if (tipo === "ficha") {
-            const snap = await get(ref(db, caminhoMesa(`fichas/${refId}`)));
-            if (!snap.exists()) return 0;
-            const fichaAlvo = normalizarFicha(snap.val());
-            if (somenteBruta) return Number(fichaAlvo.dados.constituicao) || 0;
-            const modsAlvo = coletarModificadores(fichaAlvo);
-            return calcularDificuldadeDefesaJogador(fichaAlvo.dados, "constituicao", modsAlvo, 0);
-        }
-        const snap = await get(ref(db, caminhoMesa(`npcs/${refId}`)));
-        if (!snap.exists()) return 0;
-        const npc = snap.val();
-        if (somenteBruta) {
-            return npc.modoDetalhado ? (Number(npc.atributosPrimarios?.constituicao) || 0) : (Number(npc.constituicao) || 0);
-        }
-        if (npc.modoDetalhado && npc.atributosPrimarios) {
-            const modsNpcAlvo = coletarModificadores({ vantagens: npc.vantagens });
-            return calcularDificuldadeDefesaJogador(npc.atributosPrimarios, "constituicao", modsNpcAlvo, 0);
-        }
-        return Number(npc.constituicao) || 0;
+        const alvo = await carregarAlvo(tipo, refId);
+        if (!alvo) return 0;
+        if (!alvo.ficha) return Number(alvo.raw.constituicao) || 0;
+        if (somenteBruta) return Number(alvo.ficha.dados.constituicao) || 0;
+        return calcularDificuldadeDefesaJogador(alvo.ficha.dados, "constituicao", alvo.modificadores, 0);
     } catch (err) {
         console.error(err);
         return 0;
@@ -10810,7 +10817,7 @@ async function buscarValorPericiaAlvo(tipo, refId, nomePericia) {
 // própria, todas com o mesmo `valor` — mesmo formato plano usado em
 // toda parte (coletarModificadores/somaModificadoresPara).
 function modificadoresPenalidadeTemporizada() {
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     if (!meuPid) return [];
     const participantes = (estado.combateAtivoCache && estado.combateAtivoCache.participantes) || {};
     const statusAtivos = (participantes[meuPid] && participantes[meuPid].statusAtivos) || {};
@@ -10969,7 +10976,11 @@ export function travarAcoesForaDoTurno() {
     // isso aqui só libera os botões pra chegar até lá).
     const p = meuId ? estado.combateAtivoCache.participantes[meuId] : null;
     const temAcaoGuardada = p && Number(p.acoesGuardadas) > 0;
-    const bloquearTudo = emCombate && !!meuId && !meuTurno && !temAcaoGuardada;
+    // Contra-ataque do Aparar é imediato, mesmo fora do próprio turno: os
+    // botões precisam estar liberados pra ele poder ser usado.
+    const guardadosContra = emCombate ? estado.combateAtivoCache.contraAtaquePendente : null;
+    const temContraAtaque = !!(meuId && guardadosContra && guardadosContra[meuId]);
+    const bloquearTudo = emCombate && !!meuId && !meuTurno && !temAcaoGuardada && !temContraAtaque;
     // Fora do combate: só trava o que mira alguém (manobra/arma), não
     // as rolagens simples de perícia/atributo.
     const bloquearAlvo = emCombate && !meuId;

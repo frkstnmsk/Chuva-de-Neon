@@ -20,7 +20,7 @@ import { estado, definirLimpezaPainelMestre } from "../estado.js";
 import {
     el, escapeHtml, toast, renderizarTudo,
     nomeDeFicha, participanteIdPorAlvo, combateComIniciativaAtivo,
-} from "../ficha.js?v=20261210e-log";
+} from "../ficha.js?v=20261228c-tipo";
 import { LOCAIS_MIRA } from "../dados-manual.js";
 import { registrarRolagem } from "../calendario.js";
 import {
@@ -35,10 +35,10 @@ import {
     definirOssosQuebrados, curarOssosQuebrados,
     aplicarSangramento, aplicarInfeccao, curarInfeccao,
     registrarFeridasDeSangramento, aplicarSangramentoForaDeCombate, removerSangramentosNpc,
-} from "../mestre.js?v=20261210e-log";
-import { montarGerenciadorCombate } from "../abas/combate.js";
+} from "../mestre.js?v=20261228c-tipo";
+import { montarGerenciadorCombate } from "../abas/combate.js?v=20261228c-tipo";
 import { montarGerenciadorCenario } from "../abas/cenario.js";
-import { abrirAcaoMestre } from "./acoes-pendentes.js?v=20261210e-log";
+import { abrirAcaoMestre } from "./acoes-pendentes.js?v=20261228c-tipo";
 
 export function configurarPainelMestre() {
     // O Painel do Mestre não é mais um painel à parte que se abre por

@@ -16,9 +16,9 @@
 // ============================================================
 
 import { estado } from "../estado.js";
-import { el, escapeHtml, toast, renderizarTudo } from "../ficha.js?v=20261210e-log";
+import { el, escapeHtml, toast, renderizarTudo } from "../ficha.js?v=20261228c-tipo";
 import { rolarD20 } from "../regras.js";
-import { passarODia, passarVariosDias } from "../mestre.js?v=20261210e-log";
+import { passarODia, passarVariosDias } from "../mestre.js?v=20261228c-tipo";
 import {
     ouvirCalendario, salvarCalendario, calcularAvancoDias,
     diasSemana, climas, registrarRolagem, ouvirLogDados,

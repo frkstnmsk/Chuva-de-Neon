@@ -28,13 +28,13 @@
 import { estado } from "../estado.js";
 import {
     el, toast, podeEditarPericiaAtributo, escapeHtml, textoDetalhamento,
-    penalidadeTestesAtual, penalidadeEnergiaParaPericia, lerDeltaOcasionais,
+    penalidadeTestesAtual, penalidadeEnergiaParaPericia, lerDeltaOcasionais, reducaoAcertarDaManobra,
     alternarModificadorOcasional, abrirModalEdicao, abrirModalEscolhaEngenharia,
     rolarComPossibilidadeDeOcasionais, contextoAlvo,
     resolverAgarrar, resolverDesarmar, resolverDerrubar,
     resolverDelimitarAlcance, resolverRetomarAlcance, resolverImobilizar,
     resolverImobilizarJiuJitsu, resolverQuebrarOssosJiuJitsu
-} from "../ficha.js?v=20261210e-log";
+} from "../ficha.js?v=20261228c-tipo";
 import { resolverAtaque } from "./inventario.js";
 import { calcularTotalPericia, modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo, somaModificadoresPara } from "../regras.js";
 import { listaPericiasPorCategoria, buscarPericiaPorNome } from "../dados-manual.js";
@@ -370,22 +370,25 @@ export function configurarModalSelecionarAlvo() {
                 reducaoDificuldadeOcasional: reducaoDificuldadeOcasionalDelta
             });
         } else if (contextoAlvo.agarrar) {
-            const { nomePericia, modificador, ocasionais } = contextoAlvo.agarrar;
+            const { nomePericia, modificador, ocasionais, ocasionaisDif } = contextoAlvo.agarrar;
+            const _reducaoAcertar = reducaoAcertarDaManobra(nomePericia, el.alvoCampoExtra, ocasionaisDif);
             const delta = lerDeltaOcasionais(el.alvoCampoExtra, ocasionais);
             limparContextos();
-            await resolverAgarrar(nomePericia, modificador + delta, { ...participante, _pid: pid });
+            await resolverAgarrar(nomePericia, modificador + delta, { ...participante, _pid: pid, _reducaoAcertar });
         } else if (contextoAlvo.desarmar) {
-            const { nomePericia, modificador, ocasionais } = contextoAlvo.desarmar;
+            const { nomePericia, modificador, ocasionais, ocasionaisDif } = contextoAlvo.desarmar;
+            const _reducaoAcertar = reducaoAcertarDaManobra(nomePericia, el.alvoCampoExtra, ocasionaisDif);
             const delta = lerDeltaOcasionais(el.alvoCampoExtra, ocasionais);
             limparContextos();
-            await resolverDesarmar(nomePericia, modificador + delta, { ...participante, _pid: pid });
+            await resolverDesarmar(nomePericia, modificador + delta, { ...participante, _pid: pid, _reducaoAcertar });
         } else if (contextoAlvo.derrubar) {
-            const { nomePericia, modificador, ocasionais } = contextoAlvo.derrubar;
+            const { nomePericia, modificador, ocasionais, ocasionaisDif } = contextoAlvo.derrubar;
             const cqcCheck = document.getElementById("alvo-cqc-derrubar-check");
             const usarBonusCQCDano = cqcCheck ? cqcCheck.checked : false;
+            const _reducaoAcertar = reducaoAcertarDaManobra(nomePericia, el.alvoCampoExtra, ocasionaisDif);
             const delta = lerDeltaOcasionais(el.alvoCampoExtra, ocasionais);
             limparContextos();
-            await resolverDerrubar(nomePericia, modificador + delta, { ...participante, _pid: pid }, usarBonusCQCDano);
+            await resolverDerrubar(nomePericia, modificador + delta, { ...participante, _pid: pid, _reducaoAcertar }, usarBonusCQCDano);
         } else if (contextoAlvo.delimitar) {
             const { nomePericia, modificador, ocasionais } = contextoAlvo.delimitar;
             const alcanceSelect = document.getElementById("alvo-alcance-select");
@@ -399,17 +402,19 @@ export function configurarModalSelecionarAlvo() {
             limparContextos();
             await resolverRetomarAlcance(nomePericia, modificador + delta, { ...participante, _pid: pid });
         } else if (contextoAlvo.imobilizar) {
-            const { nomePericia, modificador, ocasionais } = contextoAlvo.imobilizar;
+            const { nomePericia, modificador, ocasionais, ocasionaisDif } = contextoAlvo.imobilizar;
+            const _reducaoAcertar = reducaoAcertarDaManobra(nomePericia, el.alvoCampoExtra, ocasionaisDif);
             const delta = lerDeltaOcasionais(el.alvoCampoExtra, ocasionais);
             limparContextos();
-            await resolverImobilizar(nomePericia, modificador + delta, { ...participante, _pid: pid });
+            await resolverImobilizar(nomePericia, modificador + delta, { ...participante, _pid: pid, _reducaoAcertar });
         } else if (contextoAlvo.imobilizarJJ) {
-            const { nomeBase, modificador, nivelJJ, ocasionais } = contextoAlvo.imobilizarJJ;
+            const { nomeBase, modificador, nivelJJ, ocasionais, ocasionaisDif } = contextoAlvo.imobilizarJJ;
             const desacordarCheck = document.getElementById("alvo-jj-desacordar-check");
             const desacordar = desacordarCheck ? desacordarCheck.checked : false;
+            const _reducaoAcertar = reducaoAcertarDaManobra(nomeBase, el.alvoCampoExtra, ocasionaisDif);
             const delta = lerDeltaOcasionais(el.alvoCampoExtra, ocasionais);
             limparContextos();
-            await resolverImobilizarJiuJitsu(nomeBase, modificador + delta, nivelJJ, { ...participante, _pid: pid }, desacordar);
+            await resolverImobilizarJiuJitsu(nomeBase, modificador + delta, nivelJJ, { ...participante, _pid: pid, _reducaoAcertar }, desacordar);
         } else if (contextoAlvo.quebrarOssosJJ) {
             const { nivelJJ } = contextoAlvo.quebrarOssosJJ;
             const membroInferiorCheck = document.getElementById("alvo-jj-membro-inferior-check");

@@ -21,7 +21,7 @@
 import { db } from "../firebase-config.js?v=20261210d-auth";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 import { estado } from "../estado.js";
-import { el, toast, caminhoBase, escapeHtml } from "../ficha.js?v=20261210e-log";
+import { el, toast, caminhoBase, escapeHtml } from "../ficha.js?v=20261228c-tipo";
 import { limiteTreinoAtributo } from "../regras.js";
 import { atendeRequisitoPericia } from "../dados-manual.js";
 import {
@@ -31,7 +31,7 @@ import {
 } from "../treinamento.js";
 import {
     ouvirPopupTreinamento, confirmarAvancoTreinamento, descartarPopupTreinamento,
-} from "../mestre.js?v=20261210e-log";
+} from "../mestre.js?v=20261228c-tipo";
 
 const TIPOS_TREINO = [
     { tipo: "periciaFisica", label: "Perícia física", opcoes: () => opcoesPericiaFisica().map(p => p.nome) },

@@ -2324,8 +2324,11 @@ export function multiplicadorReducaoPorClasse(diferencaClasse) {
 export function aplicarPisoDanoContundenteColete({ danoOriginal, danoAposReducao, coleteFreouAlgumaParte }) {
     const original = Number(danoOriginal) || 0;
     const reduzido = Math.max(0, Number(danoAposReducao) || 0);
+    // Sem colete balístico freando, não há piso — mas as reduções já
+    // calculadas (armadura sem classe, bônus genérico de "defesa")
+    // continuam valendo: devolve o dano JÁ reduzido, não o original.
     if (!coleteFreouAlgumaParte) {
-        return { danoFinal: original, tipoDanoFinal: "perfuracao_especial", pisoAplicado: false };
+        return { danoFinal: reduzido, tipoDanoFinal: "perfuracao_especial", pisoAplicado: false };
     }
     const pisoContundente = Math.floor(original / 4);
     if (pisoContundente > reduzido) {

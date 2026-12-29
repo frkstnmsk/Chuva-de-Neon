@@ -649,6 +649,12 @@ export function normalizarInventario(lista) {
             // 1 — arma de duas mãos usa 2). Vale pra qualquer item, não
             // só container.
             maosNecessarias: it.maosNecessarias ?? 1,
+            // Dano/escala de improviso (usar como arma ou arremessar) e
+            // "Feita para arremesso" — ver atualizarCamposImproviso.
+            arremesso: !!it.arremesso,
+            danoImproviso: it.danoImproviso ?? null,
+            escalaImproviso: it.escalaImproviso ?? null,
+            tipoImproviso: it.tipoImproviso ?? null,
             // Qual compartimento específico do container-pai este item
             // ocupa (ex: "c2"). Só importa quando dentroDe também está
             // preenchido.
@@ -1010,8 +1016,11 @@ export function normalizarNpcComoFicha(npcId, raw) {
         // — é a fonte de modificadores estruturados mais neutra que já
         // existe (coletarModificadores, em regras.js, soma todas elas
         // igual, sem exigir nenhum campo novo no motor de regras).
-        especializacoes: deltas.length ? { _overrideNpc: { nome: "Ajuste manual do NPC", modificadores: deltas } } : {},
-        fatosUniversais: {},
+        especializacoes: {
+            ...(npc.especializacoes || {}),
+            ...(deltas.length ? { _overrideNpc: { nome: "Ajuste manual do NPC", modificadores: deltas } } : {})
+        },
+        fatosUniversais: npc.fatosUniversais || {},
         receitasConhecidas: {},
         criacao: {
             etapa: 1, funcaoEscolhida: "", escolhaAtributoFuncao: "", etapa1JaConfirmadaAntes: false,

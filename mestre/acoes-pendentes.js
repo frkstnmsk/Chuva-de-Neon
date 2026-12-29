@@ -26,27 +26,41 @@ import {
     participanteIdPorAlvo, buscarConstituicaoAlvo, combateComIniciativaAtivo,
     criarSelectFichas, abrirModalEdicao,
     ROTULOS_ACAO_MESTRE,
-} from "../ficha.js?v=20261210e-log";
-import { montarPainelXpMultiplo, montarPainelCondicaoMestre } from "./painel-mestre.js?v=20261210e-log";
+} from "../ficha.js?v=20261228c-tipo";
+import { montarPainelXpMultiplo, montarPainelCondicaoMestre } from "./painel-mestre.js?v=20261228c-tipo";
 import { montarPainelNpcs } from "./npcs.js";
 import { montarPainelBibliotecaItens, montarPainelBibliotecaReceitas, montarDashboardFichas } from "./bibliotecas.js";
 import {
-    rolarD20, modificadoresOcasionaisDaPericia, golpeDilacera,
+    rolarD20, modificadoresOcasionaisDoAlvo, golpeDilacera,
     deveTestarSangramentoProfundo, horasTotaisCalendario,
 } from "../regras.js";
 import {
     PERICIAS_ARMA_BRANCA, PERICIAS_APARAR, TIPOS_DANO, CALIBRES, todosOsSaldos,
 } from "../dados-manual.js";
 import { registrarRolagem } from "../calendario.js";
+import { carregarAlvo } from "../alvo.js?v=20261228c-tipo";
+import { caminhoMesa } from "../mesa.js";
 import {
     ouvirAcoesPendentes, rejeitarAcaoPendente, confirmarAcaoPendente,
     mestreRolarDado, aplicarDano, testarSangramentoProfundo,
     aplicarEfeitoQuimicoAlvo, responderReacaoPendente,
-} from "../mestre.js?v=20261210e-log";
-import { montarGerenciadorCombate } from "../abas/combate.js";
+} from "../mestre.js?v=20261228c-tipo";
+import { montarGerenciadorCombate } from "../abas/combate.js?v=20261228c-tipo";
 import { renderizarDeterminacoes } from "../abas/determinacoes.js";
 
-export function renderizarReacaoPendente(r) {
+// `alvoUI` (opcional): { corpo, botoes } — monta a mesma tela de reação dentro
+// de um cartão (Painel de Ações Pendentes / Gerenciador de Combate) em vez do
+// modal. Assim o Mestre responde pelo NPC sem precisar abrir a ficha dele.
+export function renderizarReacaoPendente(r, alvoUI = null) {
+    const corpo = alvoUI ? alvoUI.corpo : el.reacaoDefesaCorpo;
+    const botoes = alvoUI ? alvoUI.botoes : el.reacaoDefesaBotoes;
+    // Ocasião Especial: sempre os buffs/debuffs de QUEM VAI DEFENDER (jogador
+    // ou NPC), nunca da ficha aberta na tela. NPC "rápido" não tem nenhum.
+    const baseAlvoReacao = caminhoMesa(`${r.alvoTipo === "ficha" ? "fichas" : "npcs"}/${r.alvoRefId}`);
+    const ocasionaisDoDefensor = async (alvoModificador) => {
+        const alvo = await carregarAlvo(r.alvoTipo, r.alvoRefId);
+        return alvo && alvo.ficha ? modificadoresOcasionaisDoAlvo(alvo.ficha, alvoModificador) : [];
+    };
     const penalidadeFB = Number(r.penalidadeEsquivaForcaBruta) || 0;
     const notaForcaBrutaEsquiva = penalidadeFB ? ` (penalidade ${penalidadeFB} por ser um golpe de Força Bruta)` : "";
     const bloqueioImpossivel = !!(r.bloqueioForcaBruta && r.bloqueioForcaBruta.impossivel);
@@ -59,16 +73,16 @@ export function renderizarReacaoPendente(r) {
     const avisoBase = r.ehArmaFogo
         ? `${escapeHtml(r.nomeAlvo)} tem Esquiva/Bloqueio guardada, mas não dá pra esquivar/aparar de arma de fogo — só Bloquear ou levar o golpe cheio. ${notaBloqueio}`
         : `${escapeHtml(r.nomeAlvo)} tem a ação de Esquiva/Bloqueio guardada. Esquivar rola Agilidade (+ bônus de Boxe, se tiver)${notaForcaBrutaEsquiva} contra o resultado do ataque — só anula o golpe se bater; Aparar (com teste de perícia contra o resultado do ataque) anula o golpe E permite contra-atacar na hora com -1; ${notaBloqueio} Escolha uma opção, ou deixe passar o golpe cheio sem gastar a ação.`;
-    el.reacaoDefesaCorpo.innerHTML = `
+    corpo.innerHTML = `
         <p class="hint">${escapeHtml(r.nomeAtacante)} acertou ${escapeHtml(r.nomeAlvo)} com ${escapeHtml(r.nomeArma)} (${r.resultadoAtaque} vs. dificuldade ${r.dificuldade}). Dano previsto${escapeHtml(r.danoDadoTexto || "")}: ${r.danoTotal} (${escapeHtml(r.tipoDanoLabel)}).</p>
         <p class="hint">${avisoBase}</p>
         <div id="reacao-aparar-painel" style="display:none;"></div>
     `;
-    el.reacaoDefesaBotoes.innerHTML = "";
-    const painelAparar = el.reacaoDefesaCorpo.querySelector("#reacao-aparar-painel");
+    botoes.innerHTML = "";
+    const painelAparar = corpo.querySelector("#reacao-aparar-painel");
 
     const responder = async (escolha, dadosExtra) => {
-        el.reacaoDefesaBotoes.querySelectorAll("button").forEach(b => b.disabled = true);
+        botoes.querySelectorAll("button").forEach(b => b.disabled = true);
         const resultado = await responderReacaoPendente(escolha, dadosExtra || null);
         if (resultado) toast(resultado.detalhe);
         // Carga química (dardo/lâmina envenenada — Parte 6.2 do plano de
@@ -89,7 +103,7 @@ export function renderizarReacaoPendente(r) {
             }
             toast(notaQuimicoReacao);
         }
-        el.modalReacaoDefesa.classList.remove("active");
+        if (!alvoUI) el.modalReacaoDefesa.classList.remove("active");
     };
 
     // Não dá pra esquivar/aparar de tiro (só de golpes corpo a corpo/
@@ -98,17 +112,37 @@ export function renderizarReacaoPendente(r) {
     if (!r.ehArmaFogo) {
         const btnEsquivar = document.createElement("button");
         btnEsquivar.className = "btn-lime"; btnEsquivar.type = "button"; btnEsquivar.innerText = "Esquivar";
-        btnEsquivar.addEventListener("click", async () => {
-            btnEsquivar.disabled = true;
+        const rolarEsquiva = async (lerDelta) => {
             const modDadoBase = await calcularModEsquivarParticipante(r.alvoTipo, r.alvoRefId, r.ataqueArmaBranca);
             // Força Bruta nível 4/5 do atacante (manual pg. 22):
             // penalidade -1/-2 pra quem tenta esquivar desse golpe.
-            const modDado = modDadoBase + (Number(r.penalidadeEsquivaForcaBruta) || 0);
+            // O delta só é lido DEPOIS da base: ler grava a marcação no banco,
+            // e a base passaria a somar o mesmo bônus de novo.
+            const modDado = modDadoBase + (Number(r.penalidadeEsquivaForcaBruta) || 0) + lerDelta();
             const brutoDado = rolarD20();
             const resultadoDado = brutoDado + modDado;
             await responder("esquivar", { brutoDado, modDado, resultadoDado });
+        };
+        btnEsquivar.addEventListener("click", async () => {
+            btnEsquivar.disabled = true;
+            const ocasionais = [
+                ...await ocasionaisDoDefensor("secundario:agilidade"),
+                ...await ocasionaisDoDefensor("testes_fisicos")
+            ];
+            if (!ocasionais.length) return rolarEsquiva(() => 0);
+            painelAparar.style.display = "block";
+            painelAparar.innerHTML = `
+                <div id="reacao-esquivar-ocasionais">${htmlCheckboxesOcasionais(ocasionais, "Agilidade")}</div>
+                <button id="reacao-esquivar-confirmar" class="btn-lime" type="button">Rolar Esquivar</button>
+            `;
+            const confirmar = painelAparar.querySelector("#reacao-esquivar-confirmar");
+            confirmar.addEventListener("click", async () => {
+                confirmar.disabled = true;
+                await rolarEsquiva(() => lerDeltaOcasionais(painelAparar.querySelector("#reacao-esquivar-ocasionais"), ocasionais, baseAlvoReacao));
+            });
+            btnEsquivar.disabled = false;
         });
-        el.reacaoDefesaBotoes.appendChild(btnEsquivar);
+        botoes.appendChild(btnEsquivar);
 
         // Manual: "não é possível aparar ataques de armas brancas
         // estando desarmado" — se o golpe recebido veio de uma perícia
@@ -132,15 +166,15 @@ export function renderizarReacaoPendente(r) {
             `;
             const selectPericiaAparar = painelAparar.querySelector("#reacao-aparar-select");
             const ocasionaisApararDiv = painelAparar.querySelector("#reacao-aparar-ocasionais");
-            // Ocasião Especial (ver htmlCheckboxesOcasionais acima): a
-            // perícia escolhida pra aparar pode mudar no select, então a
-            // lista de checkboxes é recalculada a cada troca — mesma
-            // convenção do resto do arquivo (estado.fichaAtual é sempre quem
-            // está reagindo nesta tela).
+            // A perícia pode mudar no select, então os checkboxes são
+            // recalculados a cada troca.
             let ocasionaisAparar = [];
-            const atualizarOcasionaisAparar = () => {
-                ocasionaisAparar = modificadoresOcasionaisDaPericia(estado.fichaAtual, selectPericiaAparar.value);
-                ocasionaisApararDiv.innerHTML = htmlCheckboxesOcasionais(ocasionaisAparar, selectPericiaAparar.value);
+            const atualizarOcasionaisAparar = async () => {
+                const pericia = selectPericiaAparar.value;
+                const lista = await ocasionaisDoDefensor(`pericia:${pericia}`);
+                if (selectPericiaAparar.value !== pericia) return; // trocou de novo
+                ocasionaisAparar = lista;
+                ocasionaisApararDiv.innerHTML = htmlCheckboxesOcasionais(ocasionaisAparar, pericia);
             };
             selectPericiaAparar.addEventListener("change", atualizarOcasionaisAparar);
             atualizarOcasionaisAparar();
@@ -148,14 +182,14 @@ export function renderizarReacaoPendente(r) {
                 const periciaEscolhida = selectPericiaAparar.value;
                 painelAparar.querySelector("#reacao-aparar-confirmar").disabled = true;
                 const modBase = await calcularModApararParticipante(r.alvoTipo, r.alvoRefId, periciaEscolhida);
-                const deltaOcasional = lerDeltaOcasionais(ocasionaisApararDiv, ocasionaisAparar);
+                const deltaOcasional = lerDeltaOcasionais(ocasionaisApararDiv, ocasionaisAparar, baseAlvoReacao);
                 const modDado = modBase + deltaOcasional;
                 const brutoDado = rolarD20();
                 const resultadoDado = brutoDado + modDado;
                 await responder("aparar", { periciaEscolhida, brutoDado, modDado, resultadoDado });
             });
         });
-        el.reacaoDefesaBotoes.appendChild(btnAparar);
+        botoes.appendChild(btnAparar);
     }
     const btnBloquear = document.createElement("button");
     btnBloquear.className = "btn-blue"; btnBloquear.type = "button"; btnBloquear.innerText = "Bloquear";
@@ -163,13 +197,73 @@ export function renderizarReacaoPendente(r) {
     const btnNenhuma = document.createElement("button");
     btnNenhuma.className = "btn-ghost"; btnNenhuma.type = "button"; btnNenhuma.innerText = "Levar o golpe cheio";
     btnNenhuma.addEventListener("click", () => responder("nenhuma"));
-    el.reacaoDefesaBotoes.appendChild(btnBloquear);
-    el.reacaoDefesaBotoes.appendChild(btnNenhuma);
-    el.modalReacaoDefesa.classList.add("active");
+    botoes.appendChild(btnBloquear);
+    botoes.appendChild(btnNenhuma);
+    // Mestre no modal: pode dispensar e responder depois pelo cartão do
+    // Painel de Ações Pendentes / Gerenciador de Combate (não reabre sozinho
+    // pra mesma reação).
+    if (!alvoUI && estado.isMestre) {
+        const btnDepois = document.createElement("button");
+        btnDepois.className = "btn-ghost"; btnDepois.type = "button";
+        btnDepois.innerText = "Responder depois (Gerenciador de Combate)";
+        btnDepois.addEventListener("click", () => {
+            estado.reacaoModalDispensada = r.timestamp;
+            el.modalReacaoDefesa.classList.remove("active");
+        });
+        botoes.appendChild(btnDepois);
+    }
+    if (!alvoUI) el.modalReacaoDefesa.classList.add("active");
 }
 
+// Número do selo na lateral do Mestre: pedidos de jogadores + a reação
+// pendente de um golpe (se houver), pra ela não passar batida quando o modal
+// for dispensado.
+export function atualizarBadgePendentesLateral() {
+    if (!estado.isMestre || !el.badgePendentesLateral) return;
+    const total = (estado.pendentesCache ? estado.pendentesCache.length : 0)
+        + ((estado.combateAtivoCache && estado.combateAtivoCache.reacaoPendente) ? 1 : 0);
+    el.badgePendentesLateral.style.display = total ? "flex" : "none";
+    el.badgePendentesLateral.innerText = String(total);
+}
+
+// Cartão "NPC/jogador X foi atacado — o que ele faz?" no topo do Painel de
+// Ações Pendentes (que também vive dentro do Gerenciador de Combate). Só o
+// Mestre vê. Independe de qual ficha está aberta na tela.
+export function montarCartaoReacaoPendente(corpo) {
+    const r = estado.combateAtivoCache && estado.combateAtivoCache.reacaoPendente;
+    if (!estado.isMestre || !r) return;
+    const card = document.createElement("div");
+    card.style.cssText = "border:2px solid var(--neon-red); border-radius:8px; padding:10px; margin-bottom:12px;";
+    const titulo = document.createElement("div");
+    titulo.style.cssText = "font-weight:bold; margin-bottom:6px;";
+    titulo.textContent = `⚔️ ${r.nomeAtacante} atacou ${r.nomeAlvo}${r.alvoTipo === "npc" ? " (NPC)" : ""} — o que ${r.nomeAlvo} faz?`;
+    const corpoReacao = document.createElement("div");
+    const botoesReacao = document.createElement("div");
+    botoesReacao.style.cssText = "display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;";
+    card.append(titulo, corpoReacao, botoesReacao);
+    corpo.appendChild(card);
+    renderizarReacaoPendente(r, { corpo: corpoReacao, botoes: botoesReacao });
+}
+
+// Item arremessado por jogador: o jogador não grava em "cenarios" (regra
+// do banco), então o pedido passa pela fila e o cliente do Mestre executa
+// na hora, sem precisar de aprovação.
+const arremessosEmAndamento = new Set();
+const arremessosComFalha = new Set();
+
 export function configurarAcoesPendentes() {
-    ouvirAcoesPendentes((lista) => {
+    ouvirAcoesPendentes((listaCompleta) => {
+        if (estado.isMestre) {
+            listaCompleta.filter(a => a.tipo === "item_arremessado" && !arremessosEmAndamento.has(a.id)).forEach(a => {
+                arremessosEmAndamento.add(a.id);
+                confirmarAcaoPendente(a).catch(err => {
+                    console.error(err);
+                    arremessosComFalha.add(a.id);
+                    toast(`Falha ao pôr o item arremessado no cenário: ${a.detalhe}`, "erro");
+                });
+            });
+        }
+        const lista = listaCompleta.filter(a => a.tipo !== "item_arremessado" || arremessosComFalha.has(a.id));
         // Alerta em tempo real: se o número de pendências aumentou desde a
         // última vez (chegou pedido novo), avisa o Mestre com um toast —
         // mesmo que o painel de Ações Pendentes não esteja aberto.
@@ -180,10 +274,7 @@ export function configurarAcoesPendentes() {
         estado.contadorPendentesAnterior = lista.length;
         estado.pendentesCache = lista;
 
-        if (estado.isMestre) {
-            el.badgePendentesLateral.style.display = lista.length ? "flex" : "none";
-            el.badgePendentesLateral.innerText = String(lista.length);
-        }
+        atualizarBadgePendentesLateral();
 
         // Ações Pendentes têm lugar próprio agora: ícone fixo na lateral
         // esquerda que abre uma gaveta flutuante (ver configurarDrawerPendentes
@@ -219,8 +310,9 @@ export function montarPainelAcoesPendentes(corpo) {
     // (appendChild não substitui nada), duplicando-os no fim da lista a
     // cada atualização.
     corpo.innerHTML = "";
+    montarCartaoReacaoPendente(corpo);
     if (!estado.pendentesCache.length) {
-        corpo.innerHTML = `<p class="hint">Nenhuma ação pendente no momento.</p>`;
+        corpo.insertAdjacentHTML("beforeend", `<p class="hint">Nenhuma ação pendente no momento.</p>`);
         return;
     }
     estado.pendentesCache.forEach(acao => {

@@ -50,15 +50,18 @@ import {
     lerEfeitosMedicosDoModal, lerModificadoresDoModal, lerPericiaUsoDoModal, lerPesoVolumeEQuantidadeDoModal,
     lerReducaoDanoDoModal, lerSaldoDoItemDoModal, montarListaCompartimentos, montarListaEfeitosMedicos,
     montarModificacoesArma, montarReducaoDanoChecklist, popularSelectSubtipoPorte,
-    recalcularQuimicoAutoPreenchido, renderizarLinhasMateriaisQuimico, modificadoresAtuais
-} from "../ficha.js?v=20261210e-log";
+    recalcularQuimicoAutoPreenchido, renderizarLinhasMateriaisQuimico, modificadoresAtuais,
+    atualizarCamposImproviso, lerCamposImproviso
+} from "../ficha.js?v=20261228c-tipo";
+import { pidDaFichaAberta } from "../ficha.js?v=20261228c-tipo";
+import { carregarAlvo } from "../alvo.js?v=20261228c-tipo";
 import { ref, get, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 import { db } from "../firebase-config.js?v=20261210d-auth";
 import {
     criarAcaoPendente, abrirReacaoPendente, aplicarDano, registrarFeridasDeSangramento,
-    transferirItemEntreFichas, lerMoverItemLivre,
+    transferirItemEntreFichas, lerMoverItemLivre, colocarItensArremessadosNoCenario,
     testarSangramento, testarSangramentoProfundo
-} from "../mestre.js?v=20261210e-log";
+} from "../mestre.js?v=20261228c-tipo";
 import {
     listaCategorias, nomeCategoria, pesoTotalPorCategoria, calcularCargaAtual,
     listaSubcategorias, nomeSubcategoria, pesoComFilhos,
@@ -92,7 +95,7 @@ import {
     deveTestarSangramentoProfundo, golpeDilacera, somaModificadoresPara, rolarD20,
     DIFICULDADE_BASE_DESMAIO, dificuldadeDesmaio
 } from "../regras.js";
-import { normalizarFicha } from "../normalizacao.js?v=20260822-fixhistorico";
+import { normalizarFicha } from "../normalizacao.js?v=20261228c-tipo";
 import { registrarRolagem } from "../calendario.js";
 import { caminhoMesa } from "../mesa.js";
 import { criarFerida } from "../saude.js";
@@ -1304,7 +1307,7 @@ function formatarDetalheRolagemAtaque({ brutoAtaque, periciaBase, penalidadeSaud
 // Status de Alcance Limitado (Delimitar alcance) de quem está sendo
 // controlado nesta tela agora. Mesma ideia de meuStatusAgarrado().
 function meuStatusAlcanceLimitado() {
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     if (!meuPid) return null;
     const participantes = (estado.combateAtivoCache && estado.combateAtivoCache.participantes) || {};
     return (participantes[meuPid] && participantes[meuPid].alcanceLimitado) || null;
@@ -1360,7 +1363,7 @@ function golpeBloqueadoPorAgarrar(nomeAtaque, nomePericia) {
 // agora — a própria ficha do jogador, ou o NPC que o Mestre estiver
 // atuando como. `null` se não estiver agarrado ou fora de combate.
 function meuStatusAgarrado() {
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     if (!meuPid) return null;
     const participantes = (estado.combateAtivoCache && estado.combateAtivoCache.participantes) || {};
     return (participantes[meuPid] && participantes[meuPid].agarrado) || null;
@@ -1370,7 +1373,7 @@ function meuStatusAgarrado() {
 // nesta tela agora. Diferente de Agarrado, bloqueia QUALQUER golpe
 // (ver checagem em resolverAtaque) — não só alcance médio/longo.
 function meuStatusImobilizado() {
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     if (!meuPid) return null;
     const participantes = (estado.combateAtivoCache && estado.combateAtivoCache.participantes) || {};
     return (participantes[meuPid] && participantes[meuPid].imobilizado) || null;
@@ -1382,7 +1385,7 @@ function meuStatusImobilizado() {
 // libertar sozinho (ver definirDesacordado/soltarDesacordado em
 // mestre.js).
 function meuStatusDesacordado() {
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     if (!meuPid) return null;
     const participantes = (estado.combateAtivoCache && estado.combateAtivoCache.participantes) || {};
     return (participantes[meuPid] && participantes[meuPid].desacordado) || null;
@@ -1399,7 +1402,7 @@ function meuStatusDesacordado() {
 // ativa encontrada (ou `null`), com `origem`/`turnosRestantes` prontos
 // pra montar a mensagem de bloqueio em resolverAtaque.
 function meuStatusDesmaioTemporizado() {
-    const meuPid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+    const meuPid = pidDaFichaAberta();
     if (!meuPid) return null;
     const participantes = (estado.combateAtivoCache && estado.combateAtivoCache.participantes) || {};
     const statusAtivos = (participantes[meuPid] && participantes[meuPid].statusAtivos) || {};
@@ -1424,6 +1427,39 @@ async function proximoNumeroDisparo(itemId) {
         return proximo;
     } finally {
         retornarSync();
+    }
+}
+
+// Tira o item arremessado do inventário e manda pro cenário (junto das
+// peças anexadas, se for uma arma com carregador/acessórios).
+async function soltarItemArremessado(itemId, nomePersonagem) {
+    const inventario = estado.fichaAtual.inventario || {};
+    const item = inventario[itemId];
+    if (!item) return;
+    const pilha = Number(item.quantidade) > 1;
+    const anexos = pilha ? [] : [item.arma?.carregadorId, ...(item.arma?.acessoriosIds || [])].filter(id => id && inventario[id]);
+    const solto = id => ({ ...inventario[id], id, equipada: false, dentroDe: null, compartimentoId: null });
+    const itens = [solto(itemId), ...anexos.map(solto)];
+    if (pilha) itens[0].quantidade = 1;
+    const payload = {
+        tipoPersonagem: estado.modoNpc ? "npc" : "ficha",
+        refId: estado.modoNpc ? estado.npcAtualId : estado.fichaAtualId,
+        nomePersonagem, itens, quando: Date.now()
+    };
+    try {
+        if (estado.isMestre) {
+            await colocarItensArremessadosNoCenario(payload);
+        } else {
+            await criarAcaoPendente({
+                tipo: "item_arremessado", fichaId: estado.fichaAtualId, nomeJogador: nomePersonagem,
+                detalhe: `${nomePersonagem} arremessou ${item.nome}.`, payload
+            });
+        }
+        if (pilha) await update(ref(db, `${caminhoBase()}/inventario/${itemId}`), { quantidade: Number(item.quantidade) - 1 });
+        else for (const { id } of itens) await remove(ref(db, `${caminhoBase()}/inventario/${id}`));
+    } catch (err) {
+        console.error(err);
+        toast(`Falha ao mover ${item.nome} pro cenário.`, "erro");
     }
 }
 
@@ -1610,7 +1646,7 @@ export async function resolverAtaque(it, modificadoresPlanosAtacante, participan
     // Nível 3: faca/adaga golpeia com dificuldade -1 e ganha dano extra
     // de Destreza [escala D] — detectado pelo NOME do item (ver
     // ehFacaOuAdaga), não pela perícia usada pra rolar.
-    const bonusCQCFaca = (!armaConfig.desarmado && ehFacaOuAdaga(it.nome)) ? bonusCQCFacaAdaga(nivelCQC) : null;
+    const bonusCQCFaca = (!armaConfig.desarmado && nomePericia !== "Arremessar" && ehFacaOuAdaga(it.nome)) ? bonusCQCFacaAdaga(nivelCQC) : null;
     if (bonusCQCFaca) notasSituacionaisLista.push(`CQC nível ${nivelCQC} — faca/adaga (dificuldade ${bonusCQCFaca.difAjuste}, dano extra de Destreza)`);
 
     // Recuo — só disparos de arma de fogo de verdade contam (golpe
@@ -1662,93 +1698,35 @@ export async function resolverAtaque(it, modificadoresPlanosAtacante, participan
     // embaixo).
     let dificuldade, nomeAlvo, constituicaoAlvo = 0, bonusDefesaAlvo = 0;
     try {
-        if (participante.tipo === "ficha") {
-            const snap = await get(ref(db, caminhoMesa(`fichas/${participante.refId}`)));
-            if (!snap.exists()) { toast("Ficha do alvo não encontrada (pode ter sido removida).", "erro"); return; }
-            const fichaAlvo = normalizarFicha(snap.val());
-            nomeAlvo = (fichaAlvo.config && fichaAlvo.config.nomeExibicao) || participante.nome;
-            const modsAlvo = coletarModificadores(fichaAlvo);
-            bonusDefesaAlvo = somaModificadoresPara("dificuldade:defesa", modsAlvo);
-            // Constituição SEMPRE crua aqui — este valor só alimenta o
-            // teste de Sangramento logo abaixo (testarSangramento/
-            // testarSangramentoProfundo), uma das duas exceções onde
-            // Constituição não é afetada por modificador nenhum (a outra
-            // é PV/Energia — ver atributoPrimarioEfetivo em regras.js).
-            constituicaoAlvo = Number(fichaAlvo.dados.constituicao) || 0;
-            if (ehFogo) {
-                const percepcaoAtacante = calcularDerivados(estado.fichaAtual.dados, modificadoresPlanosAtacante).secundarios.percepcao.total;
-                dificuldade = calcularDificuldadeArmaFogo(armaConfig.dificuldadeAcerto, percepcaoAtacante);
-            } else {
-                const atributoDefesaChave = atributoDefesaPorPericia(nomePericia);
-                const baseDif = baseDificuldadeAtaque(it.nome, nomePericia);
-                dificuldade = calcularDificuldadeDefesaJogador(fichaAlvo.dados, atributoDefesaChave, modsAlvo, baseDif);
-                // Arte marcial vs. Briga de Rua (manual pg. 22).
-                if (nomePericia === "Briga de Rua" && alvoTemArteMarcialTreinada(fichaAlvo.pericias)) {
-                    dificuldade += 2;
-                    notasSituacionaisLista.push(`${nomeAlvo} tem uma arte marcial — Briga de Rua contra arte marcial tem dificuldade +2`);
-                }
-                // Carga química em Spray (Parte 9 — Veículo de transporte,
-                // 1 ponto): -3 na dificuldade de DEFESA do alvo (não um
-                // bônus no teste do atacante, decisão do Mestre) — a nuvem
-                // é mais fácil de acertar que a agulha da Seringa.
-                if (it.quimico && it.quimico.tipoEntrega === "spray") {
-                    dificuldade -= 3;
-                    notasSituacionaisLista.push(`Carga em spray de ${it.nome}: -3 na dificuldade de defesa de ${nomeAlvo}`);
-                }
-            }
+        // Jogador e NPC: mesmo cálculo de defesa (ver alvo.js).
+        const alvo = await carregarAlvo(participante.tipo, participante.refId);
+        if (!alvo) { toast("Alvo não encontrado (pode ter sido removido).", "erro"); return; }
+        const fichaAlvo = alvo.ficha; // null = NPC "rápido"
+        nomeAlvo = (fichaAlvo && fichaAlvo.config && fichaAlvo.config.nomeExibicao) || alvo.raw.nome || participante.nome;
+        bonusDefesaAlvo = somaModificadoresPara("dificuldade:defesa", alvo.modificadores);
+        // Constituição SEMPRE crua aqui: só alimenta o teste de
+        // Sangramento, que nenhum modificador afeta (ver
+        // atributoPrimarioEfetivo em regras.js).
+        constituicaoAlvo = Number(fichaAlvo ? fichaAlvo.dados.constituicao : alvo.raw.constituicao) || 0;
+        if (ehFogo) {
+            const percepcaoAtacante = calcularDerivados(estado.fichaAtual.dados, modificadoresPlanosAtacante).secundarios.percepcao.total;
+            dificuldade = calcularDificuldadeArmaFogo(armaConfig.dificuldadeAcerto, percepcaoAtacante);
         } else {
-            const snap = await get(ref(db, caminhoMesa(`npcs/${participante.refId}`)));
-            if (!snap.exists()) { toast("NPC alvo não encontrado (pode ter sido removido).", "erro"); return; }
-            const npc = snap.val();
-            nomeAlvo = npc.nome || participante.nome;
-            // Agilidade/Constituição do alvo: recalculadas AO VIVO a partir
-            // dos atributos primários + Vantagens (npc.vantagens) pro NPC
-            // "detalhado" — mesmo padrão que calcularModEsquivarParticipante
-            // já usa pra Esquivar — em vez dos campos soltos npc.agilidade/
-            // npc.constituicao, que só são regravados quando o Mestre salva
-            // a mini-ficha de novo (uma Vantagem de Agilidade recém-marcada
-            // não mudava essa dificuldade até isso acontecer). NPC "rápido"
-            // (sem atributosPrimarios) continua usando os campos soltos, que
-            // são a única fonte que ele tem.
-            let agilidadeAlvoNpc, constituicaoAlvoNpc, constituicaoAlvoNpcEfetiva;
-            if (npc.modoDetalhado && npc.atributosPrimarios) {
-                const modsNpcAlvo = coletarModificadores({ vantagens: npc.vantagens });
-                bonusDefesaAlvo = somaModificadoresPara("dificuldade:defesa", modsNpcAlvo);
-                const secundariosNpcAlvo = calcularSecundariosNpc(npc.atributosPrimarios, npc.secundariosOverride, modsNpcAlvo);
-                agilidadeAlvoNpc = secundariosNpcAlvo.secundarios.agilidade.valor;
-                // Mesma exceção acima: Constituição crua pro teste de Sangramento.
-                constituicaoAlvoNpc = Number(npc.atributosPrimarios?.constituicao) || 0;
-                // Já a dificuldade de DEFESA (logo abaixo) usa a Constituição
-                // EFETIVA — essa não é exceção, um debuff nela dificulta a
-                // defesa normalmente.
-                constituicaoAlvoNpcEfetiva = calcularDificuldadeDefesaJogador(npc.atributosPrimarios, "constituicao", modsNpcAlvo, 0);
-            } else {
-                agilidadeAlvoNpc = Number(npc.agilidade) || 0;
-                constituicaoAlvoNpc = Number(npc.constituicao) || 0;
-                constituicaoAlvoNpcEfetiva = constituicaoAlvoNpc;
+            const atributoDefesaChave = atributoDefesaPorPericia(nomePericia);
+            const baseDif = baseDificuldadeAtaque(it.nome, nomePericia);
+            dificuldade = fichaAlvo
+                ? calcularDificuldadeDefesaJogador(fichaAlvo.dados, atributoDefesaChave, alvo.modificadores, baseDif)
+                : baseDif + (Number(atributoDefesaChave === "constituicao" ? alvo.raw.constituicao : alvo.raw.agilidade) || 0);
+            // Arte marcial vs. Briga de Rua (manual pg. 22).
+            if (fichaAlvo && nomePericia === "Briga de Rua" && alvoTemArteMarcialTreinada(fichaAlvo.pericias)) {
+                dificuldade += 2;
+                notasSituacionaisLista.push(`${nomeAlvo} tem uma arte marcial — Briga de Rua contra arte marcial tem dificuldade +2`);
             }
-            constituicaoAlvo = constituicaoAlvoNpc;
-            if (ehFogo) {
-                const percepcaoAtacante = calcularDerivados(estado.fichaAtual.dados, modificadoresPlanosAtacante).secundarios.percepcao.total;
-                dificuldade = calcularDificuldadeArmaFogo(armaConfig.dificuldadeAcerto, percepcaoAtacante);
-            } else {
-                const atributoDefesaChave = atributoDefesaPorPericia(nomePericia);
-                const valorAtributo = atributoDefesaChave === "constituicao" ? constituicaoAlvoNpcEfetiva : agilidadeAlvoNpc;
-                const baseDif = baseDificuldadeAtaque(it.nome, nomePericia);
-                dificuldade = baseDif + valorAtributo;
-                // Arte marcial vs. Briga de Rua (manual pg. 22) — só NPC
-                // "detalhado" tem perícias cadastradas (periciasNpc); NPC
-                // "rápido" nunca aciona esse bônus.
-                if (nomePericia === "Briga de Rua" && alvoTemArteMarcialTreinada(npc.periciasNpc)) {
-                    dificuldade += 2;
-                    notasSituacionaisLista.push(`${nomeAlvo} tem uma arte marcial — Briga de Rua contra arte marcial tem dificuldade +2`);
-                }
-                // Carga química em Spray (Parte 9) — mesma regra da ficha
-                // acima: -3 na dificuldade de defesa do NPC alvo.
-                if (it.quimico && it.quimico.tipoEntrega === "spray") {
-                    dificuldade -= 3;
-                    notasSituacionaisLista.push(`Carga em spray de ${it.nome}: -3 na dificuldade de defesa de ${nomeAlvo}`);
-                }
+            // Carga química em Spray (Parte 9): -3 na dificuldade de
+            // DEFESA do alvo.
+            if (it.quimico && it.quimico.tipoEntrega === "spray") {
+                dificuldade -= 3;
+                notasSituacionaisLista.push(`Carga em spray de ${it.nome}: -3 na dificuldade de defesa de ${nomeAlvo}`);
             }
         }
     } catch (err) {
@@ -1844,6 +1822,9 @@ export async function resolverAtaque(it, modificadoresPlanosAtacante, participan
         });
         toast("Gasto de ação enviado pro Mestre aprovar.");
     }
+
+    // Arremessou (acertando ou não): o item sai da mão e cai no cenário.
+    if (nomePericia === "Arremessar") await soltarItemArremessado(it.id, nomeAtacante);
 
     if (!acertou) {
         const notaFalhaCritica = criticoNegativo ? " 🔥 FALHA CRÍTICA — Fogo Amigo/Desastre! Resolução rápida pelo Mestre." : "";
@@ -1984,7 +1965,7 @@ export async function resolverAtaque(it, modificadoresPlanosAtacante, participan
     if (!ehFogo && combateComIniciativaAtivo() && Number(participante.esquivasDisponiveis) > 0) {
         const atacanteTipo = estado.modoNpc ? "npc" : "ficha";
         const atacanteRefId = estado.modoNpc ? estado.npcAtualId : estado.fichaAtualId;
-        const atacantePid = estado.modoNpc ? npcParticipanteIdCombate() : meuParticipanteIdCombate();
+        const atacantePid = pidDaFichaAberta();
         await abrirReacaoPendente({
             participanteId: participante._pid,
             nomeAtacante, nomeAlvo, nomeArma: it.nome,
@@ -2855,6 +2836,8 @@ export function atualizarCamposPorTag(tagKey, nivelTag, armaConfig, periciaUsoAt
     // "Instalar em veículo" (Fase 5c do plano) — só aparece pra tag
     // "arma"; depende do mesmo tagKey acima. Ver atualizarCampoInstalarVeiculo.
     atualizarCampoInstalarVeiculo();
+
+    atualizarCamposImproviso();
 }
 
 export async function salvarItemDoModal(id) {
@@ -3059,6 +3042,7 @@ export async function salvarItemDoModal(id) {
         volumeUnitario,
         tamanho,
         maosNecessarias,
+        ...lerCamposImproviso(),
         subtipoPorte,
         // Vem do editor dinâmico (lerCompartimentosDoModal) quando é
         // container; senão fica null (item comum não tem compartimento).

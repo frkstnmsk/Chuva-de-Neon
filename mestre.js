@@ -20,8 +20,9 @@ import {
 } from "./regras.js";
 import { registrarRolagem, passarUmDia, avancarNDias, dispararAvisoCustoVida } from "./calendario.js";
 import { avancarDiasTreinamento } from "./treinamento.js";
+import { carregarAlvo } from "./alvo.js?v=20261228c-tipo";
 import { calcularSecundariosNpc } from "./npc-detalhado.js";
-import { normalizarFicha } from "./normalizacao.js?v=20260822-fixhistorico";
+import { normalizarFicha } from "./normalizacao.js?v=20261228c-tipo";
 import { PERICIAS_ARMA_BRANCA, ehDanoPerfurante, ehDanoCortante, ehDanoContundente, bonusCobraKaiIniciativa, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, ehContainer, diferencaClasseCalibreVsColete, bairroPerseguicao, sortearLocalDetalhado, arredondarMoeda } from "./dados-manual.js";
 import { itemCabeNoContainer, itemPodeSerLevadoSolto, resolverEntradaLevandoConsigo } from "./inventario.js";
 import { criarFerida, resolverFimSangramentoNatural } from "./saude.js";
@@ -283,7 +284,7 @@ export async function aplicarDano(alvoTipo, alvoId, danoBruto, tipoDanoKey, loca
         // mirado, ao contrário da armadura), então precisa entrar em
         // toda aplicação de dano.
         const fichaNormalizada = normalizarFicha(raw);
-        const modificadoresAlvo = coletarModificadores(fichaNormalizada);
+        const modificadoresAlvo = (await carregarAlvo("ficha", alvoId)).modificadores;
         const bonusDefesaGenerica = Math.max(0, somaModificadoresPara("defesa", modificadoresAlvo));
         let pvMaximoRaw = 0;
         if (dadosRaw.pvAtual === null || dadosRaw.pvAtual === undefined) {
@@ -453,13 +454,20 @@ export async function aplicarDano(alvoTipo, alvoId, danoBruto, tipoDanoKey, loca
         : 0;
     // Vantagem "defesa" (redução de dano genérica, ver aplicarDano pro
     // ramo de ficha acima) também vale pra NPC — mesmo alvo, mesma regra.
-    const bonusDefesaGenericaNpc = Math.max(0, somaModificadoresPara("defesa", coletarModificadores({ vantagens: npc.vantagens })));
+    const bonusDefesaGenericaNpc = Math.max(0, somaModificadoresPara("defesa", (await carregarAlvo("npc", alvoId)).modificadores));
     const reducao = Math.max(0, reducaoBrutaNpc - ignorarArmadura) + bonusDefesaGenericaNpc;
-    const danoFinal = Math.max(0, brutoNum - reducao);
+    // Frágil e recuperação de PV valem pra NPC igual valem pra jogador
+    // (mesmo ponto do pipeline: multiplicam o bruto, antes da redução).
+    const ehFragil = temDesvantagemFragil(npc.desvantagens);
+    const emRecuperacao = !!(npc.recuperacaoPV && npc.recuperacaoPV.ativa);
+    const brutoNpc = Math.round(brutoNum
+        * (ehFragil ? MULTIPLICADOR_DANO_FRAGIL : 1)
+        * (emRecuperacao ? MULTIPLICADOR_DANO_RECUPERACAO : 1));
+    const danoFinal = Math.max(0, brutoNpc - reducao);
     const novoPv = pvAtual - danoFinal;
     await update(ref(db, caminhoMesa(`npcs/${alvoId}`)), { pvAtual: novoPv });
     await sincronizarParticipantesCombateDoAlvo("npc", alvoId);
-    return { nomeAlvo, danoBruto: brutoNum, reducao, danoFinal, novoPv, tipoDanoFinalAjustado: tipoDanoKey };
+    return { nomeAlvo, danoBruto: brutoNpc, fragil: ehFragil, emRecuperacao, reducao, danoFinal, novoPv, tipoDanoFinalAjustado: tipoDanoKey };
 }
 
 // Cura imediata (Parte 5.6 — Bioquímico "Restaure N PVs"). Espelha
@@ -502,7 +510,10 @@ export async function curarAlvo(alvoTipo, alvoId, valorCura) {
     if (!snap.exists()) throw new Error("NPC alvo não encontrado.");
     const npc = snap.val();
     const nomeAlvo = npc.nome || "NPC";
-    const pvMaximoNpc = Number(npc.pvs) || 0;
+    // NPC detalhado: o teto da cura é o mesmo PV máximo que o combate
+    // mostra (com bônus/penalidades de PV), não só o npc.pvs digitado.
+    const alvoNpc = await carregarAlvo("npc", alvoId);
+    const pvMaximoNpc = (alvoNpc && alvoNpc.ficha) ? calcularPvMaximo(alvoNpc.ficha) : (Number(npc.pvs) || 0);
     const pvAtual = (npc.pvAtual !== null && npc.pvAtual !== undefined) ? Number(npc.pvAtual) : pvMaximoNpc;
     const novoPv = pvMaximoNpc > 0 ? Math.min(pvMaximoNpc, pvAtual + curaNum) : pvAtual + curaNum;
     await update(ref(db, caminhoMesa(`npcs/${alvoId}`)), { pvAtual: novoPv });
@@ -1295,6 +1306,28 @@ export async function removerItemCenario(cenarioId, itemId) {
     await remove(ref(db, caminhoMesa(`cenarios/${cenarioId}/itens/${itemId}`)));
 }
 
+// ---- Item arremessado (perícia Arremessar): cai no cenário onde o
+// personagem está; sem cenário nenhum, cria um. As chaves são
+// determinísticas (payload.quando), então processar o mesmo pedido duas
+// vezes (duas abas do Mestre) não duplica nada.
+export async function colocarItensArremessadosNoCenario({ tipoPersonagem, refId, nomePersonagem, itens, quando }) {
+    const snap = await get(ref(db, caminhoMesa("cenarios")));
+    let cenarioId = Object.entries(snap.exists() ? snap.val() : {}).find(([, c]) =>
+        Object.values(c.participantes || {}).some(p => p.tipo === tipoPersonagem && p.refId === refId))?.[0];
+    if (!cenarioId) {
+        cenarioId = `arremesso_${quando}`;
+        await update(ref(db, caminhoMesa(`cenarios/${cenarioId}`)), {
+            titulo: "Cenário",
+            descricao: `Criado por conta do item ${itens[0].nome} arremessado pelo personagem ${nomePersonagem}.`,
+            criadoEm: quando,
+            [`participantes/p_${quando}`]: { tipo: tipoPersonagem, refId, nome: nomePersonagem }
+        });
+    }
+    for (const { id, ...item } of itens) {
+        await set(ref(db, caminhoMesa(`cenarios/${cenarioId}/itens/${id}_${quando}`)), item);
+    }
+}
+
 // ---- Saldos de dinheiro soltos no cenário (sem dono — mesma ideia dos
 // itens soltos acima, só que em vez de "pegar tudo de uma vez" o
 // jogador escolhe um valor específico, até o limite do saldo. Ver
@@ -1974,11 +2007,12 @@ export function calcularAcoesMax(velocidadeTotal) {
 // todo mundo no combate — jogadores e NPCs — igual ao que já acontece na
 // ficha (ver ficha.js).
 async function calcularStatsCombateParticipante(participante, ignorarPenalidadeSaude = false) {
-    if (participante.tipo === "ficha") {
-        const snap = await get(ref(db, caminhoMesa(`fichas/${participante.refId}`)));
-        if (!snap.exists()) return statsCombatePadrao();
-        const ficha = normalizarFicha(snap.val());
-        const modificadoresPlanos = coletarModificadores(ficha);
+    // Jogador e NPC detalhado: mesmo cálculo, com os mesmos buffs/debuffs.
+    const alvo = await carregarAlvo(participante.tipo, participante.refId);
+    if (!alvo) return statsCombatePadrao();
+    if (alvo.ficha) {
+        const ficha = alvo.ficha;
+        const modificadoresPlanos = alvo.modificadores;
         const derivados = calcularDerivados(ficha.dados, modificadoresPlanos);
         // Soma o bônus permanente de PV ganho em Level Up (dado de vida),
         // guardado em dados.pvBonusExtra — mesma regra usada em ficha.js
@@ -2026,40 +2060,7 @@ async function calcularStatsCombateParticipante(participante, ignorarPenalidadeS
         };
     }
 
-    // NPC
-    const snap = await get(ref(db, caminhoMesa(`npcs/${participante.refId}`)));
-    if (!snap.exists()) return statsCombatePadrao();
-    const npc = snap.val();
-
-    if (npc.modoDetalhado) {
-        const modificadoresVantagensNpc = coletarModificadores({ vantagens: npc.vantagens });
-        const secundarios = calcularSecundariosNpc(npc.atributosPrimarios, npc.secundariosOverride, modificadoresVantagensNpc);
-        const pvMax = secundarios.recursos.pv.valor;
-        const pvAtual = (npc.pvAtual !== null && npc.pvAtual !== undefined) ? Number(npc.pvAtual) : pvMax;
-        const temTolerancia = temPericiaTreinada(npc.periciasNpc, "Tolerância");
-        const estadoSaude = calcularEstadoSaude(pvAtual, pvMax, temTolerancia, ignorarPenalidadeSaude);
-        const velocidadeAjustada = aplicarEstadoSaudeVelocidade({ total: secundarios.secundarios.velocidade.valor, ajustes: [] }, estadoSaude).total;
-        const energiaMax = secundarios.recursos.energia.valor;
-        const energiaAtual = (npc.energiaAtual !== null && npc.energiaAtual !== undefined) ? Number(npc.energiaAtual) : energiaMax;
-        const estadoEnergia = calcularEstadoEnergia(energiaAtual, energiaMax, ignorarPenalidadeSaude);
-        // Karatê Cobra Kai (manual pg. 22): mesmo bônus de iniciativa
-        // da ficha de jogador, agora pro NPC detalhado (que tem
-        // perícias próprias em npc.periciasNpc).
-        const nivelCobraKai = nivelDaPericia(npc.periciasNpc, "Karatê Cobra Kai");
-        return {
-            modAgilidade: Math.round(secundarios.secundarios.agilidade.valor) + estadoSaude.penalidadeTestes + estadoEnergia.penalidadeFisica,
-            velocidade: Math.round(velocidadeAjustada),
-            pv: pvAtual,
-            pvMax,
-            estadoSaude: estadoSaude.estado,
-            estadoSaudeLabel: estadoSaude.label,
-            energia: energiaAtual,
-            energiaMax,
-            estadoEnergia: estadoEnergia.estado,
-            estadoEnergiaLabel: estadoEnergia.label,
-            nivelCobraKai
-        };
-    }
+    const npc = alvo.raw;
 
     // NPC "rápido" (gerador simples) só guarda Agilidade solta, sem
     // Velocidade separada — usamos a própria Agilidade como Velocidade
@@ -2081,7 +2082,7 @@ async function calcularStatsCombateParticipante(participante, ignorarPenalidadeS
     const energiaAtualRapido = (npc.energiaAtual !== null && npc.energiaAtual !== undefined) ? Number(npc.energiaAtual) : energiaMaxRapido;
     const estadoEnergiaRapido = calcularEstadoEnergia(energiaAtualRapido, energiaMaxRapido, ignorarPenalidadeSaude);
     return {
-        modAgilidade: agilidadeBase + estadoSaudeRapido.penalidadeTestes + estadoEnergiaRapido.penalidadeFisica,
+        modAgilidade: agilidadeBase + somaModificadoresPara("secundario:agilidade", alvo.modificadores) + estadoSaudeRapido.penalidadeTestes + estadoEnergiaRapido.penalidadeFisica,
         velocidade: Math.round(velocidadeAjustadaRapido),
         pv: pvAtualRapido,
         pvMax: pvMaxRapido,
@@ -2777,22 +2778,10 @@ export async function obterConstituicaoParticipante(participanteId) {
     if (!participanteSnap.exists()) return 0;
     const participante = participanteSnap.val();
 
-    if (participante.tipo === "ficha") {
-        const snap = await get(ref(db, caminhoMesa(`fichas/${participante.refId}`)));
-        if (!snap.exists()) return 0;
-        const ficha = normalizarFicha(snap.val());
-        const modificadoresPlanos = coletarModificadores(ficha);
-        return calcularDificuldadeDefesaJogador(ficha.dados, "constituicao", modificadoresPlanos, 0);
-    }
-
-    const snap = await get(ref(db, caminhoMesa(`npcs/${participante.refId}`)));
-    if (!snap.exists()) return 0;
-    const npc = snap.val();
-    if (npc.modoDetalhado) {
-        const modificadoresVantagensNpc = coletarModificadores({ vantagens: npc.vantagens });
-        return calcularDificuldadeDefesaJogador(npc.atributosPrimarios, "constituicao", modificadoresVantagensNpc, 0);
-    }
-    return Number(npc.constituicao) || 0;
+    const alvo = await carregarAlvo(participante.tipo, participante.refId);
+    if (!alvo) return 0;
+    if (!alvo.ficha) return Number(alvo.raw.constituicao) || 0;
+    return calcularDificuldadeDefesaJogador(alvo.ficha.dados, "constituicao", alvo.modificadores, 0);
 }
 
 // Teste de Constituição vs. Infecção: d20 + Constituição do alvo vs.
@@ -2895,6 +2884,9 @@ export async function responderReacaoPendente(escolha, dadosExtra = null) {
     let danoParaAplicar = r.danoTotal;
     let notaEscolha;
     let apararConseguiu = false;
+    // true só quando Esquivar/Aparar DEU CERTO (e o golpe foi anulado). Antes isso
+    // era deduzido de "dano final = 0", o que também pegava ataque de dano 0.
+    let golpeAnulado = false;
     if (escolha === "esquivar" && consumiu && dadosExtra) {
         // Esquivar (manual): teste de Agilidade vs. dificuldade = a
         // pontuação do ataque sofrido (r.resultadoAtaque) — mesmo
@@ -2907,6 +2899,7 @@ export async function responderReacaoPendente(escolha, dadosExtra = null) {
         const detalheDado = `d20 (${brutoDado}) ${modDado >= 0 ? "+" : ""}${modDado} = ${resultadoDado}`;
         if (esquivouConseguiu) {
             danoParaAplicar = 0;
+            golpeAnulado = true;
             notaEscolha = `${r.nomeAlvo} ESQUIVOU (${detalheDado}) vs. ${r.resultadoAtaque} do ataque — ANULOU o golpe.`;
         } else {
             notaEscolha = `${r.nomeAlvo} tentou ESQUIVAR (${detalheDado}) vs. ${r.resultadoAtaque} do ataque — FALHOU. Ação guardada consumida mesmo assim.`;
@@ -2935,6 +2928,7 @@ export async function responderReacaoPendente(escolha, dadosExtra = null) {
         const detalheDado = `d20 (${brutoDado}) ${modDado >= 0 ? "+" : ""}${modDado} = ${resultadoDado}`;
         if (apararConseguiu) {
             danoParaAplicar = 0;
+            golpeAnulado = true;
             notaEscolha = `${r.nomeAlvo} APAROU com ${periciaEscolhida} (${detalheDado}) vs. ${r.resultadoAtaque} do ataque — ANULOU o golpe e pode contra-atacar imediatamente (modificador -1).`;
             if (r.atacanteTipo && r.atacanteRefId && r.atacantePid) {
                 await definirContraAtaquePendente(r.participanteId, {
@@ -2959,7 +2953,6 @@ export async function responderReacaoPendente(escolha, dadosExtra = null) {
     // encosta no alvo, então a substância ainda é considerada aplicada.
     // Repassado no retorno pra quem chamou (ficha.js, responder() da
     // tela de Esquiva/Bloqueio) decidir se dispara it.quimico.efeitos.
-    const golpeAnulado = danoParaAplicar === 0 && (escolha === "esquivar" || escolha === "aparar");
 
     // Golpes Mirados (manual): a redução de armadura do alvo só conta
     // itens de Proteção cujo localProtegido bate com o local mirado
@@ -3109,9 +3102,18 @@ export async function responderReacaoPendente(escolha, dadosExtra = null) {
         ? `${r.nomeAtacante} atacou ${r.nomeAlvo} com ${r.nomeArma}. ACERTO! vs. dificuldade ${r.dificuldade}.${notaLocalMira} ${notaEscolha} Dano${danoDadoTexto}: ${resultadoDano.danoBruto} (${r.tipoDanoLabel}) - ${resultadoDano.reducao} (redução) = ${resultadoDano.danoFinal} de dano aplicado.${notaCritico} PV restante: ${resultadoDano.novoPv}.${efeitoTexto}${notaSangramento}${notaDilaceracao}${notaEfeitoLocal}${detalheRolagemTexto}`
         : `${r.nomeAtacante} atacou ${r.nomeAlvo} com ${r.nomeArma}. ACERTO! vs. dificuldade ${r.dificuldade}.${notaLocalMira} ${notaEscolha} Dano${danoDadoTexto}: ${resultadoDano.danoFinal} (${r.tipoDanoLabel}) aplicado.${notaCritico} PV restante: ${resultadoDano.novoPv}.${efeitoTexto}${notaSangramento}${notaDilaceracao}${notaEfeitoLocal}${detalheRolagemTexto}`;
 
-    await registrarRolagem({ quem: r.nomeAtacante, modificador: r.modAtaque, resultado: resultadoDano.danoFinal, detalhe: detalheDano, critico: r.criticoPositivo ? "acerto" : null });
+    // Golpe ANULADO (Esquivar/Aparar com sucesso): não houve dano nenhum, então
+    // o Log não pode dizer "dano dobrado" nem destacar como Acerto Crítico — o
+    // crítico (inclusive o automático do Karatê Cobra Kai) só vale se o golpe
+    // chega a acertar. Os efeitos extras da arma também não se aplicam.
+    const detalheFinal = golpeAnulado
+        ? `${r.nomeAtacante} atacou ${r.nomeAlvo} com ${r.nomeArma}. ACERTO! vs. dificuldade ${r.dificuldade}.${notaLocalMira} ${notaEscolha} Nenhum dano aplicado.${r.criticoPositivo ? " O acerto crítico não teve efeito: o golpe foi anulado antes de acertar." : ""} PV restante: ${resultadoDano.novoPv}.${detalheRolagemTexto}`
+        : detalheDano;
+    const criticoParaRegistro = (r.criticoPositivo && !golpeAnulado) ? "acerto" : null;
+
+    await registrarRolagem({ quem: r.nomeAtacante, modificador: r.modAtaque, resultado: resultadoDano.danoFinal, detalhe: detalheFinal, critico: criticoParaRegistro });
     await remove(ref(db, caminhoMesa("combateAtivo/reacaoPendente")));
-    return { ...resultadoDano, detalhe: detalheDano, golpeAnulado };
+    return { ...resultadoDano, detalhe: detalheFinal, golpeAnulado };
 }
 
 // Recuperação de PVs (manual) — usado tanto por "Passar o dia" (1 dia)
@@ -3640,6 +3642,9 @@ export async function confirmarAcaoPendente(acao, extras = {}) {
             await rejeitarAcaoPendente(acao.id);
             throw new Error(`Pedido cancelado: ${resultadoDar.motivo}`);
         }
+
+    } else if (tipo === "item_arremessado") {
+        await colocarItensArremessadosNoCenario(payload);
 
     } else if (tipo === "pegar_item_cenario") {
         // Pegar item solto de um cenário (ver plano-cenario.txt, Fase 3):
