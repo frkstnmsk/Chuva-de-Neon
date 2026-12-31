@@ -1,9 +1,9 @@
 // CHUVA DE NEON — banco-perseguicao (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-custo";
 import { ref, set, get, update, push, remove, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
-import { vencedorPerseguicao } from "../veiculos/regras-veiculos-uso.js?v=20261231-partida";
-import { bairroPerseguicao } from "../dados/dados-manual.js?v=20261231-partida";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-custo";
+import { vencedorPerseguicao } from "../veiculos/regras-veiculos-uso.js?v=20261231-custo";
+import { bairroPerseguicao } from "../dados/dados-manual.js?v=20261231-custo";
 
 
 // =====================================================================

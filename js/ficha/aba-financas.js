@@ -8,14 +8,14 @@
 // ---------------------------------------------------------------------
 
 import { ref, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20261231-partida";
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { caminhoBase } from "./sincronizacao.js?v=20261231-partida";
-import { agendarSalvamento } from "./salvamento.js?v=20261231-partida";
-import { escapeHtml } from "./tela-geral.js?v=20261231-partida";
-import { arredondarMoeda, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, todosOsSaldos } from "../dados/dados-manual.js?v=20261231-partida";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { caminhoBase } from "./sincronizacao.js?v=20261231-custo";
+import { agendarSalvamento } from "./salvamento.js?v=20261231-custo";
+import { escapeHtml } from "./tela-geral.js?v=20261231-custo";
+import { arredondarMoeda, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, todosOsSaldos } from "../dados/dados-manual.js?v=20261231-custo";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261231-custo";
 
 export function renderizarFinancas() {
     el.financasSaldoHint.innerText = estado.isMestre

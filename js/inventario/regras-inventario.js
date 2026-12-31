@@ -7,9 +7,9 @@ import {
     ehArma, ehArmaOuExplosivo, ehCarregador, ehAcessorioArma, ehProjetil, ehContainer, tagTemNivel, rotuloTag, calibresCompativeis,
     TAMANHOS_ITEM, rotuloTamanho, tamanhoCabe, tagTemQuantidadeGeral,
     SUBTIPOS_PORTE, rotuloSubtipoPorte, subtipoPorteOcupaMao, subtipoPorteExclusivo, itemOcupaMao
-} from "../dados/dados-manual.js?v=20261231-partida";
-import { calcularCarga } from "../saude/regras-estado.js?v=20261231-partida";
-import { atributoPrimarioEfetivo } from "../ficha/regras-modificadores.js?v=20261231-partida";
+} from "../dados/dados-manual.js?v=20261231-custo";
+import { calcularCarga } from "../saude/regras-estado.js?v=20261231-custo";
+import { atributoPrimarioEfetivo } from "../ficha/regras-modificadores.js?v=20261231-custo";
 
 const CATEGORIAS_FIXAS = [
     { id: "levando", nome: "Levando consigo", fixa: true },

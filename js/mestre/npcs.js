@@ -13,19 +13,19 @@
 // exportado à toa em ficha.js).
 // ============================================================
 
-import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-partida";
-import { montarBarraFiltro, montarListaComScrollInfinito, itemPassaFiltroCategoria, categoriasDistintas, criarInput } from "../base/componentes-lista.js?v=20261231-partida";
-import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "../ficha/regras-atributos.js?v=20261231-partida";
+import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-custo";
+import { montarBarraFiltro, montarListaComScrollInfinito, itemPassaFiltroCategoria, categoriasDistintas, criarInput } from "../base/componentes-lista.js?v=20261231-custo";
+import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "../ficha/regras-atributos.js?v=20261231-custo";
 import {
     TIPOS_DANO, CATEGORIAS_PERICIA, listaPericiasPorCategoria,
-} from "../dados/dados-manual.js?v=20261231-partida";
+} from "../dados/dados-manual.js?v=20261231-custo";
 import {
     estadoInicialNpcDetalhado, calcularSecundariosNpc,
     adicionarPericiaNpc, removerPericiaNpc, faixaPvSugeridaNpc,
-} from "./npc-detalhado.js?v=20261231-partida";
-import { ouvirNpcs, excluirNpc, criarNpcDetalhado, atualizarNpcDetalhado } from "./banco-npcs.js?v=20261231-partida";
+} from "./npc-detalhado.js?v=20261231-custo";
+import { ouvirNpcs, excluirNpc, criarNpcDetalhado, atualizarNpcDetalhado } from "./banco-npcs.js?v=20261231-custo";
 
 export function montarPainelNpcs(corpo) {
     const { busca, selectCategoria, popularSelectCategoria } = montarBarraFiltro(corpo, { placeholderBusca: "Buscar por nome..." });

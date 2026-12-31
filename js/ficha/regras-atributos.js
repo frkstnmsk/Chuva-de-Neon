@@ -1,6 +1,6 @@
 // CHUVA DE NEON — regras-atributos (recortado do antigo regras.js)
-import { PERICIAS_MANUAL } from "../dados/dados-manual.js?v=20261231-partida";
-import { coletarModificadores, calcularDerivados } from "./regras-modificadores.js?v=20261231-partida";
+import { PERICIAS_MANUAL } from "../dados/dados-manual.js?v=20261231-custo";
+import { coletarModificadores, calcularDerivados } from "./regras-modificadores.js?v=20261231-custo";
 
 // =====================================================================
 // CHUVA DE NEON — Motor de regras

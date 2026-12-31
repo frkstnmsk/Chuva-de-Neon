@@ -1,16 +1,16 @@
 // CHUVA DE NEON — usar-item (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { resolverAtaque } from "./resolver-ataque.js?v=20261231-partida";
-import { ehArma, ehExplosivo, ehProdutoQuimico, periciaUsoComoArray } from "../dados/dados-manual.js?v=20261231-partida";
-import { consumirContraAtaquePendente } from "../mestre/combate-turnos.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20261231-partida";
-import { ehArmaComCarregador, consumirMunicaoSeArmaDeFogo } from "./municao-acessorios.js?v=20261231-partida";
-import { ocasionaisDificuldadeAcertarDoGolpe, rolarComPericiaDoItem, abrirModalDeltaOcasionaisDificuldade, rolarUsoItem } from "../pericias/ocasiao-especial.js?v=20261231-partida";
-import { abrirModalArmarExplosivo, abrirModalUsarQuimicoArea, abrirModalUsarQuimicoForaCombate } from "./explosivos-quimicos.js?v=20261231-partida";
-import { abrirModalCirurgiaImplante } from "../saude/implantes-cirurgia.js?v=20261231-partida";
-import { abrirModalSelecionarAlvo } from "../combate/selecao-alvos.js?v=20261231-partida";
-import { combateTemParticipantes, pidDaFichaAberta } from "../combate/turnos-travas.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { resolverAtaque } from "./resolver-ataque.js?v=20261231-custo";
+import { ehArma, ehExplosivo, ehProdutoQuimico, periciaUsoComoArray } from "../dados/dados-manual.js?v=20261231-custo";
+import { consumirContraAtaquePendente } from "../mestre/combate-turnos.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20261231-custo";
+import { ehArmaComCarregador, consumirMunicaoSeArmaDeFogo } from "./municao-acessorios.js?v=20261231-custo";
+import { ocasionaisDificuldadeAcertarDoGolpe, rolarComPericiaDoItem, abrirModalDeltaOcasionaisDificuldade, rolarUsoItem } from "../pericias/ocasiao-especial.js?v=20261231-custo";
+import { abrirModalArmarExplosivo, abrirModalUsarQuimicoArea, abrirModalUsarQuimicoForaCombate } from "./explosivos-quimicos.js?v=20261231-custo";
+import { abrirModalCirurgiaImplante } from "../saude/implantes-cirurgia.js?v=20261231-custo";
+import { abrirModalSelecionarAlvo } from "../combate/selecao-alvos.js?v=20261231-custo";
+import { combateTemParticipantes, pidDaFichaAberta } from "../combate/turnos-travas.js?v=20261231-custo";
 
 
 // ---------------------------------------------------------------------

@@ -1,20 +1,20 @@
 // CHUVA DE NEON — resolver-ataque-etapas (partes de resolverAtaque)
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { cobraKaiCriticoAutomatico, ignorarArmaduraForcaBruta, penalidadeEsquivarContraForcaBruta, bloqueioContraForcaBruta, bonusCQC1x1, ehFacaOuAdaga, bonusCQCFacaAdaga, modificadorRecuo, baseDificuldadeAtaque, alvoTemArteMarcialTreinada, ESCALAS_ARMA, buscarPericiaPorNome, TIPOS_DANO, PERICIAS_ARMA_BRANCA, ehDanoPerfurante, localMiraPorKey, ehDanoCortante, ehDanoContundente } from "../dados/dados-manual.js?v=20261231-partida";
-import { atributoPrimarioEfetivo, somaModificadoresPara, calcularDerivados } from "../ficha/regras-modificadores.js?v=20261231-partida";
-import { modificadoresAtuais } from "../ficha/tela-geral.js?v=20261231-partida";
-import { combateComIniciativaAtivo, pidDaFichaAberta } from "../combate/turnos-travas.js?v=20261231-partida";
-import { proximoNumeroDisparo } from "./ataque-estados.js?v=20261231-partida";
-import { carregarAlvo } from "../combate/alvo.js?v=20261231-partida";
-import { toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { calcularDificuldadeArmaFogo, atributoDefesaPorPericia, calcularDificuldadeDefesaJogador, calcularDanoDesarmado, calcularDanoTotalArma } from "../combate/regras-ataque.js?v=20261231-partida";
-import { abrirReacaoPendente } from "../mestre/combate-reacao.js?v=20261231-partida";
-import { testarSangramento, registrarFeridasDeSangramento, testarSangramentoProfundo } from "../mestre/sangramento-status.js?v=20261231-partida";
-import { criarFerida } from "../saude/regras-saude.js?v=20261231-partida";
-import { dificuldadeDesmaio, DIFICULDADE_BASE_DESMAIO } from "../base/regras-rolagem.js?v=20261231-partida";
-import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20261231-partida";
-import { chanceFeridaPorDano } from "../saude/regras-ferimentos.js?v=20261231-partida";
-import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { cobraKaiCriticoAutomatico, ignorarArmaduraForcaBruta, penalidadeEsquivarContraForcaBruta, bloqueioContraForcaBruta, bonusCQC1x1, ehFacaOuAdaga, bonusCQCFacaAdaga, modificadorRecuo, baseDificuldadeAtaque, alvoTemArteMarcialTreinada, ESCALAS_ARMA, buscarPericiaPorNome, TIPOS_DANO, PERICIAS_ARMA_BRANCA, ehDanoPerfurante, localMiraPorKey, ehDanoCortante, ehDanoContundente } from "../dados/dados-manual.js?v=20261231-custo";
+import { atributoPrimarioEfetivo, somaModificadoresPara, calcularDerivados } from "../ficha/regras-modificadores.js?v=20261231-custo";
+import { modificadoresAtuais } from "../ficha/tela-geral.js?v=20261231-custo";
+import { combateComIniciativaAtivo, pidDaFichaAberta } from "../combate/turnos-travas.js?v=20261231-custo";
+import { proximoNumeroDisparo } from "./ataque-estados.js?v=20261231-custo";
+import { carregarAlvo } from "../combate/alvo.js?v=20261231-custo";
+import { toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { calcularDificuldadeArmaFogo, atributoDefesaPorPericia, calcularDificuldadeDefesaJogador, calcularDanoDesarmado, calcularDanoTotalArma } from "../combate/regras-ataque.js?v=20261231-custo";
+import { abrirReacaoPendente } from "../mestre/combate-reacao.js?v=20261231-custo";
+import { testarSangramento, registrarFeridasDeSangramento, testarSangramentoProfundo } from "../mestre/sangramento-status.js?v=20261231-custo";
+import { criarFerida } from "../saude/regras-saude.js?v=20261231-custo";
+import { dificuldadeDesmaio, DIFICULDADE_BASE_DESMAIO } from "../base/regras-rolagem.js?v=20261231-custo";
+import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20261231-custo";
+import { chanceFeridaPorDano } from "../saude/regras-ferimentos.js?v=20261231-custo";
+import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20261231-custo";
 
 export async function prepararModificadoresAtaque({ it, opcoes, nomePericia, armaConfig, ehFogo }) {
   const situacional = ehFogo ? (opcoes.situacional || {}) : {};

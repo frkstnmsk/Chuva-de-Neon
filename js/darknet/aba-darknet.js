@@ -1,18 +1,18 @@
 // CHUVA DE NEON — aba-darknet (recortado do antigo abas/darknet.js)
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { idAtivo } from "../ficha/sincronizacao.js?v=20261231-partida";
-import { agendarSalvamento } from "../ficha/salvamento.js?v=20261231-partida";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20261231-partida";
-import { rolarERegistrar } from "../pericias/rolagem-testes.js?v=20261231-partida";
-import { nomeDeFicha } from "../base/componentes-lista.js?v=20261231-partida";
-import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20261231-partida";
-import { renderizarNotas } from "./aba-notas.js?v=20261231-partida";
-import { modificadorDarknet, sortearItemPorResultado } from "./regras-darknet.js?v=20261231-partida";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261231-partida";
-import { ouvirFatorPrecoDarknet, definirFatorPrecoDarknet } from "../mestre/mestre-config.js?v=20261231-partida";
-import { credenciaisDoSite, credenciaisDarknetAbertas, renderizarCredenciaisDarknet, atualizarBadgeCredencialDarknet, resumoModificadorDarknet } from "./darknet-credenciais.js?v=20261231-partida";
-import { atualizarStatVoid } from "./darknet-conteudo.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { idAtivo } from "../ficha/sincronizacao.js?v=20261231-custo";
+import { agendarSalvamento } from "../ficha/salvamento.js?v=20261231-custo";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20261231-custo";
+import { rolarERegistrar } from "../pericias/rolagem-testes.js?v=20261231-custo";
+import { nomeDeFicha } from "../base/componentes-lista.js?v=20261231-custo";
+import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20261231-custo";
+import { renderizarNotas } from "./aba-notas.js?v=20261231-custo";
+import { modificadorDarknet, sortearItemPorResultado } from "./regras-darknet.js?v=20261231-custo";
+import { registrarRolagem } from "../ficha/calendario.js?v=20261231-custo";
+import { ouvirFatorPrecoDarknet, definirFatorPrecoDarknet } from "../mestre/mestre-config.js?v=20261231-custo";
+import { credenciaisDoSite, credenciaisDarknetAbertas, renderizarCredenciaisDarknet, atualizarBadgeCredencialDarknet, resumoModificadorDarknet } from "./darknet-credenciais.js?v=20261231-custo";
+import { atualizarStatVoid } from "./darknet-conteudo.js?v=20261231-custo";
 
 // abas/darknet.js
 // ---------------------------------------------------------------------

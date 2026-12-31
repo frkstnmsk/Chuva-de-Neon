@@ -15,16 +15,16 @@
 // `estado` compartilhado — só usados aqui dentro) moveram junto.
 // ============================================================
 
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { escapeHtml, renderizarTudo } from "../ficha/tela-geral.js?v=20261231-partida";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20261231-partida";
-import { passarODia, passarVariosDias } from "./passar-dia.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { escapeHtml, renderizarTudo } from "../ficha/tela-geral.js?v=20261231-custo";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20261231-custo";
+import { passarODia, passarVariosDias } from "./passar-dia.js?v=20261231-custo";
 import {
     ouvirCalendario, salvarCalendario, calcularAvancoDias,
     diasSemana, climas, registrarRolagem, ouvirLogDados,
-} from "../ficha/calendario.js?v=20261231-partida";
-import { ouvirSessoes, criarSessao, atualizarSessao, removerSessao } from "../ficha/sessoes.js?v=20261231-partida";
+} from "../ficha/calendario.js?v=20261231-custo";
+import { ouvirSessoes, criarSessao, atualizarSessao, removerSessao } from "../ficha/sessoes.js?v=20261231-custo";
 
 // =====================================================================
 // CALENDÁRIO

@@ -1,24 +1,24 @@
 // CHUVA DE NEON — veiculo-cenario (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-custo";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { materiaisAgregadosPorQualidade, planejarConsumoMaterial } from "../oficina/criacao-receita.js?v=20261231-partida";
-import { renderizarInventario } from "../inventario/aba-inventario.js?v=20261231-partida";
-import { fecharCaixaDepositarDinheiroItem } from "../inventario/cartao-item.js?v=20261231-partida";
-import { renderizarCenarios, fecharCaixaPegarDinheiroCenario } from "../cenario/aba-cenario.js?v=20261231-partida";
-import { calcularDerivados } from "../ficha/regras-modificadores.js?v=20261231-partida";
-import { aplicarEstadoSaudeVelocidade } from "../saude/regras-estado.js?v=20261231-partida";
-import { valorManutencaoVeiculo } from "./regras-veiculos.js?v=20261231-partida";
-import { veiculoTemChaveDisponivel, precoVeiculoComFator, veiculoTemKitFerramentasSuficiente, pontosPorResultadoTesteFuga } from "./regras-veiculos-uso.js?v=20261231-partida";
-import { todosOsSaldos, qualidadesDoMaterial, rotuloAtributoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20261231-partida";
-import { causarDanoVeiculo } from "../mestre/dano-cura.js?v=20261231-partida";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261231-partida";
-import { registrarPontosPerseguicao, registrarTentativaRotaFugaPerseguicao } from "../mestre/banco-perseguicao.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-partida";
-import { modificadoresAtuais, penalidadeTestesAtual, penalidadeEnergiaPara } from "../ficha/tela-geral.js?v=20261231-partida";
-import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20261231-partida";
-import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { materiaisAgregadosPorQualidade, planejarConsumoMaterial } from "../oficina/criacao-receita.js?v=20261231-custo";
+import { renderizarInventario } from "../inventario/aba-inventario.js?v=20261231-custo";
+import { fecharCaixaDepositarDinheiroItem } from "../inventario/cartao-item.js?v=20261231-custo";
+import { renderizarCenarios, fecharCaixaPegarDinheiroCenario } from "../cenario/aba-cenario.js?v=20261231-custo";
+import { calcularDerivados } from "../ficha/regras-modificadores.js?v=20261231-custo";
+import { aplicarEstadoSaudeVelocidade } from "../saude/regras-estado.js?v=20261231-custo";
+import { valorManutencaoVeiculo } from "./regras-veiculos.js?v=20261231-custo";
+import { veiculoTemChaveDisponivel, precoVeiculoComFator, veiculoTemKitFerramentasSuficiente, pontosPorResultadoTesteFuga } from "./regras-veiculos-uso.js?v=20261231-custo";
+import { todosOsSaldos, qualidadesDoMaterial, rotuloAtributoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20261231-custo";
+import { causarDanoVeiculo } from "../mestre/dano-cura.js?v=20261231-custo";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261231-custo";
+import { registrarPontosPerseguicao, registrarTentativaRotaFugaPerseguicao } from "../mestre/banco-perseguicao.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-custo";
+import { modificadoresAtuais, penalidadeTestesAtual, penalidadeEnergiaPara } from "../ficha/tela-geral.js?v=20261231-custo";
+import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20261231-custo";
+import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20261231-custo";
 
 
 // renderizarCenarios (aba "Cenário", exibição) e o estado de módulo

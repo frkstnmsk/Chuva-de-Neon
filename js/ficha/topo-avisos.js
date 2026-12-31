@@ -1,9 +1,9 @@
 // CHUVA DE NEON — topo-avisos (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { montarPainelAcoesPendentes } from "../mestre/acoes-pendentes.js?v=20261231-partida";
-import { todosOsSaldos } from "../dados/dados-manual.js?v=20261231-partida";
-import { custoSemanalTotal } from "../mestre/mestre-config.js?v=20261231-partida";
-import { el } from "../base/elementos-tela.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { montarPainelAcoesPendentes } from "../mestre/acoes-pendentes.js?v=20261231-custo";
+import { todosOsSaldos } from "../dados/dados-manual.js?v=20261231-custo";
+import { custoSemanalTotal } from "../mestre/mestre-config.js?v=20261231-custo";
+import { el } from "../base/elementos-tela.js?v=20261231-custo";
 
 
 // montarPainelIniciativaJogador foi movida pra abas/combate.js no
@@ -28,7 +28,8 @@ function proximoPendenteCustoVida() {
     const pagos = (estado.fichaAtual.dados && estado.fichaAtual.dados.custoVidaPagos) || {};
     const pendentesOrdenados = Object.entries(estado.ultimoAvisoCustoVida || {})
         .sort((a, b) => a[1] - b[1]) // mais antigo (Domingo mais atrás) primeiro
-        .filter(([id]) => !pagos[id]);
+        // ficha nova não paga semanas anteriores à criação dela
+        .filter(([id, domingo]) => !pagos[id] && domingo >= (Number(estado.fichaAtual.config?.criadoEm) || 0));
     if (!pendentesOrdenados.length) return null;
     const [id] = pendentesOrdenados[0];
     return { id, restantes: pendentesOrdenados.length };

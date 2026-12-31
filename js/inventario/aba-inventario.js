@@ -1,15 +1,15 @@
 // CHUVA DE NEON — aba-inventario (recortado do antigo abas/inventario.js)
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { textoDetalhamento, modificadoresAtuais } from "../ficha/tela-geral.js?v=20261231-partida";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-partida";
-import { moduloEstaAcoplado } from "./municao-acessorios.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { textoDetalhamento, modificadoresAtuais } from "../ficha/tela-geral.js?v=20261231-custo";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-custo";
+import { moduloEstaAcoplado } from "./municao-acessorios.js?v=20261231-custo";
 import { ref, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20261231-partida";
-import { listaCategorias, nomeCategoria, pesoTotalPorCategoria, calcularCargaAtual, listaSubcategorias, nomeSubcategoria, pesoComFilhos, carregadorEstaAnexado, acessorioEstaAnexado, maosDisponiveis } from "./regras-inventario.js?v=20261231-partida";
-import { ehCarregador, ehAcessorioArma, itemOcupaMao } from "../dados/dados-manual.js?v=20261231-partida";
-import { modificadoresQueAfetam } from "../ficha/regras-modificadores.js?v=20261231-partida";
-import { itemPopupAbertoId, itemPopupFoiRenderizadoNesteCiclo, marcarPopupNaoRenderizado, fecharItemPopup, criarLiItem } from "./cartao-item.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-custo";
+import { listaCategorias, nomeCategoria, pesoTotalPorCategoria, calcularCargaAtual, listaSubcategorias, nomeSubcategoria, pesoComFilhos, carregadorEstaAnexado, acessorioEstaAnexado, maosDisponiveis } from "./regras-inventario.js?v=20261231-custo";
+import { ehCarregador, ehAcessorioArma, itemOcupaMao } from "../dados/dados-manual.js?v=20261231-custo";
+import { modificadoresQueAfetam } from "../ficha/regras-modificadores.js?v=20261231-custo";
+import { itemPopupAbertoId, itemPopupFoiRenderizadoNesteCiclo, marcarPopupNaoRenderizado, fecharItemPopup, criarLiItem } from "./cartao-item.js?v=20261231-custo";
 
 // abas/inventario.js
 // ---------------------------------------------------------------------

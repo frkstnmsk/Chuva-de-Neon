@@ -1,17 +1,17 @@
 // CHUVA DE NEON — drogas-medicamentos (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-custo";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { rotuloAlvo } from "../ficha/regras-atributos.js?v=20261231-partida";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20261231-partida";
-import { extrairDuracaoHorasDaDescricao, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20261231-partida";
-import { aplicarDano, curarAlvo } from "../mestre/dano-cura.js?v=20261231-partida";
-import { reverterComaGodmode, acordarDesmaioGodmode } from "../mestre/pedidos-mestre.js?v=20261231-partida";
-import { aplicarDanoContinuoQuimico, aplicarPenalidadeTemporizada, aplicarDesmaioTemporizado, aplicarTesteAtrasado, aplicarPerdaAcaoTemporizada } from "../mestre/sangramento-status.js?v=20261231-partida";
-import { toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { caminhoBase, idAtivo } from "../ficha/sincronizacao.js?v=20261231-partida";
-import { decrementarItemMedico } from "./feridas-tratamento.js?v=20261231-partida";
-import { participanteIdPorAlvo, buscarValorPericiaAlvo } from "../combate/turnos-travas.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { rotuloAlvo } from "../ficha/regras-atributos.js?v=20261231-custo";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20261231-custo";
+import { extrairDuracaoHorasDaDescricao, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20261231-custo";
+import { aplicarDano, curarAlvo } from "../mestre/dano-cura.js?v=20261231-custo";
+import { reverterComaGodmode, acordarDesmaioGodmode } from "../mestre/pedidos-mestre.js?v=20261231-custo";
+import { aplicarDanoContinuoQuimico, aplicarPenalidadeTemporizada, aplicarDesmaioTemporizado, aplicarTesteAtrasado, aplicarPerdaAcaoTemporizada } from "../mestre/sangramento-status.js?v=20261231-custo";
+import { toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { caminhoBase, idAtivo } from "../ficha/sincronizacao.js?v=20261231-custo";
+import { decrementarItemMedico } from "./feridas-tratamento.js?v=20261231-custo";
+import { participanteIdPorAlvo, buscarValorPericiaAlvo } from "../combate/turnos-travas.js?v=20261231-custo";
 
 
 // ---------------------------------------------------------------------

@@ -17,7 +17,7 @@
 // - A sessão (localStorage "cdn_session") é só um cache da tela: a ficha
 //   confere com o servidor ao abrir (ver ficha.js).
 
-import { db, auth, emailDoLogin, prepararSenha } from "../base/firebase-config.js?v=20261231-partida";
+import { db, auth, emailDoLogin, prepararSenha } from "../base/firebase-config.js?v=20261231-custo";
 import { ref, set, get } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 import {
     signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut

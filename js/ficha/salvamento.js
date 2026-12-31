@@ -1,18 +1,18 @@
 // CHUVA DE NEON — salvamento (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-custo";
 import { ref, set, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { renderizarAtributos } from "./aba-atributos.js?v=20261231-partida";
-import { renderizarInventario } from "../inventario/aba-inventario.js?v=20261231-partida";
-import { calcularDerivados } from "./regras-modificadores.js?v=20261231-partida";
-import { criarCategoriaCustom, criarSubcategoriaCustom } from "../inventario/regras-inventario.js?v=20261231-partida";
-import { CAMPOS_SO_MESTRE } from "./constantes-ficha.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { caminhoBase, idAtivo } from "./sincronizacao.js?v=20261231-partida";
-import { podeEditarPericiaAtributo } from "./permissoes-receitas.js?v=20261231-partida";
-import { modificadoresAtuais, maximoComOverride } from "./tela-geral.js?v=20261231-partida";
-import { abrirModalNovo } from "../inventario/janela-base.js?v=20261231-partida";
-import { verificarLevelUpPendente } from "./assistente-levelup.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { renderizarAtributos } from "./aba-atributos.js?v=20261231-custo";
+import { renderizarInventario } from "../inventario/aba-inventario.js?v=20261231-custo";
+import { calcularDerivados } from "./regras-modificadores.js?v=20261231-custo";
+import { criarCategoriaCustom, criarSubcategoriaCustom } from "../inventario/regras-inventario.js?v=20261231-custo";
+import { CAMPOS_SO_MESTRE } from "./constantes-ficha.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { caminhoBase, idAtivo } from "./sincronizacao.js?v=20261231-custo";
+import { podeEditarPericiaAtributo } from "./permissoes-receitas.js?v=20261231-custo";
+import { modificadoresAtuais, maximoComOverride } from "./tela-geral.js?v=20261231-custo";
+import { abrirModalNovo } from "../inventario/janela-base.js?v=20261231-custo";
+import { verificarLevelUpPendente } from "./assistente-levelup.js?v=20261231-custo";
 
 
 // Determinações — renderizarDeterminacoes/configurarRolagemDeterminacoes

@@ -1,5 +1,5 @@
 // CHUVA DE NEON — normalizacao-inventario (recortado do antigo normalizacao.js)
-import { ehContainer } from "../dados/dados-manual.js?v=20261231-partida";
+import { ehContainer } from "../dados/dados-manual.js?v=20261231-custo";
 
 
 export function normalizarInventario(lista) {

@@ -1,17 +1,17 @@
 // CHUVA DE NEON — salvar-item-inventario (recortado do antigo abas/inventario.js)
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { fecharModal, lerCompartimentosDoModal } from "./janela-base.js?v=20261231-partida";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-partida";
-import { gerarIdLocal, lerConfigArmaDoModal } from "./janela-salvar.js?v=20261231-partida";
-import { lerConfigImplanteDoModal, lerConfigQuimicoDoModal, lerPericiaUsoDoModal, lerPesoVolumeEQuantidadeDoModal, lerSaldoDoItemDoModal } from "./janela-quimico-implante.js?v=20261231-partida";
-import { lerReducaoDanoDoModal, lerCamposImproviso } from "./janela-item-campos.js?v=20261231-partida";
-import { lerEfeitosMedicosDoModal, lerModificadoresDoModal } from "./janela-modificadores.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { fecharModal, lerCompartimentosDoModal } from "./janela-base.js?v=20261231-custo";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-custo";
+import { gerarIdLocal, lerConfigArmaDoModal } from "./janela-salvar.js?v=20261231-custo";
+import { lerConfigImplanteDoModal, lerConfigQuimicoDoModal, lerPericiaUsoDoModal, lerPesoVolumeEQuantidadeDoModal, lerSaldoDoItemDoModal } from "./janela-quimico-implante.js?v=20261231-custo";
+import { lerReducaoDanoDoModal, lerCamposImproviso } from "./janela-item-campos.js?v=20261231-custo";
+import { lerEfeitosMedicosDoModal, lerModificadoresDoModal } from "./janela-modificadores.js?v=20261231-custo";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20261231-partida";
-import { carregadorEstaAnexado, acessorioEstaAnexado, ehContainer, itemDescendeDe, itemCabeNoContainer, rotuloSubtipoPorte, itemPodeSerLevadoSolto, maosDisponiveis, itemPodeEquiparContainer, subtipoPorteExclusivo } from "./regras-inventario.js?v=20261231-partida";
-import { ehCarregador, ehAcessorioArma, ehArmaOuExplosivo, ehProdutoQuimico, itemOcupaMao, qualidadesDoMaterial, tagExigeCapacidadeCarregador, tagExigeClasseProtecao, tagExigeLocalProtegido, tagExigePericiaUso, tagExigeQuantidadeProjetil, tagPermiteLimiteRolagemPorNivel, tagPodeReduzirDano, tagTemNivel, tagUsaCalibreEspecifico } from "../dados/dados-manual.js?v=20261231-partida";
-import { salvarItemNoBanco } from "../dados/itens-globais.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-custo";
+import { carregadorEstaAnexado, acessorioEstaAnexado, ehContainer, itemDescendeDe, itemCabeNoContainer, rotuloSubtipoPorte, itemPodeSerLevadoSolto, maosDisponiveis, itemPodeEquiparContainer, subtipoPorteExclusivo } from "./regras-inventario.js?v=20261231-custo";
+import { ehCarregador, ehAcessorioArma, ehArmaOuExplosivo, ehProdutoQuimico, itemOcupaMao, qualidadesDoMaterial, tagExigeCapacidadeCarregador, tagExigeClasseProtecao, tagExigeLocalProtegido, tagExigePericiaUso, tagExigeQuantidadeProjetil, tagPermiteLimiteRolagemPorNivel, tagPodeReduzirDano, tagTemNivel, tagUsaCalibreEspecifico } from "../dados/dados-manual.js?v=20261231-custo";
+import { salvarItemNoBanco } from "../dados/itens-globais.js?v=20261231-custo";
 
 
 export async function salvarItemDoModal(id) {

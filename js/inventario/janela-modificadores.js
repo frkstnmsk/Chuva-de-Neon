@@ -1,13 +1,13 @@
 // CHUVA DE NEON — janela-modificadores (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-custo";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20261231-partida";
-import { MODIFICACOES_ARMA_SUGERIDAS, ATRIBUTOS_VEICULO, TIPOS_VEICULO, escalaVeiculo, CATALOGO_EFEITOS_MEDICOS, efeitoMedicoPorKey, TRATAMENTOS_FERIDA_MEDICO, TIPOS_FERIDA_MEDICO } from "../dados/dados-manual.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-partida";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-partida";
-import { gerarIdLocal } from "./janela-salvar.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20261231-custo";
+import { MODIFICACOES_ARMA_SUGERIDAS, ATRIBUTOS_VEICULO, TIPOS_VEICULO, escalaVeiculo, CATALOGO_EFEITOS_MEDICOS, efeitoMedicoPorKey, TRATAMENTOS_FERIDA_MEDICO, TIPOS_FERIDA_MEDICO } from "../dados/dados-manual.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-custo";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-custo";
+import { gerarIdLocal } from "./janela-salvar.js?v=20261231-custo";
 
 
 // ---------------------------------------------------------------------

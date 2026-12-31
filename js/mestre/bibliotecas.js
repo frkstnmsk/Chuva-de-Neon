@@ -11,18 +11,18 @@
 // abrir.
 // ============================================================
 
-import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20261231-partida";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-partida";
-import { ativarSincronizacao } from "../ficha/sincronizacao.js?v=20261231-partida";
-import { ativarPreviewFlutuanteImagem } from "../inventario/janela-imagem.js?v=20261231-partida";
-import { abrirModalEdicao, abrirModalNovo } from "../inventario/janela-base.js?v=20261231-partida";
-import { montarBarraFiltro, itemPassaFiltroCategoria, montarListaComScrollInfinito } from "../base/componentes-lista.js?v=20261231-partida";
-import { rotuloTag } from "../dados/dados-manual.js?v=20261231-partida";
-import { ouvirItensGlobais, excluirItemBanco } from "../dados/itens-globais.js?v=20261231-partida";
-import { ouvirReceitasGlobais, excluirReceitaBanco } from "../dados/receitas-globais.js?v=20261231-partida";
-import { formatarIngredientes } from "../oficina/criacao-receita.js?v=20261231-partida";
-import { abrirModalCriarReceita } from "../oficina/janela-criar-receita.js?v=20261231-partida";
+import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20261231-custo";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-custo";
+import { ativarSincronizacao } from "../ficha/sincronizacao.js?v=20261231-custo";
+import { ativarPreviewFlutuanteImagem } from "../inventario/janela-imagem.js?v=20261231-custo";
+import { abrirModalEdicao, abrirModalNovo } from "../inventario/janela-base.js?v=20261231-custo";
+import { montarBarraFiltro, itemPassaFiltroCategoria, montarListaComScrollInfinito } from "../base/componentes-lista.js?v=20261231-custo";
+import { rotuloTag } from "../dados/dados-manual.js?v=20261231-custo";
+import { ouvirItensGlobais, excluirItemBanco } from "../dados/itens-globais.js?v=20261231-custo";
+import { ouvirReceitasGlobais, excluirReceitaBanco } from "../dados/receitas-globais.js?v=20261231-custo";
+import { formatarIngredientes } from "../oficina/criacao-receita.js?v=20261231-custo";
+import { abrirModalCriarReceita } from "../oficina/janela-criar-receita.js?v=20261231-custo";
 
 // ---------------------------------------------------------------------
 // Painel do Mestre — "Biblioteca de Itens Salvos" (Banco Global).

@@ -7,13 +7,13 @@
 // efeitos temporários de combate). Nada aqui lê a ficha aberta na tela.
 // ============================================================
 
-import { db } from "../base/firebase-config.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-custo";
 import { ref, get } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { normalizarFicha, normalizarNpcComoFicha } from "../ficha/normalizacao-ficha.js?v=20261231-partida";
-import { coletarModificadores, calcularDerivados } from "../ficha/regras-modificadores.js?v=20261231-partida";
-import { calcularEstadoSaude, calcularEstadoEnergia, temPericiaTreinada } from "../saude/regras-estado.js?v=20261231-partida";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { normalizarFicha, normalizarNpcComoFicha } from "../ficha/normalizacao-ficha.js?v=20261231-custo";
+import { coletarModificadores, calcularDerivados } from "../ficha/regras-modificadores.js?v=20261231-custo";
+import { calcularEstadoSaude, calcularEstadoEnergia, temPericiaTreinada } from "../saude/regras-estado.js?v=20261231-custo";
 
 // Penalidades temporárias de combate (sedativo, psicotrópico...) do alvo.
 function penalidadesTemporarias(tipo, refId) {

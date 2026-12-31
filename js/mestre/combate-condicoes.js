@@ -1,7 +1,7 @@
 // CHUVA DE NEON — combate-condicoes (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-custo";
 import { ref, set, get, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-custo";
 
 // ---------------------------------------------------------------------
 // Agarrar (manual: "impossibilita golpes de alcance médio e longo e

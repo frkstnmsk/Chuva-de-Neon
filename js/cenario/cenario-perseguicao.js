@@ -1,11 +1,11 @@
 // CHUVA DE NEON — cenario-perseguicao (recortado do antigo abas/cenario.js)
-import { estado } from "../base/estado.js?v=20261231-partida";
-import { toast } from "../base/elementos-tela.js?v=20261231-partida";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-partida";
-import { pontosPorResultadoTesteFuga } from "../veiculos/regras-veiculos-uso.js?v=20261231-partida";
-import { bairroPerseguicao, tabelaPontuacaoFugaCadastrada, listarBairrosPerseguicao, escalaVeiculo, ATRIBUTOS_VEICULO, TIPOS_VEICULO } from "../dados/dados-manual.js?v=20261231-partida";
-import { adicionarVeiculoCenario } from "../mestre/banco-cenarios.js?v=20261231-partida";
-import { iniciarPerseguicao, encerrarPerseguicao, avancarVoltaManualPerseguicao, registrarPontosPerseguicao, registrarTentativaRotaFugaPerseguicao, removerParticipantePerseguicao } from "../mestre/banco-perseguicao.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-custo";
+import { toast } from "../base/elementos-tela.js?v=20261231-custo";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-custo";
+import { pontosPorResultadoTesteFuga } from "../veiculos/regras-veiculos-uso.js?v=20261231-custo";
+import { bairroPerseguicao, tabelaPontuacaoFugaCadastrada, listarBairrosPerseguicao, escalaVeiculo, ATRIBUTOS_VEICULO, TIPOS_VEICULO } from "../dados/dados-manual.js?v=20261231-custo";
+import { adicionarVeiculoCenario } from "../mestre/banco-cenarios.js?v=20261231-custo";
+import { iniciarPerseguicao, encerrarPerseguicao, avancarVoltaManualPerseguicao, registrarPontosPerseguicao, registrarTentativaRotaFugaPerseguicao, removerParticipantePerseguicao } from "../mestre/banco-perseguicao.js?v=20261231-custo";
 
 
 // Botão "Iniciar Corrida/Perseguição" (só aparece com 2+ veículos no
