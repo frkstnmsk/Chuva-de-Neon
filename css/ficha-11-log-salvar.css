@@ -1,0 +1,267 @@
+/* ---------- Log de Dados (fixo) ---------- */
+.log-dados {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    height: 380px;
+    padding: 0;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.log-dados.minimizado { height: 44px; }
+.log-dados.minimizado .log-dados-lista-wrap,
+.log-dados.minimizado .log-dados-rolador { display: none; }
+
+.log-dados-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: var(--border-style);
+    flex-shrink: 0;
+}
+.log-dados-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.log-dados-online {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--neon-lime);
+    box-shadow: 0 0 6px rgba(163, 230, 53, 0.8);
+    display: inline-block;
+}
+.log-dados-header button { padding: 4px 10px; font-size: 0.7rem; }
+
+.log-dados-lista-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+}
+.log-dados ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto; /* empurra as mensagens pro fundo quando há poucas */
+}
+
+/* Cada rolagem é uma "bolha" de chat */
+.log-dados li.log-bolha {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--neon-purple);
+    border-radius: 2px 10px 10px 10px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    animation: log-entrada 0.18s ease-out;
+}
+.log-dados li.log-bolha.log-mestre { border-left-color: var(--neon-red); }
+.log-dados li.log-bolha.log-critico-acerto {
+    border-left-color: var(--neon-gold);
+    border-color: rgba(250, 204, 21, 0.35);
+    background: rgba(250, 204, 21, 0.06);
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.15);
+}
+.log-dados li.log-bolha.log-critico-falha {
+    border-left-color: var(--neon-red);
+    border-color: rgba(239, 68, 68, 0.4);
+    background: rgba(239, 68, 68, 0.07);
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.18);
+}
+.log-badge-critico {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin: 1px 0 2px;
+}
+.log-badge-critico.acerto { color: #1a1a00; background: var(--neon-gold); }
+.log-badge-critico.falha { color: #fff; background: var(--neon-red); }
+@keyframes log-entrada {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.log-linha-topo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+.log-quem {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    color: var(--neon-lime);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.log-mestre .log-quem { color: var(--neon-red); }
+.log-hora {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    flex-shrink: 0;
+}
+.log-detalhe {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+}
+.log-palavra-acerto {
+    color: var(--neon-lime);
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(163, 230, 53, 0.5);
+}
+.log-palavra-falha {
+    color: var(--neon-red);
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+}
+.log-resultado-linha {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1px;
+}
+.log-resultado {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+}
+.log-vazio {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    font-style: italic;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.log-dados-rolador {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 6px;
+    padding: 10px 12px;
+    border-top: var(--border-style);
+    flex-shrink: 0;
+}
+.log-dados-rolador input { padding: 7px; font-size: 0.78rem; }
+.log-dados-rolador button { padding: 7px; font-size: 0.72rem; }
+
+@media (max-width: 600px) {
+    .log-dados { width: calc(100% - 32px); right: 16px; left: 16px; bottom: 16px; height: 320px; }
+}
+
+/* ---------- Barra de salvar ---------- */
+.save-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 22px;
+}
+.save-status {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+}
+
+/* ---------- Campo somente leitura (bloqueado pro jogador) ---------- */
+[data-locked="true"] {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .app-shell { padding: 12px; padding-top: calc(var(--topbar-h, 90px) + 12px); }
+    .tab-panel { padding: 18px; }
+}
+
+/* =====================================================================
+   OTIMIZAÇÃO MOBILE (celular)
+   Três problemas resolvidos aqui, todos confirmados no CSS acima:
+   1) .categorias-nav e .tabs-nav usavam flex-wrap: wrap — com 4
+      categorias e até 14 abas, isso empilhava várias linhas de botão
+      ANTES do conteúdo da aba aparecer, comendo boa parte da tela.
+      Vira uma faixa única que rola na horizontal (como abas de app).
+   2) .grid-form e .mestre-grid tentavam manter 2+ colunas mesmo em
+      telas de ~360-390px (minmax 140-160px ainda cabe 2 no auto-fit),
+      espremendo label+campo. Vira 1 coluna só, cheia largura.
+   3) A topbar fixa quebrava em 3 linhas empilhadas (nome / barras de
+      vida-energia + equipados / botões Mapa-Sair), ocupando muita
+      altura fixa no topo. Aqui ela fica mais compacta: barras menores,
+      botões mais enxutos, itens equipados dão scroll horizontal
+      próprio em vez de empurrar pra baixo.
+   ===================================================================== */
+@media (max-width: 700px) {
+
+    /* ---- 1) Navegação de categoria + abas: rolagem horizontal ---- */
+    .categorias-nav,
+    .tabs-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+    }
+    .categorias-nav::-webkit-scrollbar,
+    .tabs-nav::-webkit-scrollbar { display: none; }
+    .categoria-btn,
+    .tab-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+    .categoria-btn { padding: 7px 12px; font-size: 0.68rem; }
+    .tab-btn { padding: 8px 10px; font-size: 0.72rem; }
+
+    /* ---- 2) Formulários: 1 coluna só, sem espremer campo ---- */
+    .grid-form,
+    .grid-form.grid-3,
+    .grid-form.grid-4 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .campo.largo { grid-column: auto; }
+    .mestre-grid { grid-template-columns: 1fr; }
+
+    /* ---- 3) Topbar mais compacta ---- */
+    .topbar { padding: 10px 14px; gap: 8px; border-radius: 0 0 10px 10px; }
+    .topbar-id h1 { font-size: 1.05rem; }
+    .topbar-vitals { gap: 10px; }
+    .vital-bar-track { width: 90px; }
+    .vital-equipados {
+        max-width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .vital-equipados::-webkit-scrollbar { display: none; }
+    .topbar-actions { gap: 8px; }
+    .topbar-actions button { padding: 8px 12px; font-size: 0.7rem; }
+
+    /* Painéis/formulários genéricos: menos respiro lateral pra sobrar
+       espaço útil pro conteúdo em telas estreitas. */
+    .panel { padding: 14px; }
+}
+
+@media (max-width: 420px) {
+    .vital-bar-track { width: 70px; }
+    .topbar-id h1 { font-size: 0.95rem; }
+}
+

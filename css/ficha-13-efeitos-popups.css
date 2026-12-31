@@ -1,0 +1,141 @@
+/* Valor efetivo (base + modificadores) do atributo primário */
+.attr-efetivo {
+    font-size: 0.68rem;
+    color: var(--neon-lime);
+    white-space: nowrap;
+}
+.attr-efetivo.negativo {
+    color: var(--neon-red);
+}
+
+/* Flashbang (ver dispararFlashbang/ouvirFlashbang em mestre.js e
+   configurarFlashbang em ficha.js): mensagem preta sobre fundo escuro
+   por meio segundo, depois vira tela 100% branca por 3 segundos. */
+.flashbang-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    transition: background 0.08s linear;
+}
+.flashbang-overlay.flashbang-tela-branca {
+    background: #ffffff;
+}
+.flashbang-mensagem {
+    font-family: var(--font-display, var(--font-mono));
+    font-size: clamp(2.2rem, 12vw, 5rem);
+    font-weight: 700;
+    color: var(--neon-red);
+    text-shadow: 0 0 18px rgba(239, 68, 68, 0.65), 0 0 40px rgba(239, 68, 68, 0.35);
+    letter-spacing: 4px;
+}
+
+/* Popup flutuante de detalhes do item de inventário (ver criarLiItem/
+   abrirItemPopup em abas/inventario.js): ao clicar num item, abre esta
+   caixinha perto do ponto do clique com tudo que antes só aparecia no
+   hover (chips de tag/peso/volume/etc., descrição, Editar) — os botões
+   de ação continuam sempre visíveis no card, isso aqui é só a parte
+   informativa. Reaproveita .entity-detalhes-chips/.chip-detalhe/
+   .entity-descricao-texto/.btn-ghost, que já existem pro card normal. */
+.item-popup-flutuante {
+    position: fixed;
+    z-index: 6000;
+    width: min(320px, calc(100vw - 16px));
+    max-height: min(360px, calc(100vh - 16px));
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #1a1d24;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+    padding: 10px 12px 12px;
+    box-sizing: border-box;
+}
+/* A popup fica fora de .entity-list (é criada direto no document.body —
+   ver abrirItemPopup em abas/inventario.js), então as regras
+   ".entity-list .entity-detalhes-chips" e ".entity-list .chip-detalhe"
+   lá em cima NUNCA se aplicavam aqui dentro: os chips (peso, volume,
+   descrição etc.) ficavam sem flex-wrap e sem o visual de "pílula",
+   saindo tudo grudado/lado a lado de forma bagunçada. Repete aqui as
+   mesmas regras, escopadas pra popup, com um pouco mais de contraste
+   que a versão do card (fundo mais claro aqui exige isso pra a
+   bordinha do chip continuar visível). */
+.item-popup-flutuante .entity-detalhes-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding-top: 2px;
+    max-width: 100%;
+}
+.item-popup-flutuante .chip-detalhe {
+    display: inline-block;
+    max-width: 100%;
+    padding: 3px 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    font-family: var(--font-mono);
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+}
+.item-popup-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.item-popup-titulo {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: #fff;
+}
+.item-popup-fechar {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+}
+.item-popup-fechar:hover {
+    color: #fff;
+}
+.item-popup-flutuante .entity-descricao-texto {
+    margin: 6px 0 0;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255,255,255,0.22);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-style: italic;
+    line-height: 1.45;
+    color: rgba(255,255,255,0.62);
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+.item-popup-flutuante .btn-editar-item-expandido {
+    display: block;
+    margin-top: 10px;
+}
+
+/* Especializações vinculadas à perícia (aba Especializações) — linha à
+   parte embaixo da perícia, na aba Perícias. */
+.pericia-especializacoes {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px dashed rgba(255,255,255,0.12);
+}

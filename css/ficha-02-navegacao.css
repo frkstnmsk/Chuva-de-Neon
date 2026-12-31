@@ -1,0 +1,163 @@
+/* ---------- Abas: categoria (grupo) + sub-aba ---------- */
+
+/* Botão "Tela dividida", sozinho numa fileira acima da navegação. */
+.paineis-controles {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+}
+.tabs-controle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 0.65rem;
+    padding: 6px 10px;
+}
+.tabs-controle-btn:hover { background: rgba(255,255,255,0.08); color: var(--text-main); box-shadow: none; }
+.tabs-controle-btn.ativo {
+    border-color: var(--neon-lime);
+    color: var(--neon-lime);
+    background: rgba(163, 230, 53, 0.08);
+}
+
+/* Área que contém o(s) slot(s) de painel. Fora do modo split é só uma
+   coluna normal (altura de conteúdo); com split ligado (.split-ativo)
+   vira duas metades, cada uma com scroll próprio. No celular (largura
+   ≤900px, mesmo corte usado em .app-body/.calendario-lateral acima)
+   as duas ficam empilhadas (uma em cima da outra) — não cabe lado a
+   lado numa tela estreita. Em telas largas (PC), a media query logo
+   abaixo troca pra lado a lado: aproveita a largura da tela (que
+   empilhado deixava enorme sobra vazia nas laterais de cada metade) e
+   cada painel usa a altura cheia, em vez de só metade dela. */
+.paineis-area { display: block; }
+.paineis-area.split-ativo {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 220px);
+    min-height: 480px;
+    gap: 10px;
+}
+.painel-slot { display: flex; flex-direction: column; min-width: 0; }
+.paineis-area.split-ativo .painel-slot {
+    flex: 1 1 50%;
+    min-height: 0;
+    overflow-y: auto;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+}
+.paineis-area.split-ativo .painel-slot .tabs-nav-bloco { position: sticky; top: 0; z-index: 5; }
+
+/* PC/telas largas: lado a lado em vez de empilhado (ver comentário
+   acima). flex-basis continua 50%, só que agora conta como largura —
+   como a altura do container não muda, cada metade já ocupa 100% da
+   altura disponível (é o eixo cruzado do flex row, esticado por
+   padrão), sem precisar de regra extra pra isso. */
+@media (min-width: 901px) {
+    .paineis-area.split-ativo { flex-direction: row; }
+}
+
+/* Bloco de navegação (categoria + sub-abas) de um slot. */
+.tabs-nav-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+}
+.categorias-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.categoria-btn {
+    border: none;
+    background: rgba(255,255,255,0.04);
+    color: var(--text-dim);
+    border-radius: 3px;
+    padding: 9px 16px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-size: 0.78rem;
+}
+.categoria-btn:hover { background: rgba(255,255,255,0.08); box-shadow: none; color: var(--text-main); }
+.categoria-btn.active {
+    background: var(--neon-lime);
+    color: #000;
+    box-shadow: 0 0 10px rgba(163, 230, 53, 0.4);
+}
+.tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-left: 2px;
+}
+.tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    border-radius: 2px;
+}
+.tab-btn:hover { background: rgba(255,255,255,0.06); box-shadow: none; color: var(--text-main); }
+.tab-btn.active {
+    background: var(--neon-purple);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+}
+/* Aba já aberta na OUTRA metade da tela (modo split) — não pode ser
+   escolhida de novo aqui (ver montarNavegacaoAbas em ficha.js). */
+.tab-btn.indisponivel-na-outra-metade { opacity: 0.35; cursor: not-allowed; }
+.tab-btn.indisponivel-na-outra-metade:hover { background: transparent; color: var(--text-dim); }
+/* Fora da categoria atualmente selecionada nesse slot, ou escondida
+   porque o Mestre está atuando como NPC (ver abrirAba/
+   aplicarVisibilidadeAbasNpc em ficha.js). Duas classes independentes
+   que só escondem — nunca reaparecem uma por cima da outra. */
+.tab-btn.categoria-oculta,
+.tab-btn.npc-oculta { display: none; }
+
+@media (max-width: 600px) {
+    .categoria-btn { padding: 8px 12px; font-size: 0.7rem; }
+}
+
+.tab-panel { display: none; padding: 26px; flex-direction: column; gap: 4px; }
+.tab-panel.active { display: flex; }
+.tab-panels { display: block; }
+
+.entity-list li.locked-visual { opacity: 0.6; cursor: not-allowed; }
+.entity-list li.locked-visual:hover { background: rgba(255, 255, 255, 0.03); }
+
+/* ---------- Formulários genéricos ---------- */
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 8px;
+}
+.grid-form.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-form.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 600px) {
+    .grid-form.grid-3, .grid-form.grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+.campo { display: flex; flex-direction: column; }
+.campo.largo { grid-column: span 2; }
+.campo.curto { max-width: 110px; }
+
+.hint-inline {
+    color: var(--text-dim);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.68rem;
+    font-weight: 400;
+}
+
+.hint-inline.hint-alerta {
+    display: block;
+    color: #ffb020;
+    font-weight: 600;
+    margin-top: 4px;
+}
+

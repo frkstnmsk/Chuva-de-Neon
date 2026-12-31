@@ -1,0 +1,184 @@
+/* ---------- Combate ---------- */
+.entity-list .manobra-alcance {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--neon-blue);
+    border: 1px solid rgba(14,165,233,0.3);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* ---------- Treinamento ---------- */
+.treino-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+}
+.treino-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--neon-lime);
+    border-radius: 2px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.treino-card-titulo {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+}
+.treino-progresso-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.treino-progresso-fill {
+    height: 100%;
+    background: var(--neon-lime);
+    box-shadow: 0 0 6px rgba(163,230,53,0.5);
+}
+.treino-progresso-texto {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+}
+.treino-card select, .treino-card button { margin-top: 4px; }
+.treino-fila-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 2px 0 0;
+    padding-left: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+}
+.treino-fila-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.btn-remover-fila-treino {
+    line-height: 1;
+    padding: 0 6px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+.btn-remover-fila-treino:hover { color: var(--neon-lime); }
+
+/* ---------- Barra de Volume dos recipientes (mochila etc., expandidos) ---------- */
+.volume-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 4px 10px;
+}
+.volume-bar-texto {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+}
+.volume-bar-texto-estourado {
+    color: var(--neon-red);
+    font-weight: 600;
+}
+.volume-bar-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.volume-bar-fill {
+    height: 100%;
+    background: var(--neon-lime);
+    box-shadow: 0 0 6px rgba(163,230,53,0.5);
+    transition: width 0.35s ease, background-color 0.35s ease;
+}
+.volume-bar-fill.volume-bar-estourado {
+    background: var(--neon-red);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.65);
+    animation: volume-bar-pisca 1s ease-in-out infinite;
+}
+@keyframes volume-bar-pisca {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+/* Um recipiente pode ter mais de um compartimento (passo 13 do
+   projeto-slots-porte.txt) — cada um ganha seu próprio texto + barra
+   dentro do .volume-bar-wrap (que já dá o espaçamento vertical entre
+   eles via gap); esta classe só empilha texto/barra internamente. */
+.compartimento-badge {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+/* Separador sutil entre compartimentos quando o recipiente tem mais
+   de um cadastrado (ex: calça com "Bolso frente esq." + "Bolso de
+   trás") — o primeiro da lista não ganha borda, só os seguintes,
+   pra não duplicar linha com o padding do .volume-bar-wrap. */
+.compartimento-badge + .compartimento-badge {
+    padding-top: 6px;
+    margin-top: 2px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+/* Versão compacta do painel de compartimentos (abas/inventario.js,
+   painelCompartimentosHtml) — fica DENTRO da própria linha do item,
+   entre o nome (.entity-main) e os botões (.entity-badges), sempre
+   visível (mesmo recolhido). Antes era um .volume-bar-wrap de largura
+   total anexado embaixo do card só quando expandido — virava um bloco
+   gigante empilhado; agora cada compartimento é um chip curto lado a
+   lado, com a barra reduzida, e só quebra linha se não couber mesmo
+   (efeito colateral normal do flex-wrap do .entity-list li). */
+.entity-list .compartimentos-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    flex-shrink: 1;
+    min-width: 0;
+}
+.entity-list .compartimento-badge-inline {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+.entity-list .compartimentos-inline .volume-bar-texto {
+    white-space: nowrap;
+}
+.entity-list .compartimento-badge-inline .volume-bar-track {
+    width: 32px;
+    flex-shrink: 0;
+}
+.entity-list .compartimento-badge-inline + .compartimento-badge-inline {
+    padding-left: 8px;
+    border-left: 1px dashed rgba(255, 255, 255, 0.1);
+}
+/* Em tela estreita não sobra espaço pro chip ficar do lado do nome —
+   melhor ele quebrar pra sua própria linha (ainda compacto) do que
+   espremer nome/botões até sumir. */
+@media (max-width: 600px) {
+    .entity-list .compartimentos-inline {
+        flex-basis: 100%;
+    }
+}
+
+/* ---------- Indicador fixo de mãos livres (passo 19 — Fase 8.5 do
+   projeto-slots-porte.txt) ---------- */
+/* Reaproveita a caixa .hint (mesmo estilo do #resumo-carga logo
+   acima), só reforça o peso da fonte pra ele ler como um indicador
+   de estado (tipo contador), não como um texto explicativo comum. */
+#resumo-maos {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+

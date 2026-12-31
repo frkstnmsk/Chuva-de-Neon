@@ -1,0 +1,393 @@
+/* ---------- Dark Net (uma caixa por site do manual) ---------- */
+.darknet-credencial-adicionar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.darknet-credencial-adicionar select {
+    min-width: 160px;
+}
+.darknet-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+/* Poço dos sites abertos (no máx. 2) — empilhados, largura toda,
+   cresce pra baixo; a página rola se tiver muito conteúdo. */
+.darknet-abertos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.darknet-abertos:empty { display: none; }
+/* Poço dos sites minimizados — só o nome, lado a lado, sem ocupar
+   espaço; quebra linha quando não cabem mais. Grid (não flex) de
+   propósito: cada "pill" vira uma coluna do MESMO tamanho, senão o
+   nome mais curto (Dm) fica minúsculo e o mais longo (BlackPrint/
+   RabbitHole) fica bem maior que os outros. */
+.darknet-minimizados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+}
+.darknet-site {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+}
+.darknet-site--expandido {
+    padding: 14px;
+    width: 100%;
+}
+/* Minimizado: só a "pill" do nome fica visível — o resto do conteúdo
+   (link/acesso, lista de credenciais) some sem ocupar espaço. */
+.darknet-site--minimizado {
+    padding: 0;
+    border-color: rgba(255, 255, 255, 0.05);
+}
+.darknet-site--minimizado > *:not(.darknet-site-header) { display: none; }
+.darknet-site-header {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--neon-lime);
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+}
+.darknet-site--minimizado .darknet-site-header {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.darknet-site--minimizado .darknet-site-header:hover {
+    background: rgba(190, 255, 60, 0.08);
+    border-color: rgba(190, 255, 60, 0.3);
+}
+.darknet-site--expandido .darknet-site-header {
+    padding: 0 0 4px;
+}
+.darknet-site--expandido .darknet-site-header:hover {
+    background: none;
+    box-shadow: none;
+    color: white;
+}
+.darknet-site--expandido .darknet-site-header::after {
+    content: " ▲";
+    font-size: 0.7em;
+    opacity: 0.7;
+}
+.darknet-site--minimizado .darknet-site-header::after {
+    content: " ▾";
+    font-size: 0.7em;
+    opacity: 0.5;
+}
+.darknet-credenciais-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.darknet-credencial-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.darknet-credencial-item input {
+    flex: 1;
+}
+.darknet-credencial-remover {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.darknet-credenciais-vazio {
+    font-style: italic;
+}
+.darknet-credencial-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.015);
+}
+.darknet-credencial-card-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.darknet-credencial-card-header input {
+    flex: 1;
+    min-width: 0;
+}
+.darknet-credencial-badge-mod {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+.darknet-credencial-btn {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.darknet-credencial-corpo {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 4px 2px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.darknet-credencial-corpo.aberto {
+    display: flex;
+}
+.darknet-credencial-resumo {
+    font-size: 0.74rem;
+    color: var(--text-dim);
+}
+.darknet-credencial-pontuacao-linha {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    color: var(--text-dim);
+}
+/* input[type="number"] junto com a classe pra ganhar de propósito da
+   regra genérica "input[type=\"number\"] { width:100% }" do style.css —
+   só ".darknet-credencial-pontuacao-input" sozinho tem especificidade
+   menor que essa regra genérica (que tem o atributo [type] a mais) e
+   perdia, fazendo esse input (Pontuação do P2K / Status do P2C) esticar
+   pra 100% de largura em vez de ficar com os 70px pretendidos. */
+input[type="number"].darknet-credencial-pontuacao-input {
+    width: 70px;
+    flex-shrink: 0;
+}
+.darknet-avaliacoes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.darknet-avaliacoes-vazio {
+    font-size: 0.74rem;
+}
+.darknet-avaliacao-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.02);
+}
+.darknet-avaliacao-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.darknet-avaliacao-remover {
+    padding: 1px 6px;
+    font-size: 0.68rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.darknet-avaliacao-estrelas {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+.darknet-avaliacao-estrelas.positiva { color: var(--neon-lime); }
+.darknet-avaliacao-estrelas.negativa { color: var(--neon-red); }
+.darknet-avaliacao-texto {
+    font-size: 0.78rem;
+    color: var(--text-main);
+    white-space: pre-wrap;
+}
+.darknet-avaliacao-rodape {
+    font-size: 0.68rem;
+}
+.darknet-form-avaliacao {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.darknet-form-avaliacao-linha {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    color: var(--text-dim);
+}
+.darknet-form-avaliacao textarea {
+    font-size: 0.78rem;
+    resize: vertical;
+}
+.darknet-form-avaliacao button {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    padding: 4px 10px;
+}
+
+/* ---------- Dm: contatos salvos ---------- */
+.darknet-contatos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.darknet-contatos-vazio {
+    font-size: 0.74rem;
+}
+.darknet-contato-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.darknet-contato-numero {
+    flex: 1;
+    min-width: 0;
+}
+.darknet-contato-nome {
+    flex: 1;
+    min-width: 0;
+}
+.darknet-contato-remover {
+    padding: 1px 6px;
+    font-size: 0.68rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.darknet-form-contato {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.darknet-form-contato input:first-child {
+    flex: 1;
+    min-width: 0;
+}
+.darknet-form-contato input:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+.darknet-form-contato button {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    padding: 4px 10px;
+}
+
+/* ---------- Void: stats de seguidores/posts/seguindo ---------- */
+.darknet-stats-grid {
+    display: flex;
+    gap: 10px;
+}
+.darknet-stat-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    /* Largura fixa igual pras 3 caixas (Seguidores/Posts/Seguindo) —
+       sem isso, cada uma só tinha a largura do próprio texto do
+       rótulo, e "Seguidores"/"Seguindo" (rótulo mais longo) ficavam
+       bem mais largas que "Posts". */
+    width: 92px;
+    flex-shrink: 0;
+}
+.darknet-stat-campo input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ---------- Creators/BlackPrint: itens à venda + sorteio ---------- */
+.darknet-itens-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.darknet-itens-titulo {
+    font-size: 0.72rem;
+}
+.darknet-itens-vazio {
+    font-size: 0.74rem;
+}
+.darknet-item-venda {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.darknet-item-venda-nome {
+    flex: 1;
+    min-width: 0;
+}
+/* Mesmo motivo do comentário em darknet-credencial-pontuacao-input:
+   precisa do input[type="number"] junto pra ganhar da regra genérica
+   de largura 100% do style.css. Sem isso esse campo (valor do item,
+   ex. o "8" do BlackPrint/P2C) virava o campo mais largo da linha,
+   espremendo o nome do item pra quase 0px — era o pior caso visual do
+   bug relatado. */
+input[type="number"].darknet-item-venda-valor {
+    /* 80px cortava valores de 5+ dígitos (ex. "11111" virava "1111").
+       110px dá espaço confortável até uns 7-8 dígitos com a fonte
+       monoespaçada, igual ao form de novo item logo abaixo. */
+    width: 110px;
+    flex-shrink: 0;
+}
+.darknet-item-venda-tipo {
+    width: 110px;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+}
+.darknet-item-venda-remover {
+    padding: 1px 6px;
+    font-size: 0.68rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.darknet-form-item-venda {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.darknet-form-item-venda input:first-child {
+    flex: 1;
+    min-width: 0;
+}
+.darknet-form-item-venda input:nth-child(2) {
+    /* Mesma largura do campo de valor acima (darknet-item-venda-valor),
+       senão o número digitado aqui cabe mas, ao virar item salvo, o
+       campo do card fica mais estreito e corta o mesmo valor. */
+    width: 110px;
+    flex-shrink: 0;
+}
+.darknet-form-item-venda select {
+    width: 110px;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+}
+.darknet-form-item-venda button {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    padding: 4px 10px;
+}
+

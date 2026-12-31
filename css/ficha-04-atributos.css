@@ -1,0 +1,228 @@
+/* ---------- Determinações (caixas de texto por slot, liberadas por Nível) ---------- */
+.determinacoes-rolagem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.determinacoes-rolagem .btn-ghost {
+    padding: 4px 10px;
+    font-size: 0.72rem;
+}
+.determinacoes-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+    max-height: 480px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding-right: 6px;
+}
+.determinacao-item { display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 12px; }
+.determinacao-item label {
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.determinacao-item textarea { min-height: 64px; }
+/* Slot preenchido antes de uma queda de Nível: mantém o texto salvo
+   visível (nunca é apagado sozinho), mas sinaliza visualmente que ele
+   está acima do limite atual do personagem. */
+.determinacao-item.determinacao-excedente label { color: var(--neon-gold); }
+.determinacao-item.determinacao-excedente textarea { border-color: rgba(250, 204, 21, 0.4); }
+
+/* Selo de status (aguardando validação / validada) e botões de ação de
+   cada Determinação — ver renderizarDeterminacoes em ficha.js. */
+.determinacao-status {
+    font-size: 0.65rem;
+    font-family: var(--font-mono);
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 1px 7px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+.determinacao-status.status-aguardando {
+    color: var(--neon-gold);
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.4);
+}
+.determinacao-status.status-validada {
+    color: var(--neon-lime, #a3e635);
+    background: rgba(163, 230, 53, 0.12);
+    border: 1px solid rgba(163, 230, 53, 0.4);
+}
+.determinacao-item.determinacao-validada textarea { opacity: 0.75; }
+.determinacao-acoes { display: flex; justify-content: flex-end; }
+.determinacao-acoes .btn-lime, .determinacao-acoes .btn-ghost {
+    padding: 3px 10px;
+    font-size: 0.68rem;
+}
+
+.checkbox-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.8rem;
+    color: var(--text-main);
+    cursor: pointer;
+    font-weight: 400;
+}
+.checkbox-inline input[type="checkbox"] {
+    width: auto;
+}
+.radio-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.8rem;
+    color: var(--text-main);
+    cursor: pointer;
+    font-weight: 400;
+}
+.radio-inline input[type="radio"] {
+    width: auto;
+}
+.recuperacao-pv-modo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 8px 0;
+}
+.recuperacao-pv-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 4px 0 8px;
+    padding-left: 4px;
+}
+
+/* ---------- Atributos / recursos (grid em cartão) ---------- */
+.grid-atributos, .grid-recursos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.attr-card {
+    background: #000;
+    border: var(--border-style);
+    border-left: 3px solid var(--neon-purple);
+    padding: 10px 14px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.attr-card label {
+    margin-bottom: 0;
+    color: var(--text-main);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+}
+.attr-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-rolar {
+    padding: 6px 9px;
+    font-size: 0.85rem;
+    line-height: 1;
+    border-color: rgba(14, 165, 233, 0.4);
+}
+.entity-list .btn-rolar {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 5px 9px;
+}
+.attr-card input[type="number"] {
+    width: 64px;
+    text-align: center;
+    padding: 6px;
+}
+.attr-card.calculado {
+    border-left-color: var(--neon-lime);
+    cursor: help;
+}
+.attr-card.calculado .attr-valor {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--neon-lime);
+    font-size: 1.1rem;
+    min-width: 40px;
+    text-align: center;
+}
+.attr-card.recurso { border-left-color: var(--neon-blue); }
+.attr-card.recurso .attr-valor-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+}
+.attr-card.recurso input[type="number"] { width: 56px; }
+.attr-card.recurso .max-label { color: var(--text-dim); font-size: 0.78rem; }
+
+/* Estado de saúde (Machucado / Muito Machucado) — badge de aviso logo
+   abaixo dos recursos vitais, só aparece quando o PV atual cruza um dos
+   limiares (ver calcularEstadoSaude em regras.js). */
+.estado-saude-badge {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 2px;
+    border: 1px dashed rgba(239, 68, 68, 0.5);
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--neon-red);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    text-shadow: 0 0 6px rgba(239, 68, 68, 0.35);
+}
+.estado-saude-badge strong {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.estado-saude-badge.muito-machucado {
+    border-color: var(--neon-red);
+    background: rgba(239, 68, 68, 0.16);
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
+}
+
+/* Estado de Energia (Energia Baixa / Energia Crítica / Morte) — mesmo
+   badge de aviso do estado de saúde acima, mas em azul (cor de Energia
+   no resto da ficha); ver calcularEstadoEnergia em regras.js. Fica
+   sempre um pouco abaixo do badge de saúde (ver margin-top). */
+.estado-energia-badge {
+    margin-top: 8px;
+    border-color: rgba(14, 165, 233, 0.5);
+    background: rgba(14, 165, 233, 0.08);
+    color: var(--neon-blue);
+    text-shadow: 0 0 6px rgba(14, 165, 233, 0.35);
+}
+.estado-energia-badge.energia-critica {
+    border-color: var(--neon-blue);
+    background: rgba(14, 165, 233, 0.16);
+    box-shadow: 0 0 12px rgba(14, 165, 233, 0.25);
+}
+.estado-energia-badge.morte {
+    border-color: var(--neon-red);
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--neon-red);
+    text-shadow: 0 0 6px rgba(239, 68, 68, 0.35);
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+}
+.attr-card.locked { opacity: 0.6; }
+.attr-card.locked input { pointer-events: none; opacity: 0.7; }
+#linha-esteroides.locked { opacity: 0.6; }
+

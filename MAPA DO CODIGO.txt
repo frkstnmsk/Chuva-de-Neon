@@ -1,0 +1,201 @@
+CHUVA DE NEON - MAPA DO CÓDIGO
+Versão 20261229-final
+
+PÁGINAS (raiz): index.html (entrada), registro.html, conta.html, admin.html, ficha.html, mapa.html
+database.rules.json: regras do Firebase
+css/: aparência   img/: imagens   docs/: anotações
+
+
+js/base/: o que todos usam
+  componentes-lista.js - peças de lista: filtros, selects, rolagem infinita
+  elementos-tela.js - referências da tela, avisos (toast) e ícones
+  estado.js - informações da ficha e sessão abertas
+  firebase-config.js - configuração do Firebase e login
+  mesa.js - caminhos da mesa no banco
+  regras-rolagem.js - dados (d20 etc.), XP, vida por nível e tempos de treino
+
+js/cenario/: cenários e perseguição
+  aba-cenario.js - aba Cenário
+  cenario-perseguicao.js - perseguição e veículo dentro do cenário
+  gerenciador-cenario.js - tela do Mestre para montar cenários
+
+js/combate/
+  aba-combate.js - aba Combate e itens arremessáveis
+  alvo.js - carrega os dados do alvo
+  gerenciador-combate.js - painel de combate do Mestre
+  iniciativa-jogador.js - iniciativa e alerta de combate do jogador
+  manobras-aba.js - botões de manobra na aba Combate
+  manobras-corpo-a-corpo.js - agarrar, desarmar, derrubar, imobilizar
+  manobras-distancia.js - arremessar, libertar, alcance
+  regras-ataque.js - dificuldade de defesa e dano de armas
+  selecao-alvos.js - janelas de escolha de alvo
+  turnos-travas.js - travas de turno, reação, Esquivar e Aparar
+
+js/conta/
+  auth.js - entrar, registrar e sessão
+
+js/dados/: listas do manual
+  dados-manual.js - índice que reúne os dados-*.js
+  dados-armas.js - calibres e armas de fogo
+  dados-criacao.js - materiais, qualidades e perícias de criação
+  dados-dano.js - tipos de dano e locais de mira
+  dados-drogas.js - drogas
+  dados-funcoes.js - funções (classes) do personagem
+  dados-itens.js - tipos de item, implantes, tamanhos, proteção
+  dados-manobras.js - golpes, manobras e artes marciais
+  dados-medicina.js - efeitos médicos
+  dados-perseguicao.js - bairros e pontuação de fuga
+  dados-pericias.js - perícias e requisitos
+  dados-quimicos.js - químicos
+  dados-saldos.js - saldos e moedas
+  dados-veiculos.js - tipos, níveis e preços de veículos
+  itens-globais.js - banco de itens (Firebase)
+  receitas-globais.js - banco de receitas (Firebase)
+
+js/darknet/
+  aba-darknet.js - aba Dark Net, rolagem e sites
+  aba-notas.js - anotações
+  darknet-conteudo.js - avaliações, contatos, stats e itens à venda
+  darknet-credenciais.js - cartões de credenciais
+  regras-darknet.js - modificador e dificuldade na Dark Net
+
+js/ficha/
+  aba-atributos.js - aba Atributos e barras do topo
+  aba-determinacoes.js - aba Determinações
+  aba-financas.js - aba Finanças
+  aba-perfil.js - aba Perfil
+  aba-vantagens-desvantagens.js - vantagens e desvantagens
+  assistente-criacao.js - telas da criação de personagem
+  assistente-levelup.js - telas do level up
+  calendario.js - calendário e clima
+  constantes-ficha.js - listas de abas e categorias
+  criacao.js - regras da criação de personagem
+  iniciar-ficha.js - partida da ficha (carregada pela ficha.html)
+  levelup.js - regras do level up
+  log-ficha.js - registro de alterações
+  navegacao-abas.js - troca de abas e tela dividida
+  normalizacao-darknet.js - formato salvo: Dark Net e determinações
+  normalizacao-ficha.js - formato salvo da ficha
+  normalizacao-inventario.js - formato salvo dos itens
+  normalizacao-veiculos.js - formato salvo dos veículos
+  permissoes-receitas.js - quem pode editar o quê; receitas conhecidas
+  regras-atributos.js - atributos, recursos e PV máximo
+  regras-modificadores.js - soma de bônus e penalidades
+  salvamento.js - salvamento da ficha e botões de adicionar
+  sessoes.js - registro de sessões (banco)
+  sincronizacao.js - ligação em tempo real com o banco
+  tela-geral.js - desenho geral da ficha
+  topo-avisos.js - topo, custo de vida e gaveta de pendentes
+
+js/inventario/
+  aba-inventario.js - lista do inventário
+  aba-lojas.js - lojas
+  ataque-estados.js - condições e alcance antes do ataque
+  campos-por-tag.js - campos da janela conforme o tipo de item
+  cartao-item.js - cartão e popup do item
+  cartao-item-acoes.js - botões do cartão do item
+  dados-lojas.js - lojas no banco
+  explosivos-quimicos.js - armar explosivo e usar químico
+  janela-base.js - abrir e fechar a janela de item
+  janela-imagem.js - imagem do item
+  janela-item-campos.js - preenchimento da janela de item
+  janela-modificadores.js - modificadores, gasto e veículo na janela
+  janela-quimico-implante.js - químicos e implantes na janela
+  janela-salvar.js - salvar e excluir pela janela
+  municao-acessorios.js - munição, recarga e acessórios de arma
+  pedir-dar-item.js - solicitar e dar item
+  regras-inventario.js - categorias, peso e recipientes
+  resolver-ataque.js - rolagem de ataque (ordem das etapas)
+  resolver-ataque-etapas.js - modificadores, defesa, dano, reação e efeitos
+  salvar-item-inventario.js - salvar o item editado
+  usar-item.js - usar item, arrombar e dar item
+
+js/mestre/
+  acoes-pendentes.js - cartões de pedidos e reações
+  banco-cenarios.js - cenários no banco
+  banco-npcs.js - NPCs no banco
+  banco-perseguicao.js - perseguição no banco
+  bibliotecas.js - biblioteca de itens, receitas e fichas
+  calendario-mestre.js - passar tempo e sessões
+  combate-condicoes.js - agarrado, derrubado, infecção etc.
+  combate-iniciativa.js - iniciar combate, participantes e iniciativa
+  combate-reacao.js - reação à defesa
+  combate-turnos.js - avançar turno e gastar ações
+  confirmar-pedido.js - aprovação de pedidos pelo Mestre
+  confirmar-pedido-tipos.js - o que cada tipo de pedido faz ao ser aprovado
+  dano-cura.js - aplicar dano e cura
+  mestre-config.js - XP, custo de vida e ajustes do Mestre
+  npc-detalhado.js - cálculos de NPC detalhado
+  npcs.js - painel de NPCs
+  painel-mestre.js - painel de ações do Mestre
+  passar-dia.js - passar o dia e recuperação
+  pedidos-mestre.js - criar e rejeitar pedidos; saldo
+  sangramento-status.js - sangramento e status por turno
+  transferir-item.js - passar item entre fichas
+
+js/oficina/
+  aba-receitas.js - aba Receitas
+  criacao-receita.js - criar item a partir de receita
+  janela-criar-receita.js - janela de nova receita
+
+js/pericias/
+  aba-especializacoes.js - especializações
+  aba-pericias.js - aba Perícias
+  aba-treinamento.js - aba Treinamento
+  ocasiao-especial.js - bônus de ocasião especial
+  regras-treinamento.js - filas e tempos de treino
+  rolagem-testes.js - testes de perícia, Esquivar, Boxe
+
+js/saude/
+  aba-saude.js - aba Saúde
+  drogas-medicamentos.js - efeitos de drogas e remédios
+  feridas-tratamento.js - ações sobre feridas e histórico de XP
+  implantes-cirurgia.js - cirurgias de implante
+  regras-estado.js - estado de saúde, carga e energia
+  regras-ferimentos.js - tipos de ferida e tratamentos
+  regras-saude.js - feridas no banco
+  saude-implantes.js - lista de implantes
+  saude-silhueta.js - boneco do corpo
+  saude-tratamento.js - janelas de tratar ferida e infecção
+
+js/veiculos/
+  aba-veiculos.js - aba Veículos
+  regras-veiculos.js - PV, velocidade, carga e modificadores
+  regras-veiculos-uso.js - armas, manobras, fuga, upgrade e reparo
+  veiculo-acessorios.js - acessórios do veículo
+  veiculo-cenario.js - veículo em cenário e perseguição
+  veiculo-mecanico-manobras.js - conserto e manobras
+
+css/ (a ordem de carregamento importa; não troque)
+  combate.css
+  ficha-01-topo.css
+  ficha-02-navegacao.css
+  ficha-03-darknet.css
+  ficha-04-atributos.css
+  ficha-05-inventario.css
+  ficha-06-paineis-mestre.css
+  ficha-07-sessoes-financas.css
+  ficha-08-veiculos.css
+  ficha-09-treino-recipientes.css
+  ficha-10-janelas.css
+  ficha-11-log-salvar.css
+  ficha-12-morte-saude.css
+  ficha-13-efeitos-popups.css
+  style.css
+
+QUERO MEXER EM X, VOU EM Y
+  Dano de uma arma do manual ou banco: o item no banco de itens do Mestre; o cálculo em js/combate/regras-ataque.js
+  Como o ataque é resolvido: js/inventario/resolver-ataque.js e resolver-ataque-etapas.js
+  Bônus de Esquivar: js/combate/turnos-travas.js e js/pericias/rolagem-testes.js
+  Uma aba da ficha: o arquivo aba-*.js da pasta do assunto, e ficha.html
+  O que o Mestre aprova: js/mestre/confirmar-pedido.js e confirmar-pedido-tipos.js
+  Cor de um botão: css/style.css e os css/ficha-*.css
+  Uma perícia, droga ou químico do manual: js/dados/dados-*.js
+
+DICAS
+  Versão: o ?v=... aparece nas páginas e em todos os imports. Ao subir uma versão, troque o mesmo
+  texto no projeto inteiro (substituir em todos os arquivos). Nunca deixe duas versões misturadas.
+  Arquivo novo: importe com o mesmo ?v=. Pode incluir um <link rel="modulepreload"> na ficha.html.
+  Campo novo de item: inclua em js/ficha/normalizacao-inventario.js, senão ele some ao salvar.
+  Vários arquivos se importam em círculo: evite usar algo importado fora de uma função.
+  Depois de publicar: todos apertam Ctrl+Shift+R.

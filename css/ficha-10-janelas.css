@@ -1,0 +1,317 @@
+/* ---------- Modal: linhas de modificador ---------- */
+.modificador-row, .modificacao-arma-row {
+    display: grid;
+    grid-template-columns: 1fr 80px auto 32px;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+}
+.modificacao-arma-row { grid-template-columns: 1fr 32px; }
+.modificador-row select, .modificador-row input,
+.modificacao-arma-row input { margin: 0; }
+@media (max-width: 600px) {
+    /* No celular, a linha de modificador vira 2 fileiras: alvo+valor em
+       cima, "Ocasião especial" + remover embaixo — 4 colunas fixas não
+       cabem na largura da tela. */
+    .modificador-row {
+        grid-template-columns: 1fr 80px 32px;
+    }
+    .mod-ocasional-label {
+        grid-column: 1 / 3;
+    }
+}
+.mod-remover, .modarma-remover {
+    padding: 6px;
+    font-size: 0.9rem;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+}
+
+/* ---------- Modal: linhas de efeito de equipamento médico (Fase 3 do
+   plano-efeitos-equipamentos-medicos.txt) ---------- */
+.efeito-medico-row {
+    border: var(--border-style);
+    border-radius: 2px;
+    padding: 8px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.02);
+}
+.efeito-medico-row-topo {
+    display: grid;
+    grid-template-columns: 1fr 32px;
+    gap: 8px;
+    align-items: center;
+}
+.efeito-medico-row-topo select { margin: 0; }
+.efmed-descricao { margin: 6px 0; }
+.efmed-campos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.efmed-campo label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+.efmed-campo input[type="number"] { margin: 0; }
+.efmed-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+}
+.efmed-checklist label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.85rem;
+    font-weight: normal;
+    margin: 0;
+}
+.efmed-mod-row {
+    display: grid;
+    grid-template-columns: 1fr 80px 32px;
+    gap: 8px;
+    margin-bottom: 6px;
+    align-items: center;
+}
+.efmed-mod-row select, .efmed-mod-row input { margin: 0; }
+.efmed-remover, .efmed-mod-remover {
+    padding: 6px;
+    font-size: 0.9rem;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+}
+
+/* ---------- Modal: linhas de compartimento (Fase 8 — slots de porte) ---------- */
+.compartimento-row {
+    display: grid;
+    grid-template-columns: 1.5fr 90px 1fr 32px;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+}
+.compartimento-row input, .compartimento-row select { margin: 0; }
+.compartimento-remover {
+    padding: 6px;
+    font-size: 0.9rem;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+}
+
+/* ---------- Searchable select (perícias) ---------- */
+.searchable-options {
+    max-height: 180px;
+    overflow-y: auto;
+    border: var(--border-style);
+    border-top: none;
+    background: #000;
+    border-radius: 0 0 2px 2px;
+}
+.searchable-options .opcao {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: var(--text-main);
+}
+.searchable-options .opcao:hover, .searchable-options .opcao.destaque {
+    background: rgba(139, 92, 246, 0.18);
+    color: #fff;
+}
+.searchable-options .opcao-vazia {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    font-style: italic;
+}
+
+/* ---------- Modal largo (wizard, mestre) ---------- */
+.modal-content.modal-largo { width: 680px; }
+
+/* ---------- Wizard de criação ---------- */
+.criacao-etapa-label {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--neon-purple);
+    margin-bottom: 4px;
+}
+.funcao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+}
+.funcao-card {
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 12px;
+    border-radius: 2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.15s ease;
+}
+.funcao-card:hover { background: rgba(255,255,255,0.05); }
+.funcao-card.selecionada { border-color: var(--neon-lime); background: rgba(163,230,53,0.07); }
+.funcao-card .funcao-nome { font-family: var(--font-display); color: #fff; font-size: 0.9rem; }
+.funcao-card .funcao-desc { font-size: 0.7rem; color: var(--text-dim); line-height: 1.4; }
+
+.pontos-restantes-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(163,230,53,0.06);
+    border: 1px dashed rgba(163,230,53,0.35);
+    padding: 8px 14px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--neon-lime);
+}
+
+.distribuicao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+}
+.distribuicao-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 8px 12px;
+    border-radius: 2px;
+}
+.distribuicao-linha > span { flex: 1 1 200px; }
+/* No passo de Level Up as linhas têm texto mais longo (nome da perícia +
+   especializações já compradas + botão "Comprar especialização nível X"),
+   então força 1 item por linha em vez do grid multi-coluna padrão. */
+#levelup-corpo .distribuicao-grid { grid-template-columns: 1fr; }
+.distribuicao-linha .stepper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.distribuicao-linha .stepper button {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 1;
+}
+.distribuicao-linha .stepper-valor {
+    font-family: var(--font-mono);
+    min-width: 22px;
+    text-align: center;
+}
+.distribuicao-linha.travada { opacity: 0.55; }
+
+/* ---------- Painel do Mestre ---------- */
+.mestre-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.godmode-toggle {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--neon-red);
+    text-transform: none;
+    letter-spacing: 0;
+}
+.godmode-toggle input { width: auto; }
+.godmode-toggle.godmode-suboption {
+    padding-left: 22px;
+    color: var(--text-dim);
+    margin-top: -6px;
+}
+/* `#mestre-corpo` e `#combate-mestre-corpo` moram dentro dos painéis
+   laterais (`.drawer-mestre` / `.drawer-combate`), que são
+   `display:flex; flex-direction:column; overflow-y:auto`. Sem um
+   `min-height: 0` explícito aqui, o bug clássico do flexbox entra em
+   ação: um item de flex-column recusa encolher abaixo da altura do
+   próprio conteúdo (min-height:auto por padrão), então formulários
+   grandes (ex: a mini-ficha de NPC) empurrariam o painel inteiro pra
+   baixo do viewport em vez de rolar. Dar a `#mestre-corpo` seu PRÓPRIO
+   scroll interno (com altura máxima e min-height:0) resolve isso: o
+   cabeçalho e a grade de botões ficam sempre fixos no topo, visíveis,
+   e só o conteúdo dinâmico rola por conta própria.
+*/
+#mestre-corpo, #combate-mestre-corpo {
+    display: flex; flex-direction: column; gap: 10px;
+    max-height: 60vh; overflow-y: auto; min-height: 0;
+}
+
+.xp-multiplo-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 240px;
+    overflow-y: auto;
+    border: var(--border-style);
+    border-radius: 2px;
+    padding: 8px;
+}
+.xp-multiplo-linha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+.xp-multiplo-linha:hover { background: rgba(255, 255, 255, 0.05); }
+.xp-multiplo-linha input[type="checkbox"] { width: auto; flex-shrink: 0; }
+.xp-multiplo-nome {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    color: #fff;
+    flex: 1;
+}
+.xp-multiplo-atual {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    flex-shrink: 0;
+}
+.xp-multiplo-acoes-topo {
+    display: flex;
+    gap: 8px;
+}
+.xp-multiplo-acoes-topo button { font-size: 0.68rem; padding: 6px 10px; }
+.mestre-dashboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+.mestre-dashboard-item:hover { background: rgba(255,255,255,0.06); }
+.npc-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--neon-red);
+    padding: 10px 14px;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
