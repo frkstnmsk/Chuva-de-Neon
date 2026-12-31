@@ -1,17 +1,17 @@
 // CHUVA DE NEON — saude-tratamento (recortado do antigo abas/saude.js)
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20261229-final";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { estado } from "../base/estado.js?v=20261229-final";
-import { toast } from "../base/elementos-tela.js?v=20261229-final";
-import { escapeHtml, modificadoresAtuais, alternarModificadorOcasional } from "../ficha/tela-geral.js?v=20261229-final";
-import { tituloTipoFerida, tituloLocalFerida, decrementarItemMedico } from "./feridas-tratamento.js?v=20261229-final";
-import { normalizarTextoBusca } from "./drogas-medicamentos.js?v=20261229-final";
-import { TRATAMENTOS_FERIDA } from "./regras-ferimentos.js?v=20261229-final";
-import { DIFICULDADE_INFECCAO_MINIMA, DIFICULDADE_INFECCAO_MAXIMA } from "../base/regras-rolagem.js?v=20261229-final";
-import { somaModificadoresPara, modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20261229-final";
-import { tratarFerida, testarInfeccaoFerida, isentarInfeccaoFerida } from "./regras-saude.js?v=20261229-final";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { escapeHtml, modificadoresAtuais, alternarModificadorOcasional } from "../ficha/tela-geral.js?v=20261231-partida";
+import { tituloTipoFerida, tituloLocalFerida, decrementarItemMedico } from "./feridas-tratamento.js?v=20261231-partida";
+import { normalizarTextoBusca } from "./drogas-medicamentos.js?v=20261231-partida";
+import { TRATAMENTOS_FERIDA } from "./regras-ferimentos.js?v=20261231-partida";
+import { DIFICULDADE_INFECCAO_MINIMA, DIFICULDADE_INFECCAO_MAXIMA } from "../base/regras-rolagem.js?v=20261231-partida";
+import { somaModificadoresPara, modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20261231-partida";
+import { tratarFerida, testarInfeccaoFerida, isentarInfeccaoFerida } from "./regras-saude.js?v=20261231-partida";
+import { registrarRolagem } from "../ficha/calendario.js?v=20261231-partida";
 
 
 // Resume os efeitos médicos de UM item que se aplicam à ação de

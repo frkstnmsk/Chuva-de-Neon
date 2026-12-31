@@ -16,22 +16,22 @@
 // abas/darknet.js num passo anterior — nada a fazer aqui.
 // ============================================================
 
-import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20261229-final";
-import { el, toast } from "../base/elementos-tela.js?v=20261229-final";
-import { escapeHtml, renderizarTudo } from "../ficha/tela-geral.js?v=20261229-final";
-import { nomeDeFicha } from "../base/componentes-lista.js?v=20261229-final";
-import { participanteIdPorAlvo, combateComIniciativaAtivo } from "../combate/turnos-travas.js?v=20261229-final";
-import { LOCAIS_MIRA } from "../dados/dados-manual.js?v=20261229-final";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261229-final";
-import { darXp, ouvirGodmode, definirGodmode, ouvirIgnorarPenalidadeSaude, definirIgnorarPenalidadeSaude } from "./mestre-config.js?v=20261229-final";
-import { ouvirMoverItemLivre, definirMoverItemLivre } from "./transferir-item.js?v=20261229-final";
-import { adicionarParticipanteCombate } from "./combate-iniciativa.js?v=20261229-final";
-import { ouvirNpcs } from "./banco-npcs.js?v=20261229-final";
-import { definirDerrubado, levantarDerrubado, definirImobilizado, soltarImobilizado, definirDesacordado, soltarDesacordado, definirAgarrado, soltarAgarrado, definirOssosQuebrados, curarOssosQuebrados, aplicarInfeccao, curarInfeccao } from "./combate-condicoes.js?v=20261229-final";
-import { aplicarSangramento, registrarFeridasDeSangramento, aplicarSangramentoForaDeCombate, removerSangramentosNpc } from "./sangramento-status.js?v=20261229-final";
-import { montarGerenciadorCombate } from "../combate/gerenciador-combate.js?v=20261229-final";
-import { montarGerenciadorCenario } from "../cenario/gerenciador-cenario.js?v=20261229-final";
-import { abrirAcaoMestre } from "./acoes-pendentes.js?v=20261229-final";
+import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20261231-partida";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { escapeHtml, renderizarTudo } from "../ficha/tela-geral.js?v=20261231-partida";
+import { nomeDeFicha } from "../base/componentes-lista.js?v=20261231-partida";
+import { participanteIdPorAlvo, combateComIniciativaAtivo } from "../combate/turnos-travas.js?v=20261231-partida";
+import { LOCAIS_MIRA } from "../dados/dados-manual.js?v=20261231-partida";
+import { registrarRolagem } from "../ficha/calendario.js?v=20261231-partida";
+import { darXp, ouvirGodmode, definirGodmode, ouvirIgnorarPenalidadeSaude, definirIgnorarPenalidadeSaude } from "./mestre-config.js?v=20261231-partida";
+import { ouvirMoverItemLivre, definirMoverItemLivre } from "./transferir-item.js?v=20261231-partida";
+import { adicionarParticipanteCombate } from "./combate-iniciativa.js?v=20261231-partida";
+import { ouvirNpcs } from "./banco-npcs.js?v=20261231-partida";
+import { definirDerrubado, levantarDerrubado, definirImobilizado, soltarImobilizado, definirDesacordado, soltarDesacordado, definirAgarrado, soltarAgarrado, definirOssosQuebrados, curarOssosQuebrados, aplicarInfeccao, curarInfeccao } from "./combate-condicoes.js?v=20261231-partida";
+import { aplicarSangramento, registrarFeridasDeSangramento, aplicarSangramentoForaDeCombate, removerSangramentosNpc } from "./sangramento-status.js?v=20261231-partida";
+import { montarGerenciadorCombate } from "../combate/gerenciador-combate.js?v=20261231-partida";
+import { montarGerenciadorCenario } from "../cenario/gerenciador-cenario.js?v=20261231-partida";
+import { abrirAcaoMestre } from "./acoes-pendentes.js?v=20261231-partida";
 
 export function configurarPainelMestre() {
     // O Painel do Mestre não é mais um painel à parte que se abre por

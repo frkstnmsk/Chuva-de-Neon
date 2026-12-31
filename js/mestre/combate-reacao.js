@@ -1,16 +1,16 @@
 // CHUVA DE NEON — combate-reacao (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, set, get, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { dificuldadeDesmaio, DIFICULDADE_BASE_DESMAIO } from "../base/regras-rolagem.js?v=20261229-final";
-import { chanceFeridaPorDano } from "../saude/regras-ferimentos.js?v=20261229-final";
-import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20261229-final";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261229-final";
-import { PERICIAS_ARMA_BRANCA, ehDanoPerfurante, ehDanoCortante, ehDanoContundente, sortearLocalDetalhado } from "../dados/dados-manual.js?v=20261229-final";
-import { criarFerida } from "../saude/regras-saude.js?v=20261229-final";
-import { aplicarDano } from "./dano-cura.js?v=20261229-final";
-import { testarSangramento, testarSangramentoProfundo, registrarFeridasDeSangramento } from "./sangramento-status.js?v=20261229-final";
-import { usarEsquivaBloqueio, definirContraAtaquePendente } from "./combate-turnos.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { dificuldadeDesmaio, DIFICULDADE_BASE_DESMAIO } from "../base/regras-rolagem.js?v=20261231-partida";
+import { chanceFeridaPorDano } from "../saude/regras-ferimentos.js?v=20261231-partida";
+import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20261231-partida";
+import { registrarRolagem } from "../ficha/calendario.js?v=20261231-partida";
+import { PERICIAS_ARMA_BRANCA, ehDanoPerfurante, ehDanoCortante, ehDanoContundente, sortearLocalDetalhado } from "../dados/dados-manual.js?v=20261231-partida";
+import { criarFerida } from "../saude/regras-saude.js?v=20261231-partida";
+import { aplicarDano } from "./dano-cura.js?v=20261231-partida";
+import { testarSangramento, testarSangramentoProfundo, registrarFeridasDeSangramento } from "./sangramento-status.js?v=20261231-partida";
+import { usarEsquivaBloqueio, definirContraAtaquePendente } from "./combate-turnos.js?v=20261231-partida";
 
 
 // ---------------------------------------------------------------------

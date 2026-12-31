@@ -1,8 +1,8 @@
 // CHUVA DE NEON — darknet-credenciais (recortado do antigo abas/darknet.js)
-import { estado } from "../base/estado.js?v=20261229-final";
-import { modificadorDarknet } from "./regras-darknet.js?v=20261229-final";
-import { DARKNET_SITES, DARKNET_SITES_PONTUACAO, DARKNET_SITES_AVALIACAO, DARKNET_SITES_STATUS, DARKNET_SITES_CONTATOS, DARKNET_SITES_STATS, DARKNET_SITES_ITENS, alternarCardCredencialDarknet, rolarDarknet, removerCredencialDarknet } from "./aba-darknet.js?v=20261229-final";
-import { renderizarAvaliacoesDarknet, criarListaContatosDm, renderizarContatosDm, criarPainelStatsVoid, renderizarItensVendaDarknet } from "./darknet-conteudo.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { modificadorDarknet } from "./regras-darknet.js?v=20261231-partida";
+import { DARKNET_SITES, DARKNET_SITES_PONTUACAO, DARKNET_SITES_AVALIACAO, DARKNET_SITES_STATUS, DARKNET_SITES_CONTATOS, DARKNET_SITES_STATS, DARKNET_SITES_ITENS, alternarCardCredencialDarknet, rolarDarknet, removerCredencialDarknet } from "./aba-darknet.js?v=20261231-partida";
+import { renderizarAvaliacoesDarknet, criarListaContatosDm, renderizarContatosDm, criarPainelStatsVoid, renderizarItensVendaDarknet } from "./darknet-conteudo.js?v=20261231-partida";
 
 
 // Credenciais da Dark Net: cada site guarda uma lista de CARDS — objetos

@@ -1,16 +1,16 @@
 // CHUVA DE NEON — selecao-alvos (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20261229-final";
-import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20261229-final";
-import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20261229-final";
-import { TIPOS_DANO, ehArma, ehArmaDeFogo, LOCAIS_MIRA, difModLocalMira } from "../dados/dados-manual.js?v=20261229-final";
-import { listaArmasInventario } from "../inventario/regras-inventario.js?v=20261229-final";
-import { marcarDispararAvancarUsado } from "../mestre/combate-turnos.js?v=20261229-final";
-import { el, toast } from "../base/elementos-tela.js?v=20261229-final";
-import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20261229-final";
-import { htmlCheckboxesOcasionais, lerDeltaOcasionais, htmlCheckboxesOcasionaisDificuldade, lerDeltaOcasionaisDificuldade, ocasionaisDificuldadeAcertarDoGolpe, anexarDificuldadeNoCampoExtra, anexarOcasionaisNoCampoExtra } from "../pericias/ocasiao-especial.js?v=20261229-final";
-import { reducaoAcertarDaManobra } from "./manobras-corpo-a-corpo.js?v=20261229-final";
-import { resolverArremessar } from "./manobras-distancia.js?v=20261229-final";
-import { pidDaFichaAberta } from "./turnos-travas.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20261231-partida";
+import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20261231-partida";
+import { TIPOS_DANO, ehArma, ehArmaDeFogo, LOCAIS_MIRA, difModLocalMira } from "../dados/dados-manual.js?v=20261231-partida";
+import { listaArmasInventario } from "../inventario/regras-inventario.js?v=20261231-partida";
+import { marcarDispararAvancarUsado } from "../mestre/combate-turnos.js?v=20261231-partida";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20261231-partida";
+import { htmlCheckboxesOcasionais, lerDeltaOcasionais, htmlCheckboxesOcasionaisDificuldade, lerDeltaOcasionaisDificuldade, ocasionaisDificuldadeAcertarDoGolpe, anexarDificuldadeNoCampoExtra, anexarOcasionaisNoCampoExtra } from "../pericias/ocasiao-especial.js?v=20261231-partida";
+import { reducaoAcertarDaManobra } from "./manobras-corpo-a-corpo.js?v=20261231-partida";
+import { resolverArremessar } from "./manobras-distancia.js?v=20261231-partida";
+import { pidDaFichaAberta } from "./turnos-travas.js?v=20261231-partida";
 
 
 // Contexto da ação que está esperando o jogador escolher um alvo no

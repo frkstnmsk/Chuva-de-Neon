@@ -1,9 +1,9 @@
 // CHUVA DE NEON — confirmar-pedido (recortado do antigo mestre.js)
-import { confirmar_remover_item, confirmar_mover_item, confirmar_guardar_item, confirmar_gastar_dinheiro, confirmar_mover_dinheiro, confirmar_dar_item, confirmar_pegar_item_cenario, confirmar_melhorar_veiculo_terceiro, confirmar_instalar_implante, confirmar_remover_implante, confirmar_pegar_dinheiro_cenario, confirmar_transformar_dinheiro_item, confirmar_depositar_dinheiro_item, confirmar_gastar_acao_combate, confirmar_validar_determinacao, confirmar_iniciar_recuperacao_pv, confirmar_confirmar_coma, confirmar_confirmar_desmaio, confirmar_confirmar_amputacao, confirmar_guardar_acao_combate, confirmar_solicitar_item, confirmar_solicitar_dinheiro } from "./confirmar-pedido-tipos.js?v=20261229-final";
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { confirmar_remover_item, confirmar_mover_item, confirmar_guardar_item, confirmar_gastar_dinheiro, confirmar_mover_dinheiro, confirmar_dar_item, confirmar_pegar_item_cenario, confirmar_melhorar_veiculo_terceiro, confirmar_instalar_implante, confirmar_remover_implante, confirmar_pegar_dinheiro_cenario, confirmar_transformar_dinheiro_item, confirmar_depositar_dinheiro_item, confirmar_gastar_acao_combate, confirmar_validar_determinacao, confirmar_iniciar_recuperacao_pv, confirmar_confirmar_coma, confirmar_confirmar_desmaio, confirmar_confirmar_amputacao, confirmar_guardar_acao_combate, confirmar_solicitar_item, confirmar_solicitar_dinheiro } from "./confirmar-pedido-tipos.js?v=20261231-partida";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { colocarItensArremessadosNoCenario } from "./banco-cenarios.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { colocarItensArremessadosNoCenario } from "./banco-cenarios.js?v=20261231-partida";
 
 export async function confirmarAcaoPendente(acao, extras = {}) {
     const { tipo, fichaId, payload } = acao;

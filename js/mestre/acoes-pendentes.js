@@ -18,35 +18,35 @@
 // modularização de ficha.js.
 // ============================================================
 
-import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20261229-final";
-import { el, toast } from "../base/elementos-tela.js?v=20261229-final";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20261229-final";
-import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20261229-final";
-import { htmlCheckboxesOcasionais, lerDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20261229-final";
-import { calcularModEsquivarParticipante, calcularModApararParticipante, participanteIdPorAlvo, buscarConstituicaoAlvo, combateComIniciativaAtivo } from "../combate/turnos-travas.js?v=20261229-final";
-import { criarSelectFichas, ROTULOS_ACAO_MESTRE } from "../base/componentes-lista.js?v=20261229-final";
-import { abrirModalEdicao } from "../inventario/janela-base.js?v=20261229-final";
-import { montarPainelXpMultiplo, montarPainelCondicaoMestre } from "./painel-mestre.js?v=20261229-final";
-import { montarPainelNpcs } from "./npcs.js?v=20261229-final";
-import { montarPainelBibliotecaItens, montarPainelBibliotecaReceitas, montarDashboardFichas } from "./bibliotecas.js?v=20261229-final";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20261229-final";
-import { modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20261229-final";
-import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20261229-final";
+import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20261231-partida";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-partida";
+import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20261231-partida";
+import { htmlCheckboxesOcasionais, lerDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20261231-partida";
+import { calcularModEsquivarParticipante, calcularModApararParticipante, participanteIdPorAlvo, buscarConstituicaoAlvo, combateComIniciativaAtivo } from "../combate/turnos-travas.js?v=20261231-partida";
+import { criarSelectFichas, ROTULOS_ACAO_MESTRE } from "../base/componentes-lista.js?v=20261231-partida";
+import { abrirModalEdicao } from "../inventario/janela-base.js?v=20261231-partida";
+import { montarPainelXpMultiplo, montarPainelCondicaoMestre } from "./painel-mestre.js?v=20261231-partida";
+import { montarPainelNpcs } from "./npcs.js?v=20261231-partida";
+import { montarPainelBibliotecaItens, montarPainelBibliotecaReceitas, montarDashboardFichas } from "./bibliotecas.js?v=20261231-partida";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20261231-partida";
+import { modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20261231-partida";
+import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20261231-partida";
 import {
     PERICIAS_ARMA_BRANCA, PERICIAS_APARAR, TIPOS_DANO, CALIBRES, todosOsSaldos,
-} from "../dados/dados-manual.js?v=20261229-final";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261229-final";
-import { carregarAlvo } from "../combate/alvo.js?v=20261229-final";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { ouvirAcoesPendentes, rejeitarAcaoPendente } from "./pedidos-mestre.js?v=20261229-final";
-import { confirmarAcaoPendente } from "./confirmar-pedido.js?v=20261229-final";
-import { mestreRolarDado } from "./mestre-config.js?v=20261229-final";
-import { aplicarDano } from "./dano-cura.js?v=20261229-final";
-import { testarSangramentoProfundo } from "./sangramento-status.js?v=20261229-final";
-import { aplicarEfeitoQuimicoAlvo } from "./banco-cenarios.js?v=20261229-final";
-import { responderReacaoPendente } from "./combate-reacao.js?v=20261229-final";
-import { montarGerenciadorCombate } from "../combate/gerenciador-combate.js?v=20261229-final";
-import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20261229-final";
+} from "../dados/dados-manual.js?v=20261231-partida";
+import { registrarRolagem } from "../ficha/calendario.js?v=20261231-partida";
+import { carregarAlvo } from "../combate/alvo.js?v=20261231-partida";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { ouvirAcoesPendentes, rejeitarAcaoPendente } from "./pedidos-mestre.js?v=20261231-partida";
+import { confirmarAcaoPendente } from "./confirmar-pedido.js?v=20261231-partida";
+import { mestreRolarDado } from "./mestre-config.js?v=20261231-partida";
+import { aplicarDano } from "./dano-cura.js?v=20261231-partida";
+import { testarSangramentoProfundo } from "./sangramento-status.js?v=20261231-partida";
+import { aplicarEfeitoQuimicoAlvo } from "./banco-cenarios.js?v=20261231-partida";
+import { responderReacaoPendente } from "./combate-reacao.js?v=20261231-partida";
+import { montarGerenciadorCombate } from "../combate/gerenciador-combate.js?v=20261231-partida";
+import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20261231-partida";
 
 // `alvoUI` (opcional): { corpo, botoes } — monta a mesma tela de reação dentro
 // de um cartão (Painel de Ações Pendentes / Gerenciador de Combate) em vez do

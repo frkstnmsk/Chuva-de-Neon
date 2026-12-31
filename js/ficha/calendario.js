@@ -5,9 +5,9 @@
 // vivem na raiz do banco (`calendario`, `logDados`), compartilhados por
 // todos que estão olhando a tela — Mestre e jogadores.
 
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, set, get, update, push, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
 
 const DIAS_SEMANA = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
 const CLIMAS = ["Limpo", "Nublado", "Chuva ácida", "Garoa de neon", "Smog", "Tempestade elétrica", "Calor sufocante"];

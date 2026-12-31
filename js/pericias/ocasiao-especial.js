@@ -1,11 +1,11 @@
 // CHUVA DE NEON — ocasiao-especial (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20261229-final";
-import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20261229-final";
-import { periciaUsoComoArray, ehFerramentaCriacaoGeral, PERICIAS_FERRAMENTA_CRIACAO } from "../dados/dados-manual.js?v=20261229-final";
-import { itemPodeUsarEmCasa } from "../inventario/regras-inventario.js?v=20261229-final";
-import { el, toast } from "../base/elementos-tela.js?v=20261229-final";
-import { alternarModificadorOcasional, escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20261229-final";
-import { rolarERegistrar, modificadorDePericiaComPenalidade } from "./rolagem-testes.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20261231-partida";
+import { periciaUsoComoArray, ehFerramentaCriacaoGeral, PERICIAS_FERRAMENTA_CRIACAO } from "../dados/dados-manual.js?v=20261231-partida";
+import { itemPodeUsarEmCasa } from "../inventario/regras-inventario.js?v=20261231-partida";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { alternarModificadorOcasional, escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20261231-partida";
+import { rolarERegistrar, modificadorDePericiaComPenalidade } from "./rolagem-testes.js?v=20261231-partida";
 
 
 // ---------------------------------------------------------------------

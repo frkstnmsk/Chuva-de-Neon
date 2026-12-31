@@ -1,6 +1,6 @@
 // CHUVA DE NEON — componentes-lista (recortado do antigo ficha.js)
-import { estado } from "./estado.js?v=20261229-final";
-import { ouvirNpcs } from "../mestre/banco-npcs.js?v=20261229-final";
+import { estado } from "./estado.js?v=20261231-partida";
+import { ouvirNpcs } from "../mestre/banco-npcs.js?v=20261231-partida";
 
 
 export function nomeDeFicha(fichaId) {

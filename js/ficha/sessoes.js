@@ -8,9 +8,9 @@
 // distribuído naquela sessão. Só o Mestre cria/edita/exclui (ver
 // isMestre em configurarRegistroSessoes, ficha.js) — jogador só lê.
 
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, set, update, remove, push, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
 
 export function ouvirSessoes(callback) {
     return onValue(ref(db, caminhoMesa("sessoes")), (snap) => {

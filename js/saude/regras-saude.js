@@ -12,18 +12,18 @@
 // do golpe — isso entra nas próximas etapas, por cima do que está aqui.
 // ---------------------------------------------------------------------
 
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, get, set, update, remove, push, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { normalizarFicha } from "../ficha/normalizacao-ficha.js?v=20261229-final";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20261229-final";
-import { coletarModificadores } from "../ficha/regras-modificadores.js?v=20261229-final";
-import { calcularDificuldadeDefesaJogador } from "../combate/regras-ataque.js?v=20261229-final";
-import { TRATAMENTOS_FERIDA, feridaAceitaSutura, modificadorPorSituacaoItem, danoPorMargemFalha } from "./regras-ferimentos.js?v=20261229-final";
-import { aplicarDano } from "../mestre/dano-cura.js?v=20261229-final";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261229-final";
-import { cancelarStatusSangramentoPorFerida } from "../mestre/sangramento-status.js?v=20261229-final";
-import { SUB_LOCAIS_FERIDA, ZONAS_SILHUETA } from "../dados/dados-manual.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { normalizarFicha } from "../ficha/normalizacao-ficha.js?v=20261231-partida";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20261231-partida";
+import { coletarModificadores } from "../ficha/regras-modificadores.js?v=20261231-partida";
+import { calcularDificuldadeDefesaJogador } from "../combate/regras-ataque.js?v=20261231-partida";
+import { TRATAMENTOS_FERIDA, feridaAceitaSutura, modificadorPorSituacaoItem, danoPorMargemFalha } from "./regras-ferimentos.js?v=20261231-partida";
+import { aplicarDano } from "../mestre/dano-cura.js?v=20261231-partida";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261231-partida";
+import { cancelarStatusSangramentoPorFerida } from "../mestre/sangramento-status.js?v=20261231-partida";
+import { SUB_LOCAIS_FERIDA, ZONAS_SILHUETA } from "../dados/dados-manual.js?v=20261231-partida";
 
 // Nível de uma perícia pelo nome, direto do objeto `pericias` da ficha
 // (mesmo helper que já existe, sem exportar, dentro de mestre.js —

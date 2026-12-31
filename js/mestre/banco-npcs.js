@@ -1,8 +1,8 @@
 // CHUVA DE NEON — banco-npcs (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, set, update, push, remove, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { calcularSecundariosNpc } from "./npc-detalhado.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { calcularSecundariosNpc } from "./npc-detalhado.js?v=20261231-partida";
 
 // ---------------------------------------------------------------------
 // NPCs — gerador rápido de ficha de combate.

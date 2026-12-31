@@ -1,18 +1,18 @@
 // CHUVA DE NEON — gerenciador-combate (recortado do antigo abas/combate.js)
-import { estado } from "../base/estado.js?v=20261229-final";
-import { toast } from "../base/elementos-tela.js?v=20261229-final";
-import { escapeHtml, badgeEstadoEnergiaCombate, badgeEstadoSaudeCombate, badgeStatusAtivosCombate } from "../ficha/tela-geral.js?v=20261229-final";
-import { abrirModalBonusIniciativaCQC, abrirModalDispararAvancar } from "./selecao-alvos.js?v=20261229-final";
-import { npcParticipanteIdCombate } from "./turnos-travas.js?v=20261229-final";
-import { criarSelectFichas, nomeDeFicha } from "../base/componentes-lista.js?v=20261229-final";
-import { resetarDisparosTurno, tentarLevantarDerrubado } from "./manobras-corpo-a-corpo.js?v=20261229-final";
-import { tentarLibertarImobilizado } from "./manobras-distancia.js?v=20261229-final";
-import { montarPainelAcoesPendentes } from "../mestre/acoes-pendentes.js?v=20261229-final";
-import { montarFormularioNpcDetalhado } from "../mestre/npcs.js?v=20261229-final";
-import { adicionarParticipanteCombate, encerrarCombate, iniciarIniciativaCombate, participantesElegiveisCQCIniciativa, removerParticipanteCombate } from "../mestre/combate-iniciativa.js?v=20261229-final";
-import { avancarTurnoCombate } from "../mestre/combate-turnos.js?v=20261229-final";
-import { curarOssosQuebrados, soltarAgarrado, soltarDesacordado } from "../mestre/combate-condicoes.js?v=20261229-final";
-import { ouvirNpcs } from "../mestre/banco-npcs.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { escapeHtml, badgeEstadoEnergiaCombate, badgeEstadoSaudeCombate, badgeStatusAtivosCombate } from "../ficha/tela-geral.js?v=20261231-partida";
+import { abrirModalBonusIniciativaCQC, abrirModalDispararAvancar } from "./selecao-alvos.js?v=20261231-partida";
+import { npcParticipanteIdCombate } from "./turnos-travas.js?v=20261231-partida";
+import { criarSelectFichas, nomeDeFicha } from "../base/componentes-lista.js?v=20261231-partida";
+import { resetarDisparosTurno, tentarLevantarDerrubado } from "./manobras-corpo-a-corpo.js?v=20261231-partida";
+import { tentarLibertarImobilizado } from "./manobras-distancia.js?v=20261231-partida";
+import { montarPainelAcoesPendentes } from "../mestre/acoes-pendentes.js?v=20261231-partida";
+import { montarFormularioNpcDetalhado } from "../mestre/npcs.js?v=20261231-partida";
+import { adicionarParticipanteCombate, encerrarCombate, iniciarIniciativaCombate, participantesElegiveisCQCIniciativa, removerParticipanteCombate } from "../mestre/combate-iniciativa.js?v=20261231-partida";
+import { avancarTurnoCombate } from "../mestre/combate-turnos.js?v=20261231-partida";
+import { curarOssosQuebrados, soltarAgarrado, soltarDesacordado } from "../mestre/combate-condicoes.js?v=20261231-partida";
+import { ouvirNpcs } from "../mestre/banco-npcs.js?v=20261231-partida";
 
 
 // =====================================================================

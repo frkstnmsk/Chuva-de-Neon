@@ -1,14 +1,14 @@
 // CHUVA DE NEON — aba-cenario (recortado do antigo abas/cenario.js)
-import { estado } from "../base/estado.js?v=20261229-final";
-import { el } from "../base/elementos-tela.js?v=20261229-final";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20261229-final";
-import { arrombarVeiculoCenario } from "../inventario/usar-item.js?v=20261229-final";
-import { abrirModalMecanicoVeiculoTerceiro, abrirModalManobraVeiculo } from "../veiculos/veiculo-mecanico-manobras.js?v=20261229-final";
-import { pegarItemCenario, pegarDinheiroCenario, testarDirigirVeiculosPerseguicao, tentarRotaFugaPerseguicao } from "../veiculos/veiculo-cenario.js?v=20261229-final";
-import { rotuloTag, rotuloTipoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20261229-final";
-import { ouvirCenarios } from "../mestre/banco-cenarios.js?v=20261229-final";
-import { ouvirPerseguicaoAtiva } from "../mestre/banco-perseguicao.js?v=20261229-final";
-import { montarGerenciadorCenario } from "./gerenciador-cenario.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { el } from "../base/elementos-tela.js?v=20261231-partida";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-partida";
+import { arrombarVeiculoCenario } from "../inventario/usar-item.js?v=20261231-partida";
+import { abrirModalMecanicoVeiculoTerceiro, abrirModalManobraVeiculo } from "../veiculos/veiculo-mecanico-manobras.js?v=20261231-partida";
+import { pegarItemCenario, pegarDinheiroCenario, testarDirigirVeiculosPerseguicao, tentarRotaFugaPerseguicao } from "../veiculos/veiculo-cenario.js?v=20261231-partida";
+import { rotuloTag, rotuloTipoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20261231-partida";
+import { ouvirCenarios } from "../mestre/banco-cenarios.js?v=20261231-partida";
+import { ouvirPerseguicaoAtiva } from "../mestre/banco-perseguicao.js?v=20261231-partida";
+import { montarGerenciadorCenario } from "./gerenciador-cenario.js?v=20261231-partida";
 
 // abas/cenario.js
 // ---------------------------------------------------------------------

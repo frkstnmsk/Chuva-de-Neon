@@ -1,8 +1,8 @@
 // CHUVA DE NEON — transferir-item (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, set, get, push, remove, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { resolverEntradaLevandoConsigo } from "../inventario/regras-inventario.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { resolverEntradaLevandoConsigo } from "../inventario/regras-inventario.js?v=20261231-partida";
 
 
 // ---------------------------------------------------------------------

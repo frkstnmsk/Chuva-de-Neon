@@ -1,9 +1,9 @@
 // CHUVA DE NEON — normalizacao-ficha (recortado do antigo normalizacao.js)
-import { buscarPericiaPorNome } from "../dados/dados-manual.js?v=20261229-final";
-import { deltaModificadoresOverrideNpc } from "../mestre/npc-detalhado.js?v=20261229-final";
-import { normalizarDarknetCredenciais, normalizarDeterminacoes } from "./normalizacao-darknet.js?v=20261229-final";
-import { normalizarVeiculos } from "./normalizacao-veiculos.js?v=20261229-final";
-import { normalizarInventario, normalizarCompartimentos } from "./normalizacao-inventario.js?v=20261229-final";
+import { buscarPericiaPorNome } from "../dados/dados-manual.js?v=20261231-partida";
+import { deltaModificadoresOverrideNpc } from "../mestre/npc-detalhado.js?v=20261231-partida";
+import { normalizarDarknetCredenciais, normalizarDeterminacoes } from "./normalizacao-darknet.js?v=20261231-partida";
+import { normalizarVeiculos } from "./normalizacao-veiculos.js?v=20261231-partida";
+import { normalizarInventario, normalizarCompartimentos } from "./normalizacao-inventario.js?v=20261231-partida";
 
 // =====================================================================
 // CHUVA DE NEON — Normalização / migração de ficha

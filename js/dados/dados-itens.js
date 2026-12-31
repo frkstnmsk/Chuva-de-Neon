@@ -1,5 +1,5 @@
 // CHUVA DE NEON — dados do manual: itens
-import { PERICIAS_ARMA_FOGO } from "./dados-criacao.js?v=20261229-final";
+import { PERICIAS_ARMA_FOGO } from "./dados-criacao.js?v=20261231-partida";
 
 // ---------------------------------------------------------------------
 // Tags de item — categorias fechadas usadas no Inventário.

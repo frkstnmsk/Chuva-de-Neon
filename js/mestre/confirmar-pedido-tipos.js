@@ -1,17 +1,17 @@
 // CHUVA DE NEON — confirmar-pedido-tipos (partes de confirmarAcaoPendente)
 import { get, ref, update, remove, push, set } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20261229-final";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { resolverEntradaLevandoConsigo, itemCabeNoContainer } from "../inventario/regras-inventario.js?v=20261229-final";
-import { rejeitarAcaoPendente, debitarSaldoFicha, creditarSaldoFicha } from "./pedidos-mestre.js?v=20261229-final";
-import { ehContainer, arredondarMoeda, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem } from "../dados/dados-manual.js?v=20261229-final";
-import { transferirItemEntreFichas } from "./transferir-item.js?v=20261229-final";
-import { zerarDeterioracoesDoAtributoVeiculo } from "../veiculos/regras-veiculos-uso.js?v=20261229-final";
-import { aplicarDano } from "./dano-cura.js?v=20261229-final";
-import { consumirAcaoExtraCQC, consumirAcaoCombate, resetarRecuoArma } from "./combate-turnos.js?v=20261229-final";
-import { aplicarFatoresRecuperacaoItens, aplicarReducaoTratamentoHospital } from "../saude/regras-ferimentos.js?v=20261229-final";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261229-final";
-import { buscarItemBancoPorId, autopreencherItemDoBanco } from "../dados/itens-globais.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { resolverEntradaLevandoConsigo, itemCabeNoContainer } from "../inventario/regras-inventario.js?v=20261231-partida";
+import { rejeitarAcaoPendente, debitarSaldoFicha, creditarSaldoFicha } from "./pedidos-mestre.js?v=20261231-partida";
+import { ehContainer, arredondarMoeda, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem } from "../dados/dados-manual.js?v=20261231-partida";
+import { transferirItemEntreFichas } from "./transferir-item.js?v=20261231-partida";
+import { zerarDeterioracoesDoAtributoVeiculo } from "../veiculos/regras-veiculos-uso.js?v=20261231-partida";
+import { aplicarDano } from "./dano-cura.js?v=20261231-partida";
+import { consumirAcaoExtraCQC, consumirAcaoCombate, resetarRecuoArma } from "./combate-turnos.js?v=20261231-partida";
+import { aplicarFatoresRecuperacaoItens, aplicarReducaoTratamentoHospital } from "../saude/regras-ferimentos.js?v=20261231-partida";
+import { registrarRolagem } from "../ficha/calendario.js?v=20261231-partida";
+import { buscarItemBancoPorId, autopreencherItemDoBanco } from "../dados/itens-globais.js?v=20261231-partida";
 
 export async function confirmar_remover_item({ fichaId, payload }) {
   const snapFilhos = await get(ref(db, caminhoMesa(`fichas/${fichaId}/inventario`)));

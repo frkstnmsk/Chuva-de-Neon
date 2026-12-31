@@ -21,11 +21,11 @@
 // renderizarDarknetENotas() em ficha.js, exatamente como antes.
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20261229-final";
-import { toast } from "../base/elementos-tela.js?v=20261229-final";
-import { idAtivo } from "./sincronizacao.js?v=20261229-final";
-import { agendarSalvamento } from "./salvamento.js?v=20261229-final";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { idAtivo } from "./sincronizacao.js?v=20261231-partida";
+import { agendarSalvamento } from "./salvamento.js?v=20261231-partida";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261231-partida";
 
 // Quantidade de slots de Determinação liberados pelo Nível do
 // personagem: 3 no nível 1, 6 no nível 3, 9 no nível 6, 10 a partir do

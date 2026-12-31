@@ -1,10 +1,10 @@
 // CHUVA DE NEON — sangramento-status (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, set, get, update, push, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { rolarD20, rolarDado, dificuldadeSangramento } from "../base/regras-rolagem.js?v=20261229-final";
-import { criarFerida, resolverFimSangramentoNatural } from "../saude/regras-saude.js?v=20261229-final";
-import { aplicarDano, aplicarStatusPorTurno } from "./dano-cura.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { rolarD20, rolarDado, dificuldadeSangramento } from "../base/regras-rolagem.js?v=20261231-partida";
+import { criarFerida, resolverFimSangramentoNatural } from "../saude/regras-saude.js?v=20261231-partida";
+import { aplicarDano, aplicarStatusPorTurno } from "./dano-cura.js?v=20261231-partida";
 
 
 // Sangramento por Golpe Perfurante (manual): dura 2 ou 3 turnos

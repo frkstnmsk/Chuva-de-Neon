@@ -1,19 +1,19 @@
 // CHUVA DE NEON — sincronizacao (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, onValue, off } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { estado } from "../base/estado.js?v=20261229-final";
-import { configurarSaude } from "../saude/aba-saude.js?v=20261229-final";
-import { normalizarFicha, normalizarNpcComoFicha } from "./normalizacao-ficha.js?v=20261229-final";
-import { ouvirNpcs } from "../mestre/banco-npcs.js?v=20261229-final";
-import { dispararFlashbang, ouvirFlashbang } from "../mestre/passar-dia.js?v=20261229-final";
-import { el, toast } from "../base/elementos-tela.js?v=20261229-final";
-import { aplicarVisibilidadeAbasNpc } from "./navegacao-abas.js?v=20261229-final";
-import { renderizarTudo } from "./tela-geral.js?v=20261229-final";
-import { configurarXpHistorico } from "../saude/feridas-tratamento.js?v=20261229-final";
-import { avaliarAvisoCustoVida } from "./topo-avisos.js?v=20261229-final";
-import { verificarCriacaoPendente, renderEtapaCriacao } from "./assistente-criacao.js?v=20261229-final";
-import { verificarLevelUpPendente } from "./assistente-levelup.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { configurarSaude } from "../saude/aba-saude.js?v=20261231-partida";
+import { normalizarFicha, normalizarNpcComoFicha } from "./normalizacao-ficha.js?v=20261231-partida";
+import { ouvirNpcs } from "../mestre/banco-npcs.js?v=20261231-partida";
+import { dispararFlashbang, ouvirFlashbang } from "../mestre/passar-dia.js?v=20261231-partida";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { aplicarVisibilidadeAbasNpc } from "./navegacao-abas.js?v=20261231-partida";
+import { renderizarTudo } from "./tela-geral.js?v=20261231-partida";
+import { configurarXpHistorico } from "../saude/feridas-tratamento.js?v=20261231-partida";
+import { avaliarAvisoCustoVida } from "./topo-avisos.js?v=20261231-partida";
+import { verificarCriacaoPendente, renderEtapaCriacao } from "./assistente-criacao.js?v=20261231-partida";
+import { verificarLevelUpPendente } from "./assistente-levelup.js?v=20261231-partida";
 
 
 // Roda uma função de setup isoladamente: se ela lançar erro (síncrono ou

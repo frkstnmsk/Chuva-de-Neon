@@ -7,12 +7,12 @@
 // docs/estado-compartilhado.md e plano-modularizacao-ficha-js.txt).
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20261229-final";
-import { el } from "../base/elementos-tela.js?v=20261229-final";
-import { CAMPOS_SO_MESTRE } from "./constantes-ficha.js?v=20261229-final";
-import { renderizarListaSimples } from "./tela-geral.js?v=20261229-final";
-import { funcaoDe } from "./criacao.js?v=20261229-final";
-import { custoSemanalPadraoDeVida } from "../mestre/mestre-config.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { el } from "../base/elementos-tela.js?v=20261231-partida";
+import { CAMPOS_SO_MESTRE } from "./constantes-ficha.js?v=20261231-partida";
+import { renderizarListaSimples } from "./tela-geral.js?v=20261231-partida";
+import { funcaoDe } from "./criacao.js?v=20261231-partida";
+import { custoSemanalPadraoDeVida } from "../mestre/mestre-config.js?v=20261231-partida";
 
 // Campos de texto simples da aba Perfil, ligados por atributo
 // data-field no HTML — todos exceto nivel/xp são editáveis pelo

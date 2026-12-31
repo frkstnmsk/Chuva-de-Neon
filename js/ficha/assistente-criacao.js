@@ -1,15 +1,15 @@
 // CHUVA DE NEON — assistente-criacao (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261229-final";
-import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20261229-final";
-import { calcularDerivados } from "./regras-modificadores.js?v=20261229-final";
-import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20261229-final";
-import { funcaoDe, calcularPontosAtributoTotais, aplicarAtributosFixosFuncao, aplicarItemPericiaInicialFuncao, opcoesPericiaFuncao, pontosFuncaoDe, LIMITES_CRIACAO, pontosBonusPorDesvantagens, MAX_DESVANTAGENS, listaFuncoes } from "./criacao.js?v=20261229-final";
-import { el, toast } from "../base/elementos-tela.js?v=20261229-final";
-import { caminhoBase, pausarSync, retornarSync } from "./sincronizacao.js?v=20261229-final";
-import { modificadoresAtuais, renderizarTudo, escapeHtml } from "./tela-geral.js?v=20261229-final";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20261231-partida";
+import { calcularDerivados } from "./regras-modificadores.js?v=20261231-partida";
+import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20261231-partida";
+import { funcaoDe, calcularPontosAtributoTotais, aplicarAtributosFixosFuncao, aplicarItemPericiaInicialFuncao, opcoesPericiaFuncao, pontosFuncaoDe, LIMITES_CRIACAO, pontosBonusPorDesvantagens, MAX_DESVANTAGENS, listaFuncoes } from "./criacao.js?v=20261231-partida";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { caminhoBase, pausarSync, retornarSync } from "./sincronizacao.js?v=20261231-partida";
+import { modificadoresAtuais, renderizarTudo, escapeHtml } from "./tela-geral.js?v=20261231-partida";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20261231-partida";
 
 
 // montarGerenciadorCombate foi movida pra abas/combate.js no Passo

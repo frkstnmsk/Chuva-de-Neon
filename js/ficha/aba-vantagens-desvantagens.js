@@ -6,14 +6,14 @@
 // docs/estado-compartilhado.md e plano-modularizacao-ficha-js.txt).
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20261229-final";
-import { el } from "../base/elementos-tela.js?v=20261229-final";
-import { renderizarListaSimples } from "./tela-geral.js?v=20261229-final";
-import { podeEditarCaracteristicaNarrativa } from "./permissoes-receitas.js?v=20261229-final";
-import { resumoModificadores } from "../saude/drogas-medicamentos.js?v=20261229-final";
-import { montarDistribuidorBonus } from "./assistente-criacao.js?v=20261229-final";
-import { podeAdicionarDesvantagem, MAX_DESVANTAGENS, pontosBonusPorDesvantagens } from "./criacao.js?v=20261229-final";
-import { calcularAbstinenciaVicio } from "./regras-modificadores.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { el } from "../base/elementos-tela.js?v=20261231-partida";
+import { renderizarListaSimples } from "./tela-geral.js?v=20261231-partida";
+import { podeEditarCaracteristicaNarrativa } from "./permissoes-receitas.js?v=20261231-partida";
+import { resumoModificadores } from "../saude/drogas-medicamentos.js?v=20261231-partida";
+import { montarDistribuidorBonus } from "./assistente-criacao.js?v=20261231-partida";
+import { podeAdicionarDesvantagem, MAX_DESVANTAGENS, pontosBonusPorDesvantagens } from "./criacao.js?v=20261231-partida";
+import { calcularAbstinenciaVicio } from "./regras-modificadores.js?v=20261231-partida";
 
 // Subtítulo de uma Desvantagem: descrição normal, mas se for um "Vício"
 // (tem `.substancia`), acrescenta o status de abstinência calculado na

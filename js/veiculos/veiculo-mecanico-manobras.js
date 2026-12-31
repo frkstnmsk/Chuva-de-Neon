@@ -1,19 +1,19 @@
 // CHUVA DE NEON — veiculo-mecanico-manobras (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261229-final";
-import { dificuldadeUpgradeVeiculo, custoUpgradeVeiculo, custoReparoVeiculo, zerarDeterioracoesDoAtributoVeiculo, veiculoAtendeRequisitosManobra, resolverEfeitoManobra, pontosPorResultadoTesteFuga } from "./regras-veiculos-uso.js?v=20261229-final";
-import { atributoEfetivoVeiculo, aplicarDanoVeiculo, pvMaxVeiculo } from "./regras-veiculos.js?v=20261229-final";
-import { rotuloAtributoVeiculo, ATRIBUTOS_VEICULO, PERICIAS_MECANICO_VEICULO, MANOBRAS_VEICULO, buscarManobraVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada } from "../dados/dados-manual.js?v=20261229-final";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261229-final";
-import { registrarPontosPerseguicao } from "../mestre/banco-perseguicao.js?v=20261229-final";
-import { toast } from "../base/elementos-tela.js?v=20261229-final";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20261229-final";
-import { modificadoresAtuais, escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20261229-final";
-import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20261229-final";
-import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20261229-final";
-import { materialDisponivelVeiculo, materiaisFaltantesVeiculo, consumirMateriaisVeiculo, motivoMecanicoVeiculoIndisponivel, textoCustoReferenciaVeiculo } from "./veiculo-cenario.js?v=20261229-final";
-import { checarConsumoDeAcao } from "../combate/turnos-travas.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { dificuldadeUpgradeVeiculo, custoUpgradeVeiculo, custoReparoVeiculo, zerarDeterioracoesDoAtributoVeiculo, veiculoAtendeRequisitosManobra, resolverEfeitoManobra, pontosPorResultadoTesteFuga } from "./regras-veiculos-uso.js?v=20261231-partida";
+import { atributoEfetivoVeiculo, aplicarDanoVeiculo, pvMaxVeiculo } from "./regras-veiculos.js?v=20261231-partida";
+import { rotuloAtributoVeiculo, ATRIBUTOS_VEICULO, PERICIAS_MECANICO_VEICULO, MANOBRAS_VEICULO, buscarManobraVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada } from "../dados/dados-manual.js?v=20261231-partida";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261231-partida";
+import { registrarPontosPerseguicao } from "../mestre/banco-perseguicao.js?v=20261231-partida";
+import { toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-partida";
+import { modificadoresAtuais, escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20261231-partida";
+import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20261231-partida";
+import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20261231-partida";
+import { materialDisponivelVeiculo, materiaisFaltantesVeiculo, consumirMateriaisVeiculo, motivoMecanicoVeiculoIndisponivel, textoCustoReferenciaVeiculo } from "./veiculo-cenario.js?v=20261231-partida";
+import { checarConsumoDeAcao } from "../combate/turnos-travas.js?v=20261231-partida";
 
 
 export function abrirModalMecanicoVeiculo(veiculoId, atributoKey, modo) {

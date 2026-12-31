@@ -1,14 +1,14 @@
 // CHUVA DE NEON — ataque-estados (recortado do antigo abas/inventario.js)
-import { estado } from "../base/estado.js?v=20261229-final";
-import { toast } from "../base/elementos-tela.js?v=20261229-final";
-import { caminhoBase, pausarSync, retornarSync } from "../ficha/sincronizacao.js?v=20261229-final";
-import { pidDaFichaAberta } from "../combate/turnos-travas.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { caminhoBase, pausarSync, retornarSync } from "../ficha/sincronizacao.js?v=20261231-partida";
+import { pidDaFichaAberta } from "../combate/turnos-travas.js?v=20261231-partida";
 import { ref, get, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20261229-final";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261229-final";
-import { colocarItensArremessadosNoCenario } from "../mestre/banco-cenarios.js?v=20261229-final";
-import { MANOBRAS_COMBATE } from "../dados/dados-manual.js?v=20261229-final";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261231-partida";
+import { colocarItensArremessadosNoCenario } from "../mestre/banco-cenarios.js?v=20261231-partida";
+import { MANOBRAS_COMBATE } from "../dados/dados-manual.js?v=20261231-partida";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
 
 
 

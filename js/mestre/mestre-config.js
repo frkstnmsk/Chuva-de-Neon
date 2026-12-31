@@ -1,12 +1,12 @@
 // CHUVA DE NEON — mestre-config (recortado do antigo mestre.js)
-import { nivelDaPericia } from "../saude/regras-saude.js?v=20261229-final";
+import { nivelDaPericia } from "../saude/regras-saude.js?v=20261231-partida";
 export { nivelDaPericia };
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, set, get, update, push, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { rolarDado } from "../base/regras-rolagem.js?v=20261229-final";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261229-final";
-import { calcularStatsCombateParticipante } from "./combate-iniciativa.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { rolarDado } from "../base/regras-rolagem.js?v=20261231-partida";
+import { registrarRolagem } from "../ficha/calendario.js?v=20261231-partida";
+import { calcularStatsCombateParticipante } from "./combate-iniciativa.js?v=20261231-partida";
 
 // =====================================================================
 // CHUVA DE NEON — Painel exclusivo do Mestre

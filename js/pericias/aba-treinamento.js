@@ -18,20 +18,20 @@
 //   ninguém de fora dessa aba.
 // ---------------------------------------------------------------------
 
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261229-final";
-import { el, toast } from "../base/elementos-tela.js?v=20261229-final";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20261229-final";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20261229-final";
-import { limiteTreinoAtributo } from "../base/regras-rolagem.js?v=20261229-final";
-import { atendeRequisitoPericia } from "../dados/dados-manual.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { el, toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-partida";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-partida";
+import { limiteTreinoAtributo } from "../base/regras-rolagem.js?v=20261231-partida";
+import { atendeRequisitoPericia } from "../dados/dados-manual.js?v=20261231-partida";
 import {
     labelAtributo, opcoesAtributoFisico, opcoesAtributoMental,
     opcoesPericiaFisica, opcoesPericiaMental, iniciarTreinoCaracteristica,
     cancelarTreinoCaracteristica, filaTreino, removerDaFilaTreino, estaDeRepouso,
-} from "./regras-treinamento.js?v=20261229-final";
-import { ouvirPopupTreinamento, confirmarAvancoTreinamento, descartarPopupTreinamento } from "../mestre/passar-dia.js?v=20261229-final";
+} from "./regras-treinamento.js?v=20261231-partida";
+import { ouvirPopupTreinamento, confirmarAvancoTreinamento, descartarPopupTreinamento } from "../mestre/passar-dia.js?v=20261231-partida";
 
 const TIPOS_TREINO = [
     { tipo: "periciaFisica", label: "Perícia física", opcoes: () => opcoesPericiaFisica().map(p => p.nome) },

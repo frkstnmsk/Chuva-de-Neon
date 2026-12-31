@@ -1,11 +1,11 @@
 // CHUVA DE NEON — municao-acessorios (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261229-final";
-import { ehArma, ehAcessorioArma, ehExplosivo, MODULOS_DETONACAO, ehArmaDeFogo, rotuloCalibre, ehCalibreEscopeta } from "../dados/dados-manual.js?v=20261229-final";
-import { itemPodeUsar, listaCarregadoresInventario, listaProjeteisInventario, limiteAcessoriosArma } from "./regras-inventario.js?v=20261229-final";
-import { toast } from "../base/elementos-tela.js?v=20261229-final";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { ehArma, ehAcessorioArma, ehExplosivo, MODULOS_DETONACAO, ehArmaDeFogo, rotuloCalibre, ehCalibreEscopeta } from "../dados/dados-manual.js?v=20261231-partida";
+import { itemPodeUsar, listaCarregadoresInventario, listaProjeteisInventario, limiteAcessoriosArma } from "./regras-inventario.js?v=20261231-partida";
+import { toast } from "../base/elementos-tela.js?v=20261231-partida";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-partida";
 
 
 // Só armas de fogo de verdade (não golpe desarmado nem arma branca) tem

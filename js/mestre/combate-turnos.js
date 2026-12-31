@@ -1,12 +1,12 @@
 // CHUVA DE NEON — combate-turnos (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20261229-final";
+import { db } from "../base/firebase-config.js?v=20261231-partida";
 import { ref, set, get, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261229-final";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20261229-final";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261229-final";
-import { processarStatusInicioTurno } from "./sangramento-status.js?v=20261229-final";
-import { calcularAcoesMax, calcularStatsCombateParticipante, ordenarPorIniciativa } from "./combate-iniciativa.js?v=20261229-final";
-import { criarAcaoPendente } from "./pedidos-mestre.js?v=20261229-final";
+import { caminhoMesa } from "../base/mesa.js?v=20261231-partida";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20261231-partida";
+import { registrarRolagem } from "../ficha/calendario.js?v=20261231-partida";
+import { processarStatusInicioTurno } from "./sangramento-status.js?v=20261231-partida";
+import { calcularAcoesMax, calcularStatsCombateParticipante, ordenarPorIniciativa } from "./combate-iniciativa.js?v=20261231-partida";
+import { criarAcaoPendente } from "./pedidos-mestre.js?v=20261231-partida";
 
 
 // Passa a vez pro próximo participante na ordem de iniciativa. A cada

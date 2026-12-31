@@ -1,17 +1,17 @@
 // CHUVA DE NEON — iniciativa-jogador (recortado do antigo abas/combate.js)
-import { estado } from "../base/estado.js?v=20261229-final";
-import { el } from "../base/elementos-tela.js?v=20261229-final";
-import { escapeHtml, badgeEstadoEnergiaCombate, badgeEstadoSaudeCombate, badgeInfeccaoCombate, badgeStatusAtivosCombate } from "../ficha/tela-geral.js?v=20261229-final";
-import { abrirModalDispararAvancar } from "./selecao-alvos.js?v=20261229-final";
-import { avaliarReacaoPendente, travarAcoesForaDoTurno, combateComIniciativaAtivo, meuParticipanteIdCombate } from "./turnos-travas.js?v=20261229-final";
-import { tentarLevantarDerrubado } from "./manobras-corpo-a-corpo.js?v=20261229-final";
-import { tentarLibertarImobilizado } from "./manobras-distancia.js?v=20261229-final";
-import { montarPainelAcoesPendentes, atualizarBadgePendentesLateral } from "../mestre/acoes-pendentes.js?v=20261229-final";
-import { atualizarStatusTopoCarrossel } from "../ficha/aba-atributos.js?v=20261229-final";
-import { ouvirCombateAtivo } from "../mestre/combate-iniciativa.js?v=20261229-final";
-import { ouvirAvisoTorniquete, descartarAvisoTorniquete } from "../mestre/passar-dia.js?v=20261229-final";
-import { soltarAgarrado } from "../mestre/combate-condicoes.js?v=20261229-final";
-import { montarGerenciadorCombate } from "./gerenciador-combate.js?v=20261229-final";
+import { estado } from "../base/estado.js?v=20261231-partida";
+import { el } from "../base/elementos-tela.js?v=20261231-partida";
+import { escapeHtml, badgeEstadoEnergiaCombate, badgeEstadoSaudeCombate, badgeInfeccaoCombate, badgeStatusAtivosCombate } from "../ficha/tela-geral.js?v=20261231-partida";
+import { abrirModalDispararAvancar } from "./selecao-alvos.js?v=20261231-partida";
+import { avaliarReacaoPendente, travarAcoesForaDoTurno, combateComIniciativaAtivo, meuParticipanteIdCombate } from "./turnos-travas.js?v=20261231-partida";
+import { tentarLevantarDerrubado } from "./manobras-corpo-a-corpo.js?v=20261231-partida";
+import { tentarLibertarImobilizado } from "./manobras-distancia.js?v=20261231-partida";
+import { montarPainelAcoesPendentes, atualizarBadgePendentesLateral } from "../mestre/acoes-pendentes.js?v=20261231-partida";
+import { atualizarStatusTopoCarrossel } from "../ficha/aba-atributos.js?v=20261231-partida";
+import { ouvirCombateAtivo } from "../mestre/combate-iniciativa.js?v=20261231-partida";
+import { ouvirAvisoTorniquete, descartarAvisoTorniquete } from "../mestre/passar-dia.js?v=20261231-partida";
+import { soltarAgarrado } from "../mestre/combate-condicoes.js?v=20261231-partida";
+import { montarGerenciadorCombate } from "./gerenciador-combate.js?v=20261231-partida";
 
 
 // =====================================================================
