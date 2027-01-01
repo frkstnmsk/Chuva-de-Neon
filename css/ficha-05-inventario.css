@@ -278,18 +278,39 @@
    parte, abaixo do nome/badges da perícia, sempre visível (diferente de
    .entity-sub) porque o jogador precisa vê-la ANTES de rolar. */
 .pericia-ocasionais {
+    /* Faixa própria abaixo do nome e dos controles da perícia. Não disputa
+       largura com eles, evitando que o flexbox esmague o texto dos checks. */
+    box-sizing: border-box;
     flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 14px;
-    margin-top: 4px;
-    padding-top: 4px;
+    align-items: flex-start;
+    gap: 7px 16px;
+    margin-top: 5px;
+    padding-top: 7px;
     border-top: 1px dashed rgba(255,255,255,0.12);
 }
 .pericia-ocasional-item {
-    font-size: 0.72rem;
+    /* Mantém o checkbox inteiro e deixa o rótulo quebrar naturalmente
+       apenas quando a largura disponível realmente exigir. */
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: flex-start;
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 0.76rem;
+    line-height: 1.4;
     color: var(--text-dim);
-    gap: 5px;
+    gap: 7px;
+    white-space: normal;
+}
+.pericia-ocasional-item input[type="checkbox"] {
+    flex: 0 0 auto;
+    margin: 2px 0 0;
 }
 .pericia-ocasional-item:has(input:checked) {
     color: var(--neon-lime);
