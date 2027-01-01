@@ -530,3 +530,11 @@ select.select-guardar-dentro {
     flex: 1;
 }
 
+
+/* Perícias: o nível é informação essencial e deve ficar visível
+   permanentemente, sem depender de hover/foco como os detalhes de itens. */
+#lista-pericias.entity-list .entity-sub {
+    max-height: none;
+    opacity: 1;
+    overflow: visible;
+}
