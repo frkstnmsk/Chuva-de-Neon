@@ -11,6 +11,7 @@ import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-p
 const NOME = "Concentração";
 const comoLista = valor => Array.isArray(valor) ? valor : (valor && typeof valor === "object" ? Object.keys(valor).sort((a, b) => Number(a) - Number(b)).map(k => valor[k]) : []);
 const escapeHtml = valor => String(valor ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const normalizarNomePericia = valor => String(valor ?? "").normalize("NFC").trim().toLocaleLowerCase("pt-BR");
 
 export function periciaConcentracao(ficha = estado.fichaAtual) {
     return Object.entries(ficha?.pericias || {}).find(([, p]) => p?.nome === NOME) || null;
@@ -27,7 +28,8 @@ export function vinculosConcentracao(ficha = estado.fichaAtual) {
 // Um vínculo de nível 1 ou 2 concede apenas +1 quando a rolagem é
 // explicitamente marcada como concentrada. Nunca acumula dois +1.
 export function temBonusConcentracao(ficha, nomePericia) {
-    return vinculosConcentracao(ficha).some(v => Number(v.ponto) <= 2 && v.pericia === nomePericia);
+    const alvo = normalizarNomePericia(nomePericia);
+    return !!alvo && vinculosConcentracao(ficha).some(v => Number(v.ponto) <= 2 && normalizarNomePericia(v.pericia) === alvo);
 }
 
 export function pontosConcentracaoPendentes(ficha = estado.fichaAtual) {
@@ -38,7 +40,9 @@ export function pontosConcentracaoPendentes(ficha = estado.fichaAtual) {
 }
 
 export function htmlCheckboxConcentrado(nomePericia, ficha = estado.fichaAtual) {
-    const vinculos = vinculosConcentracao(ficha).filter(v => v.pericia === nomePericia);
+    const alvo = normalizarNomePericia(nomePericia);
+    if (!alvo) return "";
+    const vinculos = vinculosConcentracao(ficha).filter(v => normalizarNomePericia(v.pericia) === alvo);
     const partes = [];
     // Pontos 1–2: bônus fixo de +1 quando o jogador declara que está concentrado.
     if (vinculos.some(v => Number(v.ponto) <= 2)) {
