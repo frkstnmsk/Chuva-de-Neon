@@ -46,8 +46,30 @@
         "fichas": {
           "$login": {
             ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && root.child('usuarios').child(auth.uid).child('login').val() === $login",
+            "dados": {
+              "pvAtual": {
+                ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && data.parent().parent().exists() && newData.isNumber()"
+              }
+            },
+            "feridas": {
+              "$feridaId": {
+                ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && !data.exists() && newData.exists() && data.parent().parent().exists()"
+              }
+            },
             "inventario": {
               ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && root.child('mesas').child($mesaId).child('moverItemLivre').val() === true"
+            }
+          }
+        },
+        "npcs": {
+          "$npcId": {
+            "pvAtual": {
+              ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && data.parent().exists() && newData.isNumber()"
+            },
+            "sangramentos": {
+              "$sangramentoId": {
+                ".write": "auth != null && root.child('usuarios').child(auth.uid).child('mesaId').val() === $mesaId && !data.exists() && newData.exists() && data.parent().parent().exists()"
+              }
             }
           }
         },
