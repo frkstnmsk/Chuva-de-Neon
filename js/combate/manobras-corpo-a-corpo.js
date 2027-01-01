@@ -1,23 +1,23 @@
 // CHUVA DE NEON — manobras-corpo-a-corpo (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k10";
+import { db } from "../base/firebase-config.js?v=20270101-p2k11";
 import { ref, get, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k10";
-import { estado } from "../base/estado.js?v=20270101-p2k10";
-import { atributoPrimarioEfetivo, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-p2k10";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k10";
-import { calcularDificuldadeDefesaJogador, calcularDanoTotalArma } from "./regras-ataque.js?v=20270101-p2k10";
-import { ehArma, PERICIAS_IMOBILIZAR_CQC, danoQuedaJiuJitsu, danoQuebrarOssosJiuJitsu } from "../dados/dados-manual.js?v=20270101-p2k10";
-import { carregarAlvo } from "./alvo.js?v=20270101-p2k10";
-import { normalizarFicha } from "../ficha/normalizacao-ficha.js?v=20270101-p2k10";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k10";
-import { aplicarDano } from "../mestre/dano-cura.js?v=20270101-p2k10";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k10";
-import { definirAgarrado, definirDerrubado, levantarDerrubado, definirImobilizado, definirDesacordado, definirOssosQuebrados } from "../mestre/combate-condicoes.js?v=20270101-p2k10";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k10";
-import { pausarSync, retornarSync } from "../ficha/sincronizacao.js?v=20270101-p2k10";
-import { modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k10";
-import { lerDeltaOcasionaisDificuldade } from "../pericias/ocasiao-especial.js?v=20270101-p2k10";
-import { modPericiaDoAlvo, calcularMelhorModCorpoACorpoParticipante, combateComIniciativaAtivo, pidDaFichaAberta, checarConsumoDeAcao } from "./turnos-travas.js?v=20270101-p2k10";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-p2k11";
+import { atributoPrimarioEfetivo, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k11";
+import { calcularDificuldadeDefesaJogador, calcularDanoTotalArma } from "./regras-ataque.js?v=20270101-p2k11";
+import { ehArma, PERICIAS_IMOBILIZAR_CQC, danoQuedaJiuJitsu, danoQuebrarOssosJiuJitsu } from "../dados/dados-manual.js?v=20270101-p2k11";
+import { carregarAlvo } from "./alvo.js?v=20270101-p2k11";
+import { normalizarFicha } from "../ficha/normalizacao-ficha.js?v=20270101-p2k11";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k11";
+import { aplicarDano } from "../mestre/dano-cura.js?v=20270101-p2k11";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k11";
+import { definirAgarrado, definirDerrubado, levantarDerrubado, definirImobilizado, definirDesacordado, definirOssosQuebrados } from "../mestre/combate-condicoes.js?v=20270101-p2k11";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k11";
+import { pausarSync, retornarSync } from "../ficha/sincronizacao.js?v=20270101-p2k11";
+import { modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k11";
+import { lerDeltaOcasionaisDificuldade } from "../pericias/ocasiao-especial.js?v=20270101-p2k11";
+import { modPericiaDoAlvo, calcularMelhorModCorpoACorpoParticipante, combateComIniciativaAtivo, pidDaFichaAberta, checarConsumoDeAcao } from "./turnos-travas.js?v=20270101-p2k11";
 
 
 // "Novo turno" pro Recuo: zera a contagem de disparos de todo mundo.

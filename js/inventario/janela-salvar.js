@@ -1,24 +1,24 @@
 // CHUVA DE NEON — janela-salvar (recortado do antigo ficha.js)
-import { gerarIdLocal } from "../ficha/criacao.js?v=20270101-p2k10";
+import { gerarIdLocal } from "../ficha/criacao.js?v=20270101-p2k11";
 export { gerarIdLocal };
-import { db } from "../base/firebase-config.js?v=20270101-p2k10";
+import { db } from "../base/firebase-config.js?v=20270101-p2k11";
 import { ref, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k10";
-import { salvarItemDoModal } from "./salvar-item-inventario.js?v=20270101-p2k10";
-import { itensArmaInstaladosEmVeiculo } from "../veiculos/regras-veiculos-uso.js?v=20270101-p2k10";
-import { buscarPericiaPorNome, ehArma, ehArmaDeFogo, atendeRequisitoPericia, ATRIBUTOS_VEICULO } from "../dados/dados-manual.js?v=20270101-p2k10";
-import { itensDentroDe } from "./regras-inventario.js?v=20270101-p2k10";
-import { podeAdicionarDesvantagem, MAX_DESVANTAGENS } from "../ficha/criacao.js?v=20270101-p2k10";
-import { resumoSlotsEspecializacaoAtributo, especializacoesDePericiaPendentes } from "../ficha/levelup.js?v=20270101-p2k10";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k10";
-import { excluirItemBanco } from "../dados/itens-globais.js?v=20270101-p2k10";
-import { TITULOS_MODAL, LISTAS_CARACTERISTICA_NARRATIVA } from "../ficha/constantes-ficha.js?v=20270101-p2k10";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k10";
-import { caminhoBase, idAtivo, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k10";
-import { podeEditarPericiaAtributo, podeEditarCaracteristica, podeAdicionarCaracteristica } from "../ficha/permissoes-receitas.js?v=20270101-p2k10";
-import { fecharModal } from "./janela-base.js?v=20270101-p2k10";
-import { lerModificadoresDoModal, lerModificacoesArmaDoModal } from "./janela-modificadores.js?v=20270101-p2k10";
-import { salvarItemBancoDoModal } from "./janela-quimico-implante.js?v=20270101-p2k10";
+import { estado } from "../base/estado.js?v=20270101-p2k11";
+import { salvarItemDoModal } from "./salvar-item-inventario.js?v=20270101-p2k11";
+import { itensArmaInstaladosEmVeiculo } from "../veiculos/regras-veiculos-uso.js?v=20270101-p2k11";
+import { buscarPericiaPorNome, ehArma, ehArmaDeFogo, atendeRequisitoPericia, ATRIBUTOS_VEICULO } from "../dados/dados-manual.js?v=20270101-p2k11";
+import { itensDentroDe } from "./regras-inventario.js?v=20270101-p2k11";
+import { podeAdicionarDesvantagem, MAX_DESVANTAGENS } from "../ficha/criacao.js?v=20270101-p2k11";
+import { resumoSlotsEspecializacaoAtributo, especializacoesDePericiaPendentes } from "../ficha/levelup.js?v=20270101-p2k11";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k11";
+import { excluirItemBanco } from "../dados/itens-globais.js?v=20270101-p2k11";
+import { TITULOS_MODAL, LISTAS_CARACTERISTICA_NARRATIVA } from "../ficha/constantes-ficha.js?v=20270101-p2k11";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
+import { caminhoBase, idAtivo, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k11";
+import { podeEditarPericiaAtributo, podeEditarCaracteristica, podeAdicionarCaracteristica } from "../ficha/permissoes-receitas.js?v=20270101-p2k11";
+import { fecharModal } from "./janela-base.js?v=20270101-p2k11";
+import { lerModificadoresDoModal, lerModificacoesArmaDoModal } from "./janela-modificadores.js?v=20270101-p2k11";
+import { salvarItemBancoDoModal } from "./janela-quimico-implante.js?v=20270101-p2k11";
 
 
 // ---------------------------------------------------------------------

@@ -1,9 +1,9 @@
 // CHUVA DE NEON — normalizacao-ficha (recortado do antigo normalizacao.js)
-import { buscarPericiaPorNome } from "../dados/dados-manual.js?v=20270101-p2k10";
-import { deltaModificadoresOverrideNpc } from "../mestre/npc-detalhado.js?v=20270101-p2k10";
-import { normalizarDarknetCredenciais, normalizarDeterminacoes } from "./normalizacao-darknet.js?v=20270101-p2k10";
-import { normalizarVeiculos } from "./normalizacao-veiculos.js?v=20270101-p2k10";
-import { normalizarInventario, normalizarCompartimentos } from "./normalizacao-inventario.js?v=20270101-p2k10";
+import { buscarPericiaPorNome } from "../dados/dados-manual.js?v=20270101-p2k11";
+import { deltaModificadoresOverrideNpc } from "../mestre/npc-detalhado.js?v=20270101-p2k11";
+import { normalizarDarknetCredenciais, normalizarDeterminacoes } from "./normalizacao-darknet.js?v=20270101-p2k11";
+import { normalizarVeiculos } from "./normalizacao-veiculos.js?v=20270101-p2k11";
+import { normalizarInventario, normalizarCompartimentos } from "./normalizacao-inventario.js?v=20270101-p2k11";
 
 // =====================================================================
 // CHUVA DE NEON — Normalização / migração de ficha
@@ -244,6 +244,17 @@ function normalizarTreinamento(t) {
     };
 }
 
+function normalizarListaFirebase(valor) {
+    // O Realtime Database pode devolver arrays como objetos quando a
+    // estrutura foi gravada com índices esparsos/numéricos. Preserve os
+    // registros em ambos os formatos para não perder vínculos do jogador.
+    if (Array.isArray(valor)) return valor;
+    if (valor && typeof valor === "object") return Object.keys(valor)
+        .sort((a, b) => Number(a) - Number(b))
+        .map(chave => valor[chave]);
+    return [];
+}
+
 function normalizarPericias(lista) {
     const out = {};
     for (const id of Object.keys(lista)) {
@@ -255,7 +266,7 @@ function normalizarPericias(lista) {
             descricao: p.descricao || "",
             modificadores: p.modificadores || [],
             especializacoes: Array.isArray(p.especializacoes) ? p.especializacoes : [],
-            vinculos: Array.isArray(p.vinculos) ? p.vinculos : [],
+            vinculos: normalizarListaFirebase(p.vinculos),
             legado: !oficial // marca perícias fora da lista fechada (criadas antes da migração)
         };
     }
@@ -295,7 +306,7 @@ export function normalizarNpcComoFicha(npcId, raw) {
             descricao: p.descricao || "",
             modificadores: p.modificadores || [],
             especializacoes: Array.isArray(p.especializacoes) ? p.especializacoes : [],
-            vinculos: Array.isArray(p.vinculos) ? p.vinculos : [],
+            vinculos: normalizarListaFirebase(p.vinculos),
             legado: !buscarPericiaPorNome(p.nome)
         };
     }

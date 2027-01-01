@@ -1,10 +1,10 @@
 // CHUVA DE NEON — darknet-conteudo (recortado do antigo abas/darknet.js)
-import { estado } from "../base/estado.js?v=20270101-p2k10";
-import { idAtivo } from "../ficha/sincronizacao.js?v=20270101-p2k10";
-import { agendarSalvamento } from "../ficha/salvamento.js?v=20270101-p2k10";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k10";
-import { DARKNET_SITES } from "./aba-darknet.js?v=20270101-p2k10";
-import { credenciaisDoSite, renderizarCredenciaisDarknet } from "./darknet-credenciais.js?v=20270101-p2k10";
+import { estado } from "../base/estado.js?v=20270101-p2k11";
+import { idAtivo } from "../ficha/sincronizacao.js?v=20270101-p2k11";
+import { agendarSalvamento } from "../ficha/salvamento.js?v=20270101-p2k11";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k11";
+import { DARKNET_SITES } from "./aba-darknet.js?v=20270101-p2k11";
+import { credenciaisDoSite, renderizarCredenciaisDarknet } from "./darknet-credenciais.js?v=20270101-p2k11";
 
 
 // Lista de avaliações já registradas (somente-leitura pro jogador; o

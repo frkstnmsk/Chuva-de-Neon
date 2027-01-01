@@ -73,7 +73,7 @@
 // }
 // =====================================================================
 
-import { db } from "../base/firebase-config.js?v=20270101-p2k10";
+import { db } from "../base/firebase-config.js?v=20270101-p2k11";
 import { ref, set, update, remove, push, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 
 // Escuta a lista completa do banco (usada tanto pela aba "Receitas" da

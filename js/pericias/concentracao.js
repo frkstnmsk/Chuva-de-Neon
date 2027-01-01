@@ -1,14 +1,15 @@
 // CHUVA DE NEON — vínculos nativos da perícia Concentração.
-import { db } from "../base/firebase-config.js?v=20270101-p2k10";
+import { db } from "../base/firebase-config.js?v=20270101-p2k11";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k10";
-import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k10";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k10";
-import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-p2k10";
-import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k10";
-import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-p2k10";
+import { estado } from "../base/estado.js?v=20270101-p2k11";
+import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k11";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k11";
+import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-p2k11";
+import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k11";
+import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-p2k11";
 
 const NOME = "Concentração";
+const comoLista = valor => Array.isArray(valor) ? valor : (valor && typeof valor === "object" ? Object.keys(valor).sort((a, b) => Number(a) - Number(b)).map(k => valor[k]) : []);
 const escapeHtml = valor => String(valor ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 export function periciaConcentracao(ficha = estado.fichaAtual) {
@@ -18,7 +19,7 @@ export function periciaConcentracao(ficha = estado.fichaAtual) {
 export function vinculosConcentracao(ficha = estado.fichaAtual) {
     const entrada = periciaConcentracao(ficha);
     const nivel = Math.max(0, Number(entrada?.[1]?.nivel) || 0);
-    return (Array.isArray(entrada?.[1]?.vinculos) ? entrada[1].vinculos : [])
+    return comoLista(entrada?.[1]?.vinculos)
         .filter(v => v && Number(v.ponto) >= 1 && Number(v.ponto) <= nivel && Number(v.ponto) <= 5)
         .sort((a, b) => Number(a.ponto) - Number(b.ponto));
 }
@@ -32,7 +33,7 @@ export function temBonusConcentracao(ficha, nomePericia) {
 export function pontosConcentracaoPendentes(ficha = estado.fichaAtual) {
     const entrada = periciaConcentracao(ficha);
     const nivel = Math.min(5, Math.max(0, Number(entrada?.[1]?.nivel) || 0));
-    const existentes = new Set((Array.isArray(entrada?.[1]?.vinculos) ? entrada[1].vinculos : []).map(v => Number(v?.ponto)));
+    const existentes = new Set(comoLista(entrada?.[1]?.vinculos).map(v => Number(v?.ponto)));
     return Array.from({ length: nivel }, (_, i) => i + 1).filter(n => !existentes.has(n));
 }
 
@@ -82,7 +83,7 @@ export function abrirEditorVinculoConcentracao(ponto = null, existente = null, c
     if (!entrada) return;
     const [idConcentracao, pericia] = entrada;
     const nivel = Math.max(0, Number(pericia.nivel) || 0);
-    const vinculos = Array.isArray(pericia.vinculos) ? pericia.vinculos : [];
+    const vinculos = comoLista(pericia.vinculos);
     const livres = Array.from({ length: nivel }, (_, i) => i + 1).filter(n => !vinculos.some(v => Number(v.ponto) === n));
     const pontoEscolhido = existente ? Number(existente.ponto) : (ponto && livres.includes(Number(ponto)) ? Number(ponto) : livres[0]);
     if (!pontoEscolhido) { toast("Todos os pontos de Concentração já têm vínculo."); return; }
@@ -140,7 +141,7 @@ export function abrirEditorVinculoConcentracao(ponto = null, existente = null, c
         if (nivelEspecial && !nome) { toast("Dê um nome à especialização.", "erro"); return; }
         if (!existente && !estado.isMestre && !confirm("Criar este vínculo? Depois de salvo, somente o Mestre poderá alterá-lo ou removê-lo.")) return;
         const atual = estado.fichaAtual.pericias[idConcentracao];
-        atual.vinculos = [...(Array.isArray(atual.vinculos) ? atual.vinculos : []).filter(v => Number(v.ponto) !== pontoEscolhido), {
+        atual.vinculos = [...comoLista(atual.vinculos).filter(v => Number(v.ponto) !== pontoEscolhido), {
             ponto: pontoEscolhido, pericia: nomePericia, nome, descricao, modificadores
         }].sort((a, b) => Number(a.ponto) - Number(b.ponto));
         await salvarPericias();
@@ -157,9 +158,10 @@ export async function removerVinculoConcentracao(ponto, containerAtual = null) {
     if (!entrada) return;
     const p = entrada[1];
     const numero = Number(ponto);
-    const possuiPosteriores = (p.vinculos || []).some(v => Number(v.ponto) > numero);
+    const vinculosAtuais = comoLista(p.vinculos);
+    const possuiPosteriores = vinculosAtuais.some(v => Number(v.ponto) > numero);
     if (possuiPosteriores && !confirm(`Remover o ponto ${numero} também removerá os vínculos de nível superior, que dependem dele. Continuar?`)) return;
-    p.vinculos = (p.vinculos || []).filter(v => Number(v.ponto) < numero);
+    p.vinculos = vinculosAtuais.filter(v => Number(v.ponto) < numero);
     await salvarPericias();
     if (containerAtual) renderizarVinculosConcentracao(containerAtual);
     toast(possuiPosteriores ? "Vínculo e dependentes removidos." : "Vínculo removido.");

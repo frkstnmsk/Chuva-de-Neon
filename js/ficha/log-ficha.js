@@ -18,7 +18,7 @@
 // - Ficam de fora de propósito, por serem barulho que muda o tempo todo:
 //   PV/energia atuais, ferimentos, estados de combate e anotações.
 
-import { db } from "../base/firebase-config.js?v=20270101-p2k10";
+import { db } from "../base/firebase-config.js?v=20270101-p2k11";
 import {
     ref, get, set, update, push, onChildAdded, onChildChanged, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";

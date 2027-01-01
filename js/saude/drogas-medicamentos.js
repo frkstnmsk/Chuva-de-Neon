@@ -1,17 +1,17 @@
 // CHUVA DE NEON — drogas-medicamentos (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k10";
+import { db } from "../base/firebase-config.js?v=20270101-p2k11";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k10";
-import { rotuloAlvo } from "../ficha/regras-atributos.js?v=20270101-p2k10";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k10";
-import { extrairDuracaoHorasDaDescricao, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-p2k10";
-import { aplicarDano, curarAlvo } from "../mestre/dano-cura.js?v=20270101-p2k10";
-import { reverterComaGodmode, acordarDesmaioGodmode } from "../mestre/pedidos-mestre.js?v=20270101-p2k10";
-import { aplicarDanoContinuoQuimico, aplicarPenalidadeTemporizada, aplicarDesmaioTemporizado, aplicarTesteAtrasado, aplicarPerdaAcaoTemporizada } from "../mestre/sangramento-status.js?v=20270101-p2k10";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k10";
-import { caminhoBase, idAtivo } from "../ficha/sincronizacao.js?v=20270101-p2k10";
-import { decrementarItemMedico } from "./feridas-tratamento.js?v=20270101-p2k10";
-import { participanteIdPorAlvo, buscarValorPericiaAlvo } from "../combate/turnos-travas.js?v=20270101-p2k10";
+import { estado } from "../base/estado.js?v=20270101-p2k11";
+import { rotuloAlvo } from "../ficha/regras-atributos.js?v=20270101-p2k11";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k11";
+import { extrairDuracaoHorasDaDescricao, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
+import { aplicarDano, curarAlvo } from "../mestre/dano-cura.js?v=20270101-p2k11";
+import { reverterComaGodmode, acordarDesmaioGodmode } from "../mestre/pedidos-mestre.js?v=20270101-p2k11";
+import { aplicarDanoContinuoQuimico, aplicarPenalidadeTemporizada, aplicarDesmaioTemporizado, aplicarTesteAtrasado, aplicarPerdaAcaoTemporizada } from "../mestre/sangramento-status.js?v=20270101-p2k11";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k11";
+import { caminhoBase, idAtivo } from "../ficha/sincronizacao.js?v=20270101-p2k11";
+import { decrementarItemMedico } from "./feridas-tratamento.js?v=20270101-p2k11";
+import { participanteIdPorAlvo, buscarValorPericiaAlvo } from "../combate/turnos-travas.js?v=20270101-p2k11";
 
 
 // ---------------------------------------------------------------------

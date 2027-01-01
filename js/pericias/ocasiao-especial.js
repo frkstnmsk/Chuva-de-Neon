@@ -1,12 +1,12 @@
 // CHUVA DE NEON — ocasiao-especial (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k10";
-import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k10";
-import { periciaUsoComoArray, ehFerramentaCriacaoGeral, PERICIAS_FERRAMENTA_CRIACAO } from "../dados/dados-manual.js?v=20270101-p2k10";
-import { itemPodeUsarEmCasa } from "../inventario/regras-inventario.js?v=20270101-p2k10";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k10";
-import { alternarModificadorOcasional, escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k10";
-import { rolarERegistrar, modificadorDePericiaComPenalidade } from "./rolagem-testes.js?v=20270101-p2k10";
-import { htmlCheckboxConcentrado, deltaConcentrado } from "./concentracao.js?v=20270101-p2k10";
+import { estado } from "../base/estado.js?v=20270101-p2k11";
+import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
+import { periciaUsoComoArray, ehFerramentaCriacaoGeral, PERICIAS_FERRAMENTA_CRIACAO } from "../dados/dados-manual.js?v=20270101-p2k11";
+import { itemPodeUsarEmCasa } from "../inventario/regras-inventario.js?v=20270101-p2k11";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
+import { alternarModificadorOcasional, escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k11";
+import { rolarERegistrar, modificadorDePericiaComPenalidade } from "./rolagem-testes.js?v=20270101-p2k11";
+import { htmlCheckboxConcentrado, deltaConcentrado } from "./concentracao.js?v=20270101-p2k11";
 
 
 // ---------------------------------------------------------------------
