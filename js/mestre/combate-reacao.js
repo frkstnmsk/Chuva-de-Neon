@@ -1,16 +1,16 @@
 // CHUVA DE NEON — combate-reacao (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20270101-armas1";
+import { db } from "../base/firebase-config.js?v=20270101-aparar1";
 import { ref, set, get, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-armas1";
-import { dificuldadeDesmaio, DIFICULDADE_BASE_DESMAIO } from "../base/regras-rolagem.js?v=20270101-armas1";
-import { chanceFeridaPorDano } from "../saude/regras-ferimentos.js?v=20270101-armas1";
-import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20270101-armas1";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-armas1";
-import { PERICIAS_ARMA_BRANCA, ehDanoPerfurante, ehDanoCortante, ehDanoContundente, sortearLocalDetalhado } from "../dados/dados-manual.js?v=20270101-armas1";
-import { criarFerida } from "../saude/regras-saude.js?v=20270101-armas1";
-import { aplicarDano } from "./dano-cura.js?v=20270101-armas1";
-import { testarSangramento, testarSangramentoProfundo, registrarFeridasDeSangramento } from "./sangramento-status.js?v=20270101-armas1";
-import { usarEsquivaBloqueio, definirContraAtaquePendente } from "./combate-turnos.js?v=20270101-armas1";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-aparar1";
+import { dificuldadeDesmaio, DIFICULDADE_BASE_DESMAIO } from "../base/regras-rolagem.js?v=20270101-aparar1";
+import { chanceFeridaPorDano } from "../saude/regras-ferimentos.js?v=20270101-aparar1";
+import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20270101-aparar1";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-aparar1";
+import { PERICIAS_ARMA_BRANCA, ehDanoPerfurante, ehDanoCortante, ehDanoContundente, sortearLocalDetalhado } from "../dados/dados-manual.js?v=20270101-aparar1";
+import { criarFerida } from "../saude/regras-saude.js?v=20270101-aparar1";
+import { aplicarDano } from "./dano-cura.js?v=20270101-aparar1";
+import { testarSangramento, testarSangramentoProfundo, registrarFeridasDeSangramento } from "./sangramento-status.js?v=20270101-aparar1";
+import { usarEsquivaBloqueio, definirContraAtaquePendente } from "./combate-turnos.js?v=20270101-aparar1";
 
 
 // ---------------------------------------------------------------------

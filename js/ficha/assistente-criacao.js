@@ -1,16 +1,16 @@
 // CHUVA DE NEON — assistente-criacao (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-armas1";
+import { db } from "../base/firebase-config.js?v=20270101-aparar1";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-armas1";
-import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-armas1";
-import { calcularDerivados } from "./regras-modificadores.js?v=20270101-armas1";
-import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-armas1";
-import { funcaoDe, calcularPontosAtributoTotais, aplicarAtributosFixosFuncao, aplicarItemPericiaInicialFuncao, opcoesPericiaFuncao, pontosFuncaoDe, LIMITES_CRIACAO, pontosBonusPorDesvantagens, MAX_DESVANTAGENS, listaFuncoes } from "./criacao.js?v=20270101-armas1";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-armas1";
-import { caminhoBase, pausarSync, retornarSync } from "./sincronizacao.js?v=20270101-armas1";
-import { modificadoresAtuais, renderizarTudo, escapeHtml } from "./tela-geral.js?v=20270101-armas1";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-armas1";
-import { renderizarVinculosConcentracao, pontosConcentracaoPendentes } from "../pericias/concentracao.js?v=20270101-armas1";
+import { estado } from "../base/estado.js?v=20270101-aparar1";
+import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-aparar1";
+import { calcularDerivados } from "./regras-modificadores.js?v=20270101-aparar1";
+import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-aparar1";
+import { funcaoDe, calcularPontosAtributoTotais, aplicarAtributosFixosFuncao, aplicarItemPericiaInicialFuncao, opcoesPericiaFuncao, pontosFuncaoDe, LIMITES_CRIACAO, pontosBonusPorDesvantagens, MAX_DESVANTAGENS, listaFuncoes } from "./criacao.js?v=20270101-aparar1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-aparar1";
+import { caminhoBase, pausarSync, retornarSync } from "./sincronizacao.js?v=20270101-aparar1";
+import { modificadoresAtuais, renderizarTudo, escapeHtml } from "./tela-geral.js?v=20270101-aparar1";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-aparar1";
+import { renderizarVinculosConcentracao, pontosConcentracaoPendentes } from "../pericias/concentracao.js?v=20270101-aparar1";
 
 
 // montarGerenciadorCombate foi movida pra abas/combate.js no Passo

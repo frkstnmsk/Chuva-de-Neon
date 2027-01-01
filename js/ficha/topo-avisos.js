@@ -1,9 +1,9 @@
 // CHUVA DE NEON — topo-avisos (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-armas1";
-import { montarPainelAcoesPendentes } from "../mestre/acoes-pendentes.js?v=20270101-armas1";
-import { todosOsSaldos } from "../dados/dados-manual.js?v=20270101-armas1";
-import { custoSemanalTotal } from "../mestre/mestre-config.js?v=20270101-armas1";
-import { el } from "../base/elementos-tela.js?v=20270101-armas1";
+import { estado } from "../base/estado.js?v=20270101-aparar1";
+import { montarPainelAcoesPendentes } from "../mestre/acoes-pendentes.js?v=20270101-aparar1";
+import { todosOsSaldos } from "../dados/dados-manual.js?v=20270101-aparar1";
+import { custoSemanalTotal } from "../mestre/mestre-config.js?v=20270101-aparar1";
+import { el } from "../base/elementos-tela.js?v=20270101-aparar1";
 
 
 // montarPainelIniciativaJogador foi movida pra abas/combate.js no

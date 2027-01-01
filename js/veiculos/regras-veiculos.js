@@ -1,5 +1,5 @@
 // CHUVA DE NEON — regras-veiculos (recortado do antigo regras.js)
-import { ATRIBUTOS_VEICULO, nivelVeiculo, precoNivelVeiculo } from "../dados/dados-manual.js?v=20270101-armas1";
+import { ATRIBUTOS_VEICULO, nivelVeiculo, precoNivelVeiculo } from "../dados/dados-manual.js?v=20270101-aparar1";
 
 // =====================================================================
 // VEÍCULOS (manual pg. 36-43) — Fase 1 do plano (ver plano-veiculos.txt):

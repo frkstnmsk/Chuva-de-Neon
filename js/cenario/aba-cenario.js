@@ -1,14 +1,14 @@
 // CHUVA DE NEON — aba-cenario (recortado do antigo abas/cenario.js)
-import { estado } from "../base/estado.js?v=20270101-armas1";
-import { el } from "../base/elementos-tela.js?v=20270101-armas1";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-armas1";
-import { arrombarVeiculoCenario } from "../inventario/usar-item.js?v=20270101-armas1";
-import { abrirModalMecanicoVeiculoTerceiro, abrirModalManobraVeiculo } from "../veiculos/veiculo-mecanico-manobras.js?v=20270101-armas1";
-import { pegarItemCenario, pegarDinheiroCenario, testarDirigirVeiculosPerseguicao, tentarRotaFugaPerseguicao } from "../veiculos/veiculo-cenario.js?v=20270101-armas1";
-import { rotuloTag, rotuloTipoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20270101-armas1";
-import { ouvirCenarios } from "../mestre/banco-cenarios.js?v=20270101-armas1";
-import { ouvirPerseguicaoAtiva } from "../mestre/banco-perseguicao.js?v=20270101-armas1";
-import { montarGerenciadorCenario } from "./gerenciador-cenario.js?v=20270101-armas1";
+import { estado } from "../base/estado.js?v=20270101-aparar1";
+import { el } from "../base/elementos-tela.js?v=20270101-aparar1";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-aparar1";
+import { arrombarVeiculoCenario } from "../inventario/usar-item.js?v=20270101-aparar1";
+import { abrirModalMecanicoVeiculoTerceiro, abrirModalManobraVeiculo } from "../veiculos/veiculo-mecanico-manobras.js?v=20270101-aparar1";
+import { pegarItemCenario, pegarDinheiroCenario, testarDirigirVeiculosPerseguicao, tentarRotaFugaPerseguicao } from "../veiculos/veiculo-cenario.js?v=20270101-aparar1";
+import { rotuloTag, rotuloTipoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20270101-aparar1";
+import { ouvirCenarios } from "../mestre/banco-cenarios.js?v=20270101-aparar1";
+import { ouvirPerseguicaoAtiva } from "../mestre/banco-perseguicao.js?v=20270101-aparar1";
+import { montarGerenciadorCenario } from "./gerenciador-cenario.js?v=20270101-aparar1";
 
 // abas/cenario.js
 // ---------------------------------------------------------------------

@@ -1,8 +1,8 @@
 // CHUVA DE NEON — pedidos-mestre (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20270101-armas1";
+import { db } from "../base/firebase-config.js?v=20270101-aparar1";
 import { ref, set, get, update, push, remove, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-armas1";
-import { ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, arredondarMoeda } from "../dados/dados-manual.js?v=20270101-armas1";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-aparar1";
+import { ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, arredondarMoeda } from "../dados/dados-manual.js?v=20270101-aparar1";
 
 
 // ---------------------------------------------------------------------

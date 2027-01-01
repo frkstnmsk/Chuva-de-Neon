@@ -1,12 +1,12 @@
 // CHUVA DE NEON — vínculos nativos da perícia Concentração.
-import { db } from "../base/firebase-config.js?v=20270101-armas1";
+import { db } from "../base/firebase-config.js?v=20270101-aparar1";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-armas1";
-import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-armas1";
-import { toast } from "../base/elementos-tela.js?v=20270101-armas1";
-import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-armas1";
-import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-armas1";
-import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-armas1";
+import { estado } from "../base/estado.js?v=20270101-aparar1";
+import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-aparar1";
+import { toast } from "../base/elementos-tela.js?v=20270101-aparar1";
+import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-aparar1";
+import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-aparar1";
+import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-aparar1";
 
 const NOME = "Concentração";
 const comoLista = valor => Array.isArray(valor) ? valor : (valor && typeof valor === "object" ? Object.keys(valor).sort((a, b) => Number(a) - Number(b)).map(k => valor[k]) : []);

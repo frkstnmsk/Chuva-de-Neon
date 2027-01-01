@@ -40,7 +40,7 @@
 // categoria escolhida ali na hora (ver `autopreencherItemDoBanco`).
 // =====================================================================
 
-import { db } from "../base/firebase-config.js?v=20270101-armas1";
+import { db } from "../base/firebase-config.js?v=20270101-aparar1";
 import { ref, set, get, update, remove, push, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
 
 // ---------------------------------------------------------------------

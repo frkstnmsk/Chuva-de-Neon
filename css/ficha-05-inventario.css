@@ -114,11 +114,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
-/* Descrição/detalhes do item: fica escondida por padrão e só aparece
-   ao passar o mouse em cima do item (ou focar nele via teclado), pra
-   não ocupar espaço permanente no card — especialmente importante no
-   celular, onde cada linha extra custa caro. */
-.entity-list .entity-sub {
+/* Descrições (golpes, armas em combate, vantagens etc.) ficam sempre
+   visíveis. Só o Inventário e as Lojas mantêm o texto recolhido até o
+   hover/clique. :where() não soma especificidade, então as regras de
+   hover, clique e touch abaixo continuam vencendo. */
+:where(#inventario-listas, #lojas-lista, .loja-catalogo-lista) .entity-sub {
     max-height: 0;
     opacity: 0;
     overflow: hidden;
@@ -531,10 +531,3 @@ select.select-guardar-dentro {
 }
 
 
-/* Perícias: o nível é informação essencial e deve ficar visível
-   permanentemente, sem depender de hover/foco como os detalhes de itens. */
-#lista-pericias.entity-list .entity-sub {
-    max-height: none;
-    opacity: 1;
-    overflow: visible;
-}

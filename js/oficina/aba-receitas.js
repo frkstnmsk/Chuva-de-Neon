@@ -1,13 +1,13 @@
 // CHUVA DE NEON — aba-receitas (recortado do antigo abas/receitas.js)
-import { estado } from "../base/estado.js?v=20270101-armas1";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-armas1";
-import { escapeHtml, modificadoresAtuais, penalidadeTestesAtual, penalidadeEnergiaParaPericia } from "../ficha/tela-geral.js?v=20270101-armas1";
-import { limiteRolagemCriacaoParaPericia } from "../pericias/ocasiao-especial.js?v=20270101-armas1";
-import { receitaLivreDoSlot, receitasModuloDetonacaoDisponiveis, concederReceitaConhecida, removerReceitaConhecida, receitasExtrasDaPericia } from "../ficha/permissoes-receitas.js?v=20270101-armas1";
-import { calcularTotalPericia } from "../saude/regras-estado.js?v=20270101-armas1";
-import { PERICIAS_CRIACAO_ITEM } from "../dados/dados-manual.js?v=20270101-armas1";
-import { formatarIngredientes, abrirModalEscolherMateriais } from "./criacao-receita.js?v=20270101-armas1";
-import { abrirModalCriarReceita } from "./janela-criar-receita.js?v=20270101-armas1";
+import { estado } from "../base/estado.js?v=20270101-aparar1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-aparar1";
+import { escapeHtml, modificadoresAtuais, penalidadeTestesAtual, penalidadeEnergiaParaPericia } from "../ficha/tela-geral.js?v=20270101-aparar1";
+import { limiteRolagemCriacaoParaPericia } from "../pericias/ocasiao-especial.js?v=20270101-aparar1";
+import { receitaLivreDoSlot, receitasModuloDetonacaoDisponiveis, concederReceitaConhecida, removerReceitaConhecida, receitasExtrasDaPericia } from "../ficha/permissoes-receitas.js?v=20270101-aparar1";
+import { calcularTotalPericia } from "../saude/regras-estado.js?v=20270101-aparar1";
+import { PERICIAS_CRIACAO_ITEM } from "../dados/dados-manual.js?v=20270101-aparar1";
+import { formatarIngredientes, abrirModalEscolherMateriais } from "./criacao-receita.js?v=20270101-aparar1";
+import { abrirModalCriarReceita } from "./janela-criar-receita.js?v=20270101-aparar1";
 
 
 export function renderizarReceitas() {
