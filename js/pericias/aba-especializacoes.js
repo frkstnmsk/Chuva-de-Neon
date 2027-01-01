@@ -7,15 +7,15 @@
 // docs/estado-compartilhado.md e plano-modularizacao-ficha-js.txt).
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20270101-p2k7";
-import { el } from "../base/elementos-tela.js?v=20270101-p2k7";
-import { renderizarListaSimples, escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k7";
-import { resumoModificadores } from "../saude/drogas-medicamentos.js?v=20270101-p2k7";
-import { CATALOGO_DROGAS } from "../dados/dados-manual.js?v=20270101-p2k7";
-import { ATRIBUTOS_PRIMARIOS } from "../ficha/regras-atributos.js?v=20270101-p2k7";
-import { podeAdicionarCaracteristica } from "../ficha/permissoes-receitas.js?v=20270101-p2k7";
-import { categoriaEspecializacao, resumoSlotsEspecializacaoAtributo, especializacoesDePericiaPendentes } from "../ficha/levelup.js?v=20270101-p2k7";
-import { vinculosConcentracao } from "./concentracao.js?v=20270101-p2k7";
+import { estado } from "../base/estado.js?v=20270101-p2k8";
+import { el } from "../base/elementos-tela.js?v=20270101-p2k8";
+import { renderizarListaSimples, escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k8";
+import { resumoModificadores } from "../saude/drogas-medicamentos.js?v=20270101-p2k8";
+import { CATALOGO_DROGAS } from "../dados/dados-manual.js?v=20270101-p2k8";
+import { ATRIBUTOS_PRIMARIOS } from "../ficha/regras-atributos.js?v=20270101-p2k8";
+import { podeAdicionarCaracteristica } from "../ficha/permissoes-receitas.js?v=20270101-p2k8";
+import { categoriaEspecializacao, resumoSlotsEspecializacaoAtributo, especializacoesDePericiaPendentes } from "../ficha/levelup.js?v=20270101-p2k8";
+import { vinculosConcentracao } from "./concentracao.js?v=20270101-p2k8";
 
 export function renderizarEspecializacoes() {
     const resumo = document.getElementById("resumo-slots-especializacao-atributo");

@@ -1,11 +1,11 @@
 // CHUVA DE NEON — campos-por-tag (recortado do antigo abas/inventario.js)
-import { el } from "../base/elementos-tela.js?v=20270101-p2k7";
-import { montarListaCompartimentos, popularSelectSubtipoPorte } from "./janela-base.js?v=20270101-p2k7";
-import { atualizarBlocoSubtipoImplante, recalcularQuimicoAutoPreenchido, renderizarLinhasMateriaisQuimico } from "./janela-quimico-implante.js?v=20270101-p2k7";
-import { atualizarCampoInstalarVeiculo, atualizarCampoJaEquipar, atualizarCampoQualidadeMaterial, atualizarPesoTotalModal, atualizarVisibilidadeArmaFogo, atualizarVisibilidadeCalibre, atualizarVisibilidadeClasseProtecao, atualizarVolumeTotalProjetilModal, montarReducaoDanoChecklist, atualizarCamposImproviso } from "./janela-item-campos.js?v=20270101-p2k7";
-import { montarListaEfeitosMedicos, montarModificacoesArma } from "./janela-modificadores.js?v=20270101-p2k7";
-import { ehContainer } from "./regras-inventario.js?v=20270101-p2k7";
-import { ehArma, ehArmaDeFogo, ehArmaOuExplosivo, ehExplosivo, ehProjetil, ehProdutoQuimico, ehTagMultiPericia, ehTagQuePodeSerSaldo, periciaUsoComoArray, periciasVinculaveisPorTag, ehFerramentaCriacaoGeral, TIPOS_DANO, calibreSugereDilacera, tagExigeCapacidadeCarregador, tagExigeLocalProtegido, tagExigePericiaUso, tagExigeQuantidadeProjetil, tagPermiteLimiteRolagemPorNivel, tagPodeReduzirDano, tagTemNivel, tagTemPericiaUso, tagTemQuantidadeGeral, EXPLOSIVOS_PADRAO, MODULOS_DETONACAO, MATERIAIS_CRIACAO, SUBTIPOS_IMPLANTE } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { el } from "../base/elementos-tela.js?v=20270101-p2k8";
+import { montarListaCompartimentos, popularSelectSubtipoPorte } from "./janela-base.js?v=20270101-p2k8";
+import { atualizarBlocoSubtipoImplante, recalcularQuimicoAutoPreenchido, renderizarLinhasMateriaisQuimico } from "./janela-quimico-implante.js?v=20270101-p2k8";
+import { atualizarCampoInstalarVeiculo, atualizarCampoJaEquipar, atualizarCampoQualidadeMaterial, atualizarPesoTotalModal, atualizarVisibilidadeArmaFogo, atualizarVisibilidadeCalibre, atualizarVisibilidadeClasseProtecao, atualizarVolumeTotalProjetilModal, montarReducaoDanoChecklist, atualizarCamposImproviso } from "./janela-item-campos.js?v=20270101-p2k8";
+import { montarListaEfeitosMedicos, montarModificacoesArma } from "./janela-modificadores.js?v=20270101-p2k8";
+import { ehContainer } from "./regras-inventario.js?v=20270101-p2k8";
+import { ehArma, ehArmaDeFogo, ehArmaOuExplosivo, ehExplosivo, ehProjetil, ehProdutoQuimico, ehTagMultiPericia, ehTagQuePodeSerSaldo, periciaUsoComoArray, periciasVinculaveisPorTag, ehFerramentaCriacaoGeral, TIPOS_DANO, calibreSugereDilacera, tagExigeCapacidadeCarregador, tagExigeLocalProtegido, tagExigePericiaUso, tagExigeQuantidadeProjetil, tagPermiteLimiteRolagemPorNivel, tagPodeReduzirDano, tagTemNivel, tagTemPericiaUso, tagTemQuantidadeGeral, EXPLOSIVOS_PADRAO, MODULOS_DETONACAO, MATERIAIS_CRIACAO, SUBTIPOS_IMPLANTE } from "../dados/dados-manual.js?v=20270101-p2k8";
 
 
 export function atualizarCamposPorTag(tagKey, nivelTag, armaConfig, periciaUsoAtual, classeProtecaoAtual, calibreAtual, reducoesDanoAtuais, carregadorConfigAtual, projetilConfigAtual, localProtegidoAtual, materialConfigAtual, ehSaldoAtual, saldoValorAtual, quantidadeAtual, recipienteConfigAtual, maosNecessariasAtual, saldoNotasAtual, saldoMoedasAtual, quimicoConfigAtual, limitarRolagemAtual, implanteConfigAtual, efeitosMedicosAtual) {

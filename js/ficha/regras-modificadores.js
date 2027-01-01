@@ -1,6 +1,6 @@
 // CHUVA DE NEON — regras-modificadores (recortado do antigo regras.js)
-import { ehArma, ehAcessorioArma, slotsTomada, efeitoChip } from "../dados/dados-manual.js?v=20270101-p2k7";
-import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-p2k7";
+import { ehArma, ehAcessorioArma, slotsTomada, efeitoChip } from "../dados/dados-manual.js?v=20270101-p2k8";
+import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-p2k8";
 
 
 // Nomes das listas da ficha que carregam entidades com `modificadores`

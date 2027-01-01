@@ -1,19 +1,19 @@
 // CHUVA DE NEON — rolagem-testes (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k7";
-import { abrirModalCriarReceita } from "../oficina/janela-criar-receita.js?v=20270101-p2k7";
-import { somaModificadoresPara, ALVO_TESTES_POR_CATEGORIA, calcularDerivados, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k7";
-import { calcularTotalPericia } from "../saude/regras-estado.js?v=20270101-p2k7";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k7";
-import { buscarPericiaPorNome, bonusEsquivaBoxe } from "../dados/dados-manual.js?v=20270101-p2k7";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k7";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k7";
-import { adicionarEsquivaExtra } from "../mestre/combate-turnos.js?v=20270101-p2k7";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k7";
-import { concederReceitaConhecida } from "../ficha/permissoes-receitas.js?v=20270101-p2k7";
-import { escapeHtml, penalidadeTestesAtual, penalidadeEnergiaPara, penalidadeEnergiaParaPericia } from "../ficha/tela-geral.js?v=20270101-p2k7";
-import { abrirModalDeltaOcasionais, rolarComPossibilidadeDeOcasionais } from "./ocasiao-especial.js?v=20270101-p2k7";
-import { checarConsumoDeAcao } from "../combate/turnos-travas.js?v=20270101-p2k7";
-import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k7";
+import { estado } from "../base/estado.js?v=20270101-p2k8";
+import { abrirModalCriarReceita } from "../oficina/janela-criar-receita.js?v=20270101-p2k8";
+import { somaModificadoresPara, ALVO_TESTES_POR_CATEGORIA, calcularDerivados, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k8";
+import { calcularTotalPericia } from "../saude/regras-estado.js?v=20270101-p2k8";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k8";
+import { buscarPericiaPorNome, bonusEsquivaBoxe } from "../dados/dados-manual.js?v=20270101-p2k8";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k8";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k8";
+import { adicionarEsquivaExtra } from "../mestre/combate-turnos.js?v=20270101-p2k8";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k8";
+import { concederReceitaConhecida } from "../ficha/permissoes-receitas.js?v=20270101-p2k8";
+import { escapeHtml, penalidadeTestesAtual, penalidadeEnergiaPara, penalidadeEnergiaParaPericia } from "../ficha/tela-geral.js?v=20270101-p2k8";
+import { abrirModalDeltaOcasionais, rolarComPossibilidadeDeOcasionais } from "./ocasiao-especial.js?v=20270101-p2k8";
+import { checarConsumoDeAcao } from "../combate/turnos-travas.js?v=20270101-p2k8";
+import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k8";
 
 
 // ---------------------------------------------------------------------

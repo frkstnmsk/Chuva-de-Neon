@@ -45,22 +45,22 @@
 // desenhar a lista, sem chamada de rede a cada render.
 // ---------------------------------------------------------------------
 
-import { db } from "../base/firebase-config.js?v=20270101-p2k7";
+import { db } from "../base/firebase-config.js?v=20270101-p2k8";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k7";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k7";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k7";
-import { abrirModalNovo } from "./janela-base.js?v=20270101-p2k7";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k7";
-import { gerarIdLocal } from "./janela-salvar.js?v=20270101-p2k7";
+import { estado } from "../base/estado.js?v=20270101-p2k8";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k8";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k8";
+import { abrirModalNovo } from "./janela-base.js?v=20270101-p2k8";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k8";
+import { gerarIdLocal } from "./janela-salvar.js?v=20270101-p2k8";
 import {
     ouvirLojas, criarLoja, editarLoja, excluirLoja,
     adicionarItemNaLoja, editarItemDaLoja, removerItemDaLoja,
     itemEsgotado, calcularTotal, validarCompra, efetivarCompra
-} from "./dados-lojas.js?v=20270101-p2k7";
-import { buscarItensGlobaisPorNome, buscarItemBancoPorId, autopreencherItemDoBanco } from "../dados/itens-globais.js?v=20270101-p2k7";
-import { rotuloTag, todosOsSaldos, tagTemQuantidadeGeral } from "../dados/dados-manual.js?v=20270101-p2k7";
-import { simularEncaixeCompra, decidirDestinoDoItemComprado, DENTRO_DA_CAIXA } from "./regras-inventario.js?v=20270101-p2k7";
+} from "./dados-lojas.js?v=20270101-p2k8";
+import { buscarItensGlobaisPorNome, buscarItemBancoPorId, autopreencherItemDoBanco } from "../dados/itens-globais.js?v=20270101-p2k8";
+import { rotuloTag, todosOsSaldos, tagTemQuantidadeGeral } from "../dados/dados-manual.js?v=20270101-p2k8";
+import { simularEncaixeCompra, decidirDestinoDoItemComprado, DENTRO_DA_CAIXA } from "./regras-inventario.js?v=20270101-p2k8";
 
 // ---------------------------------------------------------------------
 // Listener — chamado uma vez no setup() do ficha.js, igual

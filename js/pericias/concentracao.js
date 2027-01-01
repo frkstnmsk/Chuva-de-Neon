@@ -1,11 +1,11 @@
 // CHUVA DE NEON — vínculos nativos da perícia Concentração.
-import { db } from "../base/firebase-config.js?v=20270101-p2k7";
+import { db } from "../base/firebase-config.js?v=20270101-p2k8";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k7";
-import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k7";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k7";
-import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-p2k7";
-import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k7";
+import { estado } from "../base/estado.js?v=20270101-p2k8";
+import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k8";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k8";
+import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-p2k8";
+import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k8";
 
 const NOME = "Concentração";
 const escapeHtml = valor => String(valor ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -67,6 +67,9 @@ export function abrirEditorVinculoConcentracao(ponto = null, existente = null, c
 
     const modal = document.createElement("div");
     modal.className = "panel combate-painel-jogador";
+    // O Level Up usa .modal-overlay (z-index 9999). Este editor é aberto
+    // por cima dele e precisa ficar acima da camada de bloqueio.
+    modal.style.zIndex = "10001";
     modal.id = "modal-vinculo-concentracao";
     const nivelEspecial = pontoEscolhido >= 3;
     const opcoes = opcoesPericia();

@@ -1,11 +1,11 @@
 // CHUVA DE NEON — permissoes-receitas (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k7";
+import { db } from "../base/firebase-config.js?v=20270101-p2k8";
 import { ref, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k7";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k7";
-import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k7";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k7";
-import { especializacoesDePericiaPendentes, resumoSlotsEspecializacaoAtributo } from "./levelup.js?v=20270101-p2k7";
+import { estado } from "../base/estado.js?v=20270101-p2k8";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k8";
+import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k8";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k8";
+import { especializacoesDePericiaPendentes, resumoSlotsEspecializacaoAtributo } from "./levelup.js?v=20270101-p2k8";
 
 
 // =====================================================================

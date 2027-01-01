@@ -1,12 +1,12 @@
 // CHUVA DE NEON — saude-silhueta (recortado do antigo abas/saude.js)
-import { estado } from "../base/estado.js?v=20270101-p2k7";
-import { el } from "../base/elementos-tela.js?v=20270101-p2k7";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k7";
-import { acoesDeTratamentoParaFerida, tituloTipoFerida, tituloEstadoFerida } from "./feridas-tratamento.js?v=20270101-p2k7";
-import { TRATAMENTOS_FERIDA } from "./regras-ferimentos.js?v=20270101-p2k7";
-import { ZONAS_SILHUETA, labelLocalFerida } from "../dados/dados-manual.js?v=20270101-p2k7";
-import { agruparFeridasPorLocal } from "./regras-saude.js?v=20270101-p2k7";
-import { abrirModalTratarFerida } from "./saude-tratamento.js?v=20270101-p2k7";
+import { estado } from "../base/estado.js?v=20270101-p2k8";
+import { el } from "../base/elementos-tela.js?v=20270101-p2k8";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k8";
+import { acoesDeTratamentoParaFerida, tituloTipoFerida, tituloEstadoFerida } from "./feridas-tratamento.js?v=20270101-p2k8";
+import { TRATAMENTOS_FERIDA } from "./regras-ferimentos.js?v=20270101-p2k8";
+import { ZONAS_SILHUETA, labelLocalFerida } from "../dados/dados-manual.js?v=20270101-p2k8";
+import { agruparFeridasPorLocal } from "./regras-saude.js?v=20270101-p2k8";
+import { abrirModalTratarFerida } from "./saude-tratamento.js?v=20270101-p2k8";
 
 
 // Silhueta visual (plano-silhueta-saude.txt, Fases 2-4): o SVG em

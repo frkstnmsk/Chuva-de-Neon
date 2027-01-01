@@ -1,17 +1,17 @@
 // CHUVA DE NEON — selecao-alvos (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k7";
-import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20270101-p2k7";
-import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k7";
-import { TIPOS_DANO, ehArma, ehArmaDeFogo, LOCAIS_MIRA, difModLocalMira } from "../dados/dados-manual.js?v=20270101-p2k7";
-import { listaArmasInventario } from "../inventario/regras-inventario.js?v=20270101-p2k7";
-import { marcarDispararAvancarUsado } from "../mestre/combate-turnos.js?v=20270101-p2k7";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
-import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k7";
-import { htmlCheckboxesOcasionais, lerDeltaOcasionais, htmlCheckboxesOcasionaisDificuldade, lerDeltaOcasionaisDificuldade, ocasionaisDificuldadeAcertarDoGolpe, anexarDificuldadeNoCampoExtra, anexarOcasionaisNoCampoExtra } from "../pericias/ocasiao-especial.js?v=20270101-p2k7";
-import { reducaoAcertarDaManobra } from "./manobras-corpo-a-corpo.js?v=20270101-p2k7";
-import { resolverArremessar } from "./manobras-distancia.js?v=20270101-p2k7";
-import { pidDaFichaAberta } from "./turnos-travas.js?v=20270101-p2k7";
-import { htmlCheckboxConcentrado, deltaConcentrado } from "../pericias/concentracao.js?v=20270101-p2k7";
+import { estado } from "../base/estado.js?v=20270101-p2k8";
+import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20270101-p2k8";
+import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k8";
+import { TIPOS_DANO, ehArma, ehArmaDeFogo, LOCAIS_MIRA, difModLocalMira } from "../dados/dados-manual.js?v=20270101-p2k8";
+import { listaArmasInventario } from "../inventario/regras-inventario.js?v=20270101-p2k8";
+import { marcarDispararAvancarUsado } from "../mestre/combate-turnos.js?v=20270101-p2k8";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k8";
+import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k8";
+import { htmlCheckboxesOcasionais, lerDeltaOcasionais, htmlCheckboxesOcasionaisDificuldade, lerDeltaOcasionaisDificuldade, ocasionaisDificuldadeAcertarDoGolpe, anexarDificuldadeNoCampoExtra, anexarOcasionaisNoCampoExtra } from "../pericias/ocasiao-especial.js?v=20270101-p2k8";
+import { reducaoAcertarDaManobra } from "./manobras-corpo-a-corpo.js?v=20270101-p2k8";
+import { resolverArremessar } from "./manobras-distancia.js?v=20270101-p2k8";
+import { pidDaFichaAberta } from "./turnos-travas.js?v=20270101-p2k8";
+import { htmlCheckboxConcentrado, deltaConcentrado } from "../pericias/concentracao.js?v=20270101-p2k8";
 
 
 // Contexto da ação que está esperando o jogador escolher um alvo no

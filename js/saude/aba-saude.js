@@ -1,19 +1,19 @@
 // CHUVA DE NEON — aba-saude (recortado do antigo abas/saude.js)
-import { estado } from "../base/estado.js?v=20270101-p2k7";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k7";
-import { acoesDeTratamentoParaFerida, tituloTipoFerida, tituloLocalFerida, tituloEstadoFerida, excluirFeridaGodmode, aplicarTickSangramentoManual } from "./feridas-tratamento.js?v=20270101-p2k7";
-import { avaliarAvisoCustoVida } from "../ficha/topo-avisos.js?v=20270101-p2k7";
-import { TRATAMENTOS_FERIDA } from "./regras-ferimentos.js?v=20270101-p2k7";
-import { todosOsSaldos } from "../dados/dados-manual.js?v=20270101-p2k7";
-import { ouvirFeridas } from "./regras-saude.js?v=20270101-p2k7";
-import { reverterComaGodmode, acordarDesmaioGodmode } from "../mestre/pedidos-mestre.js?v=20270101-p2k7";
-import { pagarCustoSemanal } from "../mestre/passar-dia.js?v=20270101-p2k7";
-import { curarInfeccaoPersistente } from "../mestre/combate-condicoes.js?v=20270101-p2k7";
-import { ouvirAvisoCustoVida } from "../ficha/calendario.js?v=20270101-p2k7";
-import { renderizarRecuperacaoPV, atualizarStatusTopoCarrossel } from "../ficha/aba-atributos.js?v=20270101-p2k7";
-import { configurarSilhuetaSaude, renderizarSilhuetaSaude } from "./saude-silhueta.js?v=20270101-p2k7";
-import { abrirModalTratarFerida, abrirModalTestarInfeccaoFerida } from "./saude-tratamento.js?v=20270101-p2k7";
+import { estado } from "../base/estado.js?v=20270101-p2k8";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k8";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k8";
+import { acoesDeTratamentoParaFerida, tituloTipoFerida, tituloLocalFerida, tituloEstadoFerida, excluirFeridaGodmode, aplicarTickSangramentoManual } from "./feridas-tratamento.js?v=20270101-p2k8";
+import { avaliarAvisoCustoVida } from "../ficha/topo-avisos.js?v=20270101-p2k8";
+import { TRATAMENTOS_FERIDA } from "./regras-ferimentos.js?v=20270101-p2k8";
+import { todosOsSaldos } from "../dados/dados-manual.js?v=20270101-p2k8";
+import { ouvirFeridas } from "./regras-saude.js?v=20270101-p2k8";
+import { reverterComaGodmode, acordarDesmaioGodmode } from "../mestre/pedidos-mestre.js?v=20270101-p2k8";
+import { pagarCustoSemanal } from "../mestre/passar-dia.js?v=20270101-p2k8";
+import { curarInfeccaoPersistente } from "../mestre/combate-condicoes.js?v=20270101-p2k8";
+import { ouvirAvisoCustoVida } from "../ficha/calendario.js?v=20270101-p2k8";
+import { renderizarRecuperacaoPV, atualizarStatusTopoCarrossel } from "../ficha/aba-atributos.js?v=20270101-p2k8";
+import { configurarSilhuetaSaude, renderizarSilhuetaSaude } from "./saude-silhueta.js?v=20270101-p2k8";
+import { abrirModalTratarFerida, abrirModalTestarInfeccaoFerida } from "./saude-tratamento.js?v=20270101-p2k8";
 
 // abas/saude.js
 // ---------------------------------------------------------------------

@@ -1,21 +1,21 @@
 // CHUVA DE NEON — manobras-distancia (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k7";
+import { db } from "../base/firebase-config.js?v=20270101-p2k8";
 import { ref, get } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k7";
-import { estado } from "../base/estado.js?v=20270101-p2k7";
-import { atributoPrimarioEfetivo, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k7";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k7";
-import { calcularDificuldadeDefesaJogador, calcularDanoTotalArma } from "./regras-ataque.js?v=20270101-p2k7";
-import { carregarAlvo } from "./alvo.js?v=20270101-p2k7";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k7";
-import { aplicarDano } from "../mestre/dano-cura.js?v=20270101-p2k7";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k7";
-import { definirDerrubado, soltarImobilizado, definirAlcanceLimitado, soltarAlcanceLimitado } from "../mestre/combate-condicoes.js?v=20270101-p2k7";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k7";
-import { modificadoresAtuais, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k7";
-import { abrirModalDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k7";
-import { ajusteDificuldadeManobra } from "./manobras-corpo-a-corpo.js?v=20270101-p2k7";
-import { calcularMelhorModCorpoACorpoParticipante, combateComIniciativaAtivo, pidDaFichaAberta, checarConsumoDeAcao } from "./turnos-travas.js?v=20270101-p2k7";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k8";
+import { estado } from "../base/estado.js?v=20270101-p2k8";
+import { atributoPrimarioEfetivo, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k8";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k8";
+import { calcularDificuldadeDefesaJogador, calcularDanoTotalArma } from "./regras-ataque.js?v=20270101-p2k8";
+import { carregarAlvo } from "./alvo.js?v=20270101-p2k8";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k8";
+import { aplicarDano } from "../mestre/dano-cura.js?v=20270101-p2k8";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k8";
+import { definirDerrubado, soltarImobilizado, definirAlcanceLimitado, soltarAlcanceLimitado } from "../mestre/combate-condicoes.js?v=20270101-p2k8";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k8";
+import { modificadoresAtuais, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k8";
+import { abrirModalDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k8";
+import { ajusteDificuldadeManobra } from "./manobras-corpo-a-corpo.js?v=20270101-p2k8";
+import { calcularMelhorModCorpoACorpoParticipante, combateComIniciativaAtivo, pidDaFichaAberta, checarConsumoDeAcao } from "./turnos-travas.js?v=20270101-p2k8";
 
 
 // Destreza, dif igual ao valor do agente CQC no teste de [Imobilizar]").
