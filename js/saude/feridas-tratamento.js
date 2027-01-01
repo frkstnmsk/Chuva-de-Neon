@@ -1,21 +1,21 @@
 // CHUVA DE NEON — feridas-tratamento (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k8";
+import { db } from "../base/firebase-config.js?v=20270101-p2k9";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k8";
-import { estado } from "../base/estado.js?v=20270101-p2k8";
-import { abrirModalTratarFerida } from "./saude-tratamento.js?v=20270101-p2k8";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k8";
-import { TRATAMENTOS_FERIDA, feridaAceitaSutura, TIPOS_FERIDA } from "./regras-ferimentos.js?v=20270101-p2k8";
-import { labelLocalFerida, subtipoContaComoImplante, ZONAS_SILHUETA } from "../dados/dados-manual.js?v=20270101-p2k8";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k8";
-import { ouvirXpHistorico } from "../mestre/mestre-config.js?v=20270101-p2k8";
-import { aplicarDano } from "../mestre/dano-cura.js?v=20270101-p2k8";
-import { criarFerida, removerFerida, aplicarTickSangramento } from "./regras-saude.js?v=20270101-p2k8";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k8";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k8";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k8";
-import { implantesContagemELimite } from "./implantes-cirurgia.js?v=20270101-p2k8";
-import { buscarConstituicaoAlvo } from "../combate/turnos-travas.js?v=20270101-p2k8";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k9";
+import { estado } from "../base/estado.js?v=20270101-p2k9";
+import { abrirModalTratarFerida } from "./saude-tratamento.js?v=20270101-p2k9";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k9";
+import { TRATAMENTOS_FERIDA, feridaAceitaSutura, TIPOS_FERIDA } from "./regras-ferimentos.js?v=20270101-p2k9";
+import { labelLocalFerida, subtipoContaComoImplante, ZONAS_SILHUETA } from "../dados/dados-manual.js?v=20270101-p2k9";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k9";
+import { ouvirXpHistorico } from "../mestre/mestre-config.js?v=20270101-p2k9";
+import { aplicarDano } from "../mestre/dano-cura.js?v=20270101-p2k9";
+import { criarFerida, removerFerida, aplicarTickSangramento } from "./regras-saude.js?v=20270101-p2k9";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k9";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k9";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k9";
+import { implantesContagemELimite } from "./implantes-cirurgia.js?v=20270101-p2k9";
+import { buscarConstituicaoAlvo } from "../combate/turnos-travas.js?v=20270101-p2k9";
 
 
 // configurarCalendario, configurarTimeskip, mostrarResumoRecuperacaoPV,

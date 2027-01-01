@@ -1,18 +1,18 @@
 // CHUVA DE NEON — assistente-levelup (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k8";
+import { db } from "../base/firebase-config.js?v=20270101-p2k9";
 import { ref, set, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k8";
-import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-p2k8";
-import { MAX_ATRIBUTO_JOGO } from "../base/regras-rolagem.js?v=20270101-p2k8";
-import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k8";
-import { iniciarLevelUpSeNecessario, confirmarPassoAtributo, executarPassoDadoVida, gastarPontoPericiaLevelUp, finalizarLevelUp, podeComprarEspecializacao, gastarPontoEspecializacaoLevelUp } from "./levelup.js?v=20270101-p2k8";
-import { registrarRolagem } from "./calendario.js?v=20270101-p2k8";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k8";
-import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k8";
-import { escapeHtml } from "./tela-geral.js?v=20270101-p2k8";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k8";
-import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k8";
-import { renderizarVinculosConcentracao, pontosConcentracaoPendentes } from "../pericias/concentracao.js?v=20270101-p2k8";
+import { estado } from "../base/estado.js?v=20270101-p2k9";
+import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-p2k9";
+import { MAX_ATRIBUTO_JOGO } from "../base/regras-rolagem.js?v=20270101-p2k9";
+import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k9";
+import { iniciarLevelUpSeNecessario, confirmarPassoAtributo, executarPassoDadoVida, gastarPontoPericiaLevelUp, finalizarLevelUp, podeComprarEspecializacao, gastarPontoEspecializacaoLevelUp } from "./levelup.js?v=20270101-p2k9";
+import { registrarRolagem } from "./calendario.js?v=20270101-p2k9";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k9";
+import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k9";
+import { escapeHtml } from "./tela-geral.js?v=20270101-p2k9";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k9";
+import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k9";
+import { renderizarVinculosConcentracao, pontosConcentracaoPendentes } from "../pericias/concentracao.js?v=20270101-p2k9";
 
 
 // =====================================================================

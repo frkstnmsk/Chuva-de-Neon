@@ -1,13 +1,13 @@
 // CHUVA DE NEON — combate-iniciativa (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k8";
+import { db } from "../base/firebase-config.js?v=20270101-p2k9";
 import { ref, set, get, update, push, remove, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k8";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k8";
-import { calcularDerivados, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-p2k8";
-import { calcularEstadoSaude, aplicarEstadoSaudeVelocidade, temPericiaTreinada, calcularEstadoEnergia } from "../saude/regras-estado.js?v=20270101-p2k8";
-import { carregarAlvo } from "../combate/alvo.js?v=20270101-p2k8";
-import { bonusCobraKaiIniciativa } from "../dados/dados-manual.js?v=20270101-p2k8";
-import { nivelDaPericia } from "./mestre-config.js?v=20270101-p2k8";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k9";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k9";
+import { calcularDerivados, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-p2k9";
+import { calcularEstadoSaude, aplicarEstadoSaudeVelocidade, temPericiaTreinada, calcularEstadoEnergia } from "../saude/regras-estado.js?v=20270101-p2k9";
+import { carregarAlvo } from "../combate/alvo.js?v=20270101-p2k9";
+import { bonusCobraKaiIniciativa } from "../dados/dados-manual.js?v=20270101-p2k9";
+import { nivelDaPericia } from "./mestre-config.js?v=20270101-p2k9";
 
 
 // ---------------------------------------------------------------------

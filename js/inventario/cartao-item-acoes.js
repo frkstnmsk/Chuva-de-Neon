@@ -1,20 +1,20 @@
 // CHUVA DE NEON — cartao-item-acoes (partes de criarLiItem)
-import { consumirDroga, usarEquipamentoMedico } from "../saude/drogas-medicamentos.js?v=20270101-p2k8";
-import { itemPodeSerLevadoSolto, listaContainersDisponiveis, nomeCategoria, itemCabeNoContainer, resolverEntradaLevandoConsigo, ehContainer, itensDentroDe } from "./regras-inventario.js?v=20270101-p2k8";
-import { estado } from "../base/estado.js?v=20270101-p2k8";
-import { toast, el } from "../base/elementos-tela.js?v=20270101-p2k8";
-import { alternarEquipadaItem } from "../ficha/tela-geral.js?v=20270101-p2k8";
-import { renderizarInventario } from "./aba-inventario.js?v=20270101-p2k8";
-import { lerMoverItemLivre } from "../mestre/transferir-item.js?v=20270101-p2k8";
+import { consumirDroga, usarEquipamentoMedico } from "../saude/drogas-medicamentos.js?v=20270101-p2k9";
+import { itemPodeSerLevadoSolto, listaContainersDisponiveis, nomeCategoria, itemCabeNoContainer, resolverEntradaLevandoConsigo, ehContainer, itensDentroDe } from "./regras-inventario.js?v=20270101-p2k9";
+import { estado } from "../base/estado.js?v=20270101-p2k9";
+import { toast, el } from "../base/elementos-tela.js?v=20270101-p2k9";
+import { alternarEquipadaItem } from "../ficha/tela-geral.js?v=20270101-p2k9";
+import { renderizarInventario } from "./aba-inventario.js?v=20270101-p2k9";
+import { lerMoverItemLivre } from "../mestre/transferir-item.js?v=20270101-p2k9";
 import { update, ref } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20270101-p2k8";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k8";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k8";
-import { iniciarUsoItem, abrirModalDarItem } from "./usar-item.js?v=20270101-p2k8";
-import { recarregarArma, retirarCarregadorArma, carregarCamaraArma, carregarCarregador } from "./municao-acessorios.js?v=20270101-p2k8";
-import { depositarDinheiroItem } from "../veiculos/veiculo-cenario.js?v=20270101-p2k8";
-import { ativarPreviewFlutuanteImagem } from "./janela-imagem.js?v=20270101-p2k8";
-import { definir_itemDinheiroCaixaAbertaId, registrarFechamentoItemPopupPorCliqueFora, itemPopupAbertoId, definir_itemPopupAbertoId, fecharItemPopup, definir_itemPopupPosicao, definir_itemPopupFoiRenderizadoNesteCiclo, abrirItemPopup, criarLiItem } from "./cartao-item.js?v=20270101-p2k8";
+import { db } from "../base/firebase-config.js?v=20270101-p2k9";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k9";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k9";
+import { iniciarUsoItem, abrirModalDarItem } from "./usar-item.js?v=20270101-p2k9";
+import { recarregarArma, retirarCarregadorArma, carregarCamaraArma, carregarCarregador } from "./municao-acessorios.js?v=20270101-p2k9";
+import { depositarDinheiroItem } from "../veiculos/veiculo-cenario.js?v=20270101-p2k9";
+import { ativarPreviewFlutuanteImagem } from "./janela-imagem.js?v=20270101-p2k9";
+import { definir_itemDinheiroCaixaAbertaId, registrarFechamentoItemPopupPorCliqueFora, itemPopupAbertoId, definir_itemPopupAbertoId, fecharItemPopup, definir_itemPopupPosicao, definir_itemPopupFoiRenderizadoNesteCiclo, abrirItemPopup, criarLiItem } from "./cartao-item.js?v=20270101-p2k9";
 
 export function ligarBotoesUsoEquipar({ id, it, modificadoresPlanos, li, equipadaItem, containerAberto, podeEquiparBtn }) {
   const btnConsumirDroga = li.querySelector(".btn-consumir-droga");

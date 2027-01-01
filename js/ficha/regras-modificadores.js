@@ -1,6 +1,6 @@
 // CHUVA DE NEON — regras-modificadores (recortado do antigo regras.js)
-import { ehArma, ehAcessorioArma, slotsTomada, efeitoChip } from "../dados/dados-manual.js?v=20270101-p2k8";
-import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-p2k8";
+import { ehArma, ehAcessorioArma, slotsTomada, efeitoChip } from "../dados/dados-manual.js?v=20270101-p2k9";
+import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-p2k9";
 
 
 // Nomes das listas da ficha que carregam entidades com `modificadores`
@@ -16,6 +16,19 @@ const FONTES_MODIFICADOR = [
     { lista: "especializacoes", tipo: "Especialização" },
     { lista: "fatosUniversais", tipo: "Fato universal" }
 ];
+
+function fontesDaFichaComConcentracao(ficha) {
+    const fontes = FONTES_MODIFICADOR.map(f => ({ lista: (ficha && ficha[f.lista]) || {}, tipo: f.tipo }));
+    const concentracoes = [];
+    for (const [periciaId, pericia] of Object.entries((ficha && ficha.pericias) || {})) {
+        (pericia?.vinculos || []).forEach((vinculo, vinculoIndex) => {
+            if (!(Number(vinculo?.ponto) >= 3) || !Array.isArray(vinculo.modificadores)) return;
+            concentracoes.push({ id: periciaId, vinculo, vinculoIndex });
+        });
+    }
+    fontes.push({ lista: null, tipo: "Especialização de Concentração", concentracoes });
+    return fontes;
+}
 
 // ---------------------------------------------------------------------
 // Tomada e Chips (manual pg. 84 — ver dados-manual.js, slotsTomada/
@@ -85,12 +98,13 @@ export function coletarModificadores(ficha, diaIndiceAtual, horaAtualTexto) {
         inventarioSemDrogas[id] = it;
     }
     const listasPorNome = { ...ficha, inventario: inventarioSemDrogas };
-    const fontes = FONTES_MODIFICADOR.map(f => ({ lista: listasPorNome[f.lista], tipo: f.tipo }));
+    const fontes = fontesDaFichaComConcentracao(listasPorNome);
     const todos = [];
     for (const fonte of fontes) {
-        const lista = fonte.lista || {};
-        for (const id of Object.keys(lista)) {
-            const entidade = lista[id];
+        const entidades = fonte.concentracoes
+            ? fonte.concentracoes.map(c => ({ id: c.id, entidade: { ...c.vinculo, nome: c.vinculo.nome, modificadores: c.vinculo.modificadores } }))
+            : Object.keys(fonte.lista || {}).map(id => ({ id, entidade: fonte.lista[id] }));
+        for (const { id, entidade } of entidades) {
             // Entidade desligada (botão ativo/desativado) não contribui com
             // nenhum modificador — mas continua cadastrada normalmente.
             // `ativo` ausente (fichas antigas, antes desse campo existir)
@@ -190,10 +204,11 @@ export function coletarModificadores(ficha, diaIndiceAtual, horaAtualTexto) {
 export function modificadoresOcasionaisDoAlvo(ficha, alvo) {
     const resultado = [];
     const inventario = (ficha && ficha.inventario) || {};
-    for (const fonte of FONTES_MODIFICADOR) {
-        const lista = (ficha && ficha[fonte.lista]) || {};
-        for (const entidadeId of Object.keys(lista)) {
-            const entidade = lista[entidadeId];
+    for (const fonte of fontesDaFichaComConcentracao(ficha)) {
+        const entidades = fonte.concentracoes
+            ? fonte.concentracoes.map(c => ({ entidadeId: c.id, entidade: c.vinculo, vinculoIndex: c.vinculoIndex }))
+            : Object.keys(fonte.lista || {}).map(entidadeId => ({ entidadeId, entidade: fonte.lista[entidadeId], vinculoIndex: null }));
+        for (const { entidadeId, entidade, vinculoIndex } of entidades) {
             // Especialização/vantagem desligada (Ativo/Inativo) não deve
             // nem oferecer o checkbox — mesma regra de coletarModificadores.
             if (!entidade || entidade.ativo === false) continue;
@@ -210,8 +225,9 @@ export function modificadoresOcasionaisDoAlvo(ficha, alvo) {
             mods.forEach((m, modIndex) => {
                 if (!m || !m.ocasional || m.alvo !== alvo) return;
                 resultado.push({
-                    lista: fonte.lista,
+                    lista: vinculoIndex === null ? fonte.lista : "pericias",
                     entidadeId,
+                    vinculoIndex,
                     modIndex,
                     valor: Number(m.valor) || 0,
                     ativo: !!m.ativoOcasional,

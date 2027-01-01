@@ -1,17 +1,17 @@
 // CHUVA DE NEON — saude-tratamento (recortado do antigo abas/saude.js)
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20270101-p2k8";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k8";
-import { estado } from "../base/estado.js?v=20270101-p2k8";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k8";
-import { escapeHtml, modificadoresAtuais, alternarModificadorOcasional } from "../ficha/tela-geral.js?v=20270101-p2k8";
-import { tituloTipoFerida, tituloLocalFerida, decrementarItemMedico } from "./feridas-tratamento.js?v=20270101-p2k8";
-import { normalizarTextoBusca } from "./drogas-medicamentos.js?v=20270101-p2k8";
-import { TRATAMENTOS_FERIDA } from "./regras-ferimentos.js?v=20270101-p2k8";
-import { DIFICULDADE_INFECCAO_MINIMA, DIFICULDADE_INFECCAO_MAXIMA } from "../base/regras-rolagem.js?v=20270101-p2k8";
-import { somaModificadoresPara, modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-p2k8";
-import { tratarFerida, testarInfeccaoFerida, isentarInfeccaoFerida } from "./regras-saude.js?v=20270101-p2k8";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k8";
+import { db } from "../base/firebase-config.js?v=20270101-p2k9";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k9";
+import { estado } from "../base/estado.js?v=20270101-p2k9";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k9";
+import { escapeHtml, modificadoresAtuais, alternarModificadorOcasional } from "../ficha/tela-geral.js?v=20270101-p2k9";
+import { tituloTipoFerida, tituloLocalFerida, decrementarItemMedico } from "./feridas-tratamento.js?v=20270101-p2k9";
+import { normalizarTextoBusca } from "./drogas-medicamentos.js?v=20270101-p2k9";
+import { TRATAMENTOS_FERIDA } from "./regras-ferimentos.js?v=20270101-p2k9";
+import { DIFICULDADE_INFECCAO_MINIMA, DIFICULDADE_INFECCAO_MAXIMA } from "../base/regras-rolagem.js?v=20270101-p2k9";
+import { somaModificadoresPara, modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-p2k9";
+import { tratarFerida, testarInfeccaoFerida, isentarInfeccaoFerida } from "./regras-saude.js?v=20270101-p2k9";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k9";
 
 
 // Resume os efeitos médicos de UM item que se aplicam à ação de

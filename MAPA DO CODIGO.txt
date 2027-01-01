@@ -1,5 +1,5 @@
 CHUVA DE NEON - MAPA DO CÓDIGO
-Versão 20270101-p2k8
+Versão 20270101-p2k9
 
 PÁGINAS (raiz): index.html (entrada), registro.html, conta.html, admin.html, ficha.html, mapa.html
 database.rules.json: regras do Firebase

@@ -1,13 +1,13 @@
 // CHUVA DE NEON — janela-criar-receita (recortado do antigo abas/receitas.js)
-import { estado } from "../base/estado.js?v=20270101-p2k8";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k8";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k8";
-import { concederReceitaConhecida } from "../ficha/permissoes-receitas.js?v=20270101-p2k8";
-import { categoriasDistintas } from "../base/componentes-lista.js?v=20270101-p2k8";
-import { abrirModalNovo } from "../inventario/janela-base.js?v=20270101-p2k8";
-import { resolverTesteAprenderReceita } from "../pericias/rolagem-testes.js?v=20270101-p2k8";
-import { PERICIAS_CRIACAO_ITEM, qualidadesDoMaterial, MATERIAIS_CRIACAO, atendeRequisitoCriarReceita, rotuloTag } from "../dados/dados-manual.js?v=20270101-p2k8";
-import { salvarReceitaNoBanco, atualizarReceitaBanco } from "../dados/receitas-globais.js?v=20270101-p2k8";
+import { estado } from "../base/estado.js?v=20270101-p2k9";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k9";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k9";
+import { concederReceitaConhecida } from "../ficha/permissoes-receitas.js?v=20270101-p2k9";
+import { categoriasDistintas } from "../base/componentes-lista.js?v=20270101-p2k9";
+import { abrirModalNovo } from "../inventario/janela-base.js?v=20270101-p2k9";
+import { resolverTesteAprenderReceita } from "../pericias/rolagem-testes.js?v=20270101-p2k9";
+import { PERICIAS_CRIACAO_ITEM, qualidadesDoMaterial, MATERIAIS_CRIACAO, atendeRequisitoCriarReceita, rotuloTag } from "../dados/dados-manual.js?v=20270101-p2k9";
+import { salvarReceitaNoBanco, atualizarReceitaBanco } from "../dados/receitas-globais.js?v=20270101-p2k9";
 
 
 // Modal própria (fora do sistema genérico modal-item, que já é

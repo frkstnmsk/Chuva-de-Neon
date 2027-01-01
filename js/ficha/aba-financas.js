@@ -8,14 +8,14 @@
 // ---------------------------------------------------------------------
 
 import { ref, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20270101-p2k8";
-import { estado } from "../base/estado.js?v=20270101-p2k8";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k8";
-import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k8";
-import { agendarSalvamento } from "./salvamento.js?v=20270101-p2k8";
-import { escapeHtml } from "./tela-geral.js?v=20270101-p2k8";
-import { arredondarMoeda, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, todosOsSaldos } from "../dados/dados-manual.js?v=20270101-p2k8";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k8";
+import { db } from "../base/firebase-config.js?v=20270101-p2k9";
+import { estado } from "../base/estado.js?v=20270101-p2k9";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k9";
+import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k9";
+import { agendarSalvamento } from "./salvamento.js?v=20270101-p2k9";
+import { escapeHtml } from "./tela-geral.js?v=20270101-p2k9";
+import { arredondarMoeda, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, todosOsSaldos } from "../dados/dados-manual.js?v=20270101-p2k9";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k9";
 
 export function renderizarFinancas() {
     el.financasSaldoHint.innerText = estado.isMestre

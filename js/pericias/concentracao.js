@@ -1,11 +1,12 @@
 // CHUVA DE NEON — vínculos nativos da perícia Concentração.
-import { db } from "../base/firebase-config.js?v=20270101-p2k8";
+import { db } from "../base/firebase-config.js?v=20270101-p2k9";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k8";
-import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k8";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k8";
-import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-p2k8";
-import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k8";
+import { estado } from "../base/estado.js?v=20270101-p2k9";
+import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k9";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k9";
+import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-p2k9";
+import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k9";
+import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-p2k9";
 
 const NOME = "Concentração";
 const escapeHtml = valor => String(valor ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -77,11 +78,28 @@ export function abrirEditorVinculoConcentracao(ponto = null, existente = null, c
       <div class="combate-painel-topo"><span class="eyebrow">Concentração — ponto ${pontoEscolhido}</span><button type="button" class="combate-fechar" aria-label="Fechar">×</button></div>
       <p class="hint">${nivelEspecial ? "A partir do nível 3, registre a especialização vinculada. O vínculo não consome uma compra da aba Especializações." : "Escolha a perícia que receberá +1 quando você marcar Concentrado na rolagem."}</p>
       <div class="modal-field"><label>Perícia vinculada</label><select id="concentracao-pericia"><option value="">— escolha —</option>${opcoes.map(p => `<option value="${escapeHtml(p.nome)}">${escapeHtml(p.nome)} (nível ${Number(p.nivel) || 0})</option>`).join("")}</select></div>
-      ${nivelEspecial ? `<div class="modal-field"><label>Nome da especialização</label><input id="concentracao-nome" maxlength="100" placeholder="Nome livre" value="${escapeHtml(existente?.nome || "")}"></div><div class="modal-field"><label>Descrição / efeito</label><textarea id="concentracao-descricao" rows="4" placeholder="Descreva livremente a especialização">${escapeHtml(existente?.descricao || "")}</textarea></div>` : ""}
+      ${nivelEspecial ? `<div class="modal-field"><label>Nome da especialização</label><input id="concentracao-nome" maxlength="100" placeholder="Nome livre" value="${escapeHtml(existente?.nome || "")}"></div><div class="modal-field"><label>Descrição / efeito</label><textarea id="concentracao-descricao" rows="4" placeholder="Descreva livremente a especialização">${escapeHtml(existente?.descricao || "")}</textarea></div><div class="modal-field"><label>Modificadores automáticos</label><div id="concentracao-lista-modificadores"></div><button type="button" class="btn-blue" id="concentracao-add-modificador">+ Adicionar modificador</button><p class="hint">Use os mesmos alvos e valores disponíveis para itens, vantagens e especializações.</p></div>` : ""}
       <div class="modal-btns"><button type="button" class="btn-lime" id="concentracao-salvar">Salvar vínculo</button></div>`;
     const fechar = () => modal.remove();
     modal.querySelector("#concentracao-pericia").value = existente?.pericia || "";
     modal.querySelector(".combate-fechar").addEventListener("click", fechar);
+    if (nivelEspecial) {
+        const listaMods = modal.querySelector("#concentracao-lista-modificadores");
+        const montarLinha = (mod = {}) => {
+            const linha = document.createElement("div"); linha.className = "modificador-row";
+            const select = document.createElement("select"); select.className = "mod-alvo";
+            listaAlvosModificador(Object.values(estado.fichaAtual.pericias || {})).forEach(a => { const opt = document.createElement("option"); opt.value = a.value; opt.textContent = a.label; select.appendChild(opt); });
+            select.value = mod.alvo || "";
+            const valor = document.createElement("input"); valor.type = "number"; valor.step = "any"; valor.className = "mod-valor"; valor.value = mod.valor ?? 0; valor.setAttribute("aria-label", "Valor do modificador");
+            const ocasionalLabel = document.createElement("label"); ocasionalLabel.className = "checkbox-inline";
+            const ocasional = document.createElement("input"); ocasional.type = "checkbox"; ocasional.className = "mod-ocasional"; ocasional.checked = !!mod.ocasional;
+            ocasionalLabel.append(ocasional, document.createTextNode(" Ocasião especial"));
+            const remover = document.createElement("button"); remover.type = "button"; remover.className = "btn-ghost"; remover.textContent = "Remover"; remover.addEventListener("click", () => linha.remove());
+            linha.append(select, valor, ocasionalLabel, remover); listaMods.appendChild(linha);
+        };
+        (existente?.modificadores || []).forEach(montarLinha);
+        modal.querySelector("#concentracao-add-modificador").addEventListener("click", () => montarLinha());
+    }
     modal.querySelector("#concentracao-salvar").addEventListener("click", async () => {
         const nomePericia = modal.querySelector("#concentracao-pericia").value;
         if (!nomePericia) { toast("Escolha uma perícia.", "erro"); return; }
@@ -97,11 +115,12 @@ export function abrirEditorVinculoConcentracao(ponto = null, existente = null, c
         }
         const nome = nivelEspecial ? modal.querySelector("#concentracao-nome").value.trim() : "";
         const descricao = nivelEspecial ? modal.querySelector("#concentracao-descricao").value.trim() : "";
+        const modificadores = nivelEspecial ? [...modal.querySelectorAll("#concentracao-lista-modificadores .modificador-row")].map(row => ({ alvo: row.querySelector(".mod-alvo").value, valor: Number(row.querySelector(".mod-valor").value) || 0, ...(row.querySelector(".mod-ocasional").checked ? { ocasional: true, ativoOcasional: false } : {}) })).filter(m => m.alvo && m.valor !== 0) : [];
         if (nivelEspecial && !nome) { toast("Dê um nome à especialização.", "erro"); return; }
         if (!existente && !estado.isMestre && !confirm("Criar este vínculo? Depois de salvo, somente o Mestre poderá alterá-lo ou removê-lo.")) return;
         const atual = estado.fichaAtual.pericias[idConcentracao];
         atual.vinculos = [...(Array.isArray(atual.vinculos) ? atual.vinculos : []).filter(v => Number(v.ponto) !== pontoEscolhido), {
-            ponto: pontoEscolhido, pericia: nomePericia, nome, descricao
+            ponto: pontoEscolhido, pericia: nomePericia, nome, descricao, modificadores
         }].sort((a, b) => Number(a.ponto) - Number(b.ponto));
         await salvarPericias();
         fechar();

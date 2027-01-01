@@ -11,7 +11,7 @@
 // plano-modularizacao-ficha-js.txt, Passo 10).
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20270101-p2k8";
+import { estado } from "../base/estado.js?v=20270101-p2k9";
 
 export function renderizarNotas() {
     const notas = document.querySelector('[data-field="notas"]');

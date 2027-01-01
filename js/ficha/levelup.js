@@ -9,8 +9,8 @@
 // O estado fica em fichaAtual.levelUpPendente, sincronizado no Firebase,
 // pra sobreviver a um reload de página no meio do processo.
 
-import { xpNecessariaProximoNivel, rolarDadoVida, MAX_ATRIBUTO_JOGO } from "../base/regras-rolagem.js?v=20270101-p2k8";
-import { atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k8";
+import { xpNecessariaProximoNivel, rolarDadoVida, MAX_ATRIBUTO_JOGO } from "../base/regras-rolagem.js?v=20270101-p2k9";
+import { atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k9";
 
 export function precisaSubirNivel(fichaAtual) {
     const xp = Number(fichaAtual.dados.xp) || 0;

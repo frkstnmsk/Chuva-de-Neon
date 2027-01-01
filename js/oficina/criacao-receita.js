@@ -1,21 +1,21 @@
 // CHUVA DE NEON — criacao-receita (recortado do antigo abas/receitas.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k8";
+import { db } from "../base/firebase-config.js?v=20270101-p2k9";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k8";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k8";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k8";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k8";
-import { abrirAba } from "../ficha/navegacao-abas.js?v=20270101-p2k8";
-import { lerDeltaOcasionais, htmlCheckboxesOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k8";
-import { checarConsumoDeAcao } from "../combate/turnos-travas.js?v=20270101-p2k8";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k8";
-import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k8";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k8";
-import { modificadoresOcasionaisDaPericia } from "../ficha/regras-modificadores.js?v=20270101-p2k8";
-import { qualidadesDoMaterial } from "../dados/dados-manual.js?v=20270101-p2k8";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k8";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k8";
-import { buscarItemBancoPorId, autopreencherItemDoBanco } from "../dados/itens-globais.js?v=20270101-p2k8";
+import { estado } from "../base/estado.js?v=20270101-p2k9";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k9";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k9";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k9";
+import { abrirAba } from "../ficha/navegacao-abas.js?v=20270101-p2k9";
+import { lerDeltaOcasionais, htmlCheckboxesOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k9";
+import { checarConsumoDeAcao } from "../combate/turnos-travas.js?v=20270101-p2k9";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k9";
+import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k9";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k9";
+import { modificadoresOcasionaisDaPericia } from "../ficha/regras-modificadores.js?v=20270101-p2k9";
+import { qualidadesDoMaterial } from "../dados/dados-manual.js?v=20270101-p2k9";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k9";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k9";
+import { buscarItemBancoPorId, autopreencherItemDoBanco } from "../dados/itens-globais.js?v=20270101-p2k9";
 
 // abas/receitas.js
 // ---------------------------------------------------------------------
