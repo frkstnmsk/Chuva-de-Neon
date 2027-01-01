@@ -1,24 +1,24 @@
 // CHUVA DE NEON — veiculo-cenario (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k11";
+import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { materiaisAgregadosPorQualidade, planejarConsumoMaterial } from "../oficina/criacao-receita.js?v=20270101-p2k11";
-import { renderizarInventario } from "../inventario/aba-inventario.js?v=20270101-p2k11";
-import { fecharCaixaDepositarDinheiroItem } from "../inventario/cartao-item.js?v=20270101-p2k11";
-import { renderizarCenarios, fecharCaixaPegarDinheiroCenario } from "../cenario/aba-cenario.js?v=20270101-p2k11";
-import { calcularDerivados } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
-import { aplicarEstadoSaudeVelocidade } from "../saude/regras-estado.js?v=20270101-p2k11";
-import { valorManutencaoVeiculo } from "./regras-veiculos.js?v=20270101-p2k11";
-import { veiculoTemChaveDisponivel, precoVeiculoComFator, veiculoTemKitFerramentasSuficiente, pontosPorResultadoTesteFuga } from "./regras-veiculos-uso.js?v=20270101-p2k11";
-import { todosOsSaldos, qualidadesDoMaterial, rotuloAtributoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20270101-p2k11";
-import { causarDanoVeiculo } from "../mestre/dano-cura.js?v=20270101-p2k11";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k11";
-import { registrarPontosPerseguicao, registrarTentativaRotaFugaPerseguicao } from "../mestre/banco-perseguicao.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k11";
-import { modificadoresAtuais, penalidadeTestesAtual, penalidadeEnergiaPara } from "../ficha/tela-geral.js?v=20270101-p2k11";
-import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-p2k11";
-import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { materiaisAgregadosPorQualidade, planejarConsumoMaterial } from "../oficina/criacao-receita.js?v=20270101-concentracao1";
+import { renderizarInventario } from "../inventario/aba-inventario.js?v=20270101-concentracao1";
+import { fecharCaixaDepositarDinheiroItem } from "../inventario/cartao-item.js?v=20270101-concentracao1";
+import { renderizarCenarios, fecharCaixaPegarDinheiroCenario } from "../cenario/aba-cenario.js?v=20270101-concentracao1";
+import { calcularDerivados } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
+import { aplicarEstadoSaudeVelocidade } from "../saude/regras-estado.js?v=20270101-concentracao1";
+import { valorManutencaoVeiculo } from "./regras-veiculos.js?v=20270101-concentracao1";
+import { veiculoTemChaveDisponivel, precoVeiculoComFator, veiculoTemKitFerramentasSuficiente, pontosPorResultadoTesteFuga } from "./regras-veiculos-uso.js?v=20270101-concentracao1";
+import { todosOsSaldos, qualidadesDoMaterial, rotuloAtributoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { causarDanoVeiculo } from "../mestre/dano-cura.js?v=20270101-concentracao1";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-concentracao1";
+import { registrarPontosPerseguicao, registrarTentativaRotaFugaPerseguicao } from "../mestre/banco-perseguicao.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-concentracao1";
+import { modificadoresAtuais, penalidadeTestesAtual, penalidadeEnergiaPara } from "../ficha/tela-geral.js?v=20270101-concentracao1";
+import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-concentracao1";
+import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-concentracao1";
 
 
 // renderizarCenarios (aba "Cenário", exibição) e o estado de módulo

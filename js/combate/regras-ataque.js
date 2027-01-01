@@ -1,7 +1,7 @@
 // CHUVA DE NEON — regras-ataque (recortado do antigo regras.js)
-import { ATRIBUTOS_SECUNDARIOS } from "../ficha/regras-atributos.js?v=20270101-p2k11";
-import { atributoPrimarioEfetivo, calcularDerivados } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
-import { rolarDado } from "../base/regras-rolagem.js?v=20270101-p2k11";
+import { ATRIBUTOS_SECUNDARIOS } from "../ficha/regras-atributos.js?v=20270101-concentracao1";
+import { atributoPrimarioEfetivo, calcularDerivados } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
+import { rolarDado } from "../base/regras-rolagem.js?v=20270101-concentracao1";
 
 
 // ---------------------------------------------------------------------

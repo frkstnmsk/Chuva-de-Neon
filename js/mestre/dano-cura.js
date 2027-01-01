@@ -1,17 +1,17 @@
 // CHUVA DE NEON — dano-cura (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k11";
+import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
 import { ref, set, get, update, push } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k11";
-import { calcularDerivados, coletarModificadores, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
-import { temPericiaTreinada, deveConfirmarDesmaio, limiarAmputacaoPorDano } from "../saude/regras-estado.js?v=20270101-p2k11";
-import { calcularPvMaximo } from "../ficha/regras-atributos.js?v=20270101-p2k11";
-import { multiplicadorReducaoPorClasse, aplicarPisoDanoContundenteColete } from "../saude/regras-ferimentos.js?v=20270101-p2k11";
-import { aplicarDanoVeiculo } from "../veiculos/regras-veiculos.js?v=20270101-p2k11";
-import { carregarAlvo } from "../combate/alvo.js?v=20270101-p2k11";
-import { normalizarFicha } from "../ficha/normalizacao-ficha.js?v=20270101-p2k11";
-import { diferencaClasseCalibreVsColete } from "../dados/dados-manual.js?v=20270101-p2k11";
-import { MULTIPLICADOR_DANO_FRAGIL, MULTIPLICADOR_DANO_RECUPERACAO, temDesvantagemFragil, sincronizarParticipantesCombateDoAlvo } from "./mestre-config.js?v=20270101-p2k11";
-import { criarAcaoPendente } from "./pedidos-mestre.js?v=20270101-p2k11";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-concentracao1";
+import { calcularDerivados, coletarModificadores, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
+import { temPericiaTreinada, deveConfirmarDesmaio, limiarAmputacaoPorDano } from "../saude/regras-estado.js?v=20270101-concentracao1";
+import { calcularPvMaximo } from "../ficha/regras-atributos.js?v=20270101-concentracao1";
+import { multiplicadorReducaoPorClasse, aplicarPisoDanoContundenteColete } from "../saude/regras-ferimentos.js?v=20270101-concentracao1";
+import { aplicarDanoVeiculo } from "../veiculos/regras-veiculos.js?v=20270101-concentracao1";
+import { carregarAlvo } from "../combate/alvo.js?v=20270101-concentracao1";
+import { normalizarFicha } from "../ficha/normalizacao-ficha.js?v=20270101-concentracao1";
+import { diferencaClasseCalibreVsColete } from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { MULTIPLICADOR_DANO_FRAGIL, MULTIPLICADOR_DANO_RECUPERACAO, temDesvantagemFragil, sincronizarParticipantesCombateDoAlvo } from "./mestre-config.js?v=20270101-concentracao1";
+import { criarAcaoPendente } from "./pedidos-mestre.js?v=20270101-concentracao1";
 
 export async function aplicarDano(alvoTipo, alvoId, danoBruto, tipoDanoKey, localArmadura = null, ignorarArmaduraPontos = 0, calibreProjetil = null, localFerida = null) {
     const brutoNum = Number(danoBruto) || 0;

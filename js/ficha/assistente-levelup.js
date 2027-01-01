@@ -1,18 +1,18 @@
 // CHUVA DE NEON — assistente-levelup (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k11";
+import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
 import { ref, set, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-p2k11";
-import { MAX_ATRIBUTO_JOGO } from "../base/regras-rolagem.js?v=20270101-p2k11";
-import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k11";
-import { iniciarLevelUpSeNecessario, confirmarPassoAtributo, executarPassoDadoVida, gastarPontoPericiaLevelUp, finalizarLevelUp, podeComprarEspecializacao, gastarPontoEspecializacaoLevelUp } from "./levelup.js?v=20270101-p2k11";
-import { registrarRolagem } from "./calendario.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k11";
-import { escapeHtml } from "./tela-geral.js?v=20270101-p2k11";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k11";
-import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k11";
-import { renderizarVinculosConcentracao, pontosConcentracaoPendentes } from "../pericias/concentracao.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-concentracao1";
+import { MAX_ATRIBUTO_JOGO } from "../base/regras-rolagem.js?v=20270101-concentracao1";
+import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { iniciarLevelUpSeNecessario, confirmarPassoAtributo, executarPassoDadoVida, gastarPontoPericiaLevelUp, finalizarLevelUp, podeComprarEspecializacao, gastarPontoEspecializacaoLevelUp } from "./levelup.js?v=20270101-concentracao1";
+import { registrarRolagem } from "./calendario.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { caminhoBase } from "./sincronizacao.js?v=20270101-concentracao1";
+import { escapeHtml } from "./tela-geral.js?v=20270101-concentracao1";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-concentracao1";
+import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-concentracao1";
+import { renderizarVinculosConcentracao, pontosConcentracaoPendentes } from "../pericias/concentracao.js?v=20270101-concentracao1";
 
 
 // =====================================================================

@@ -18,20 +18,20 @@
 //   ninguém de fora dessa aba.
 // ---------------------------------------------------------------------
 
-import { db } from "../base/firebase-config.js?v=20270101-p2k11";
+import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k11";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k11";
-import { limiteTreinoAtributo } from "../base/regras-rolagem.js?v=20270101-p2k11";
-import { atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-concentracao1";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-concentracao1";
+import { limiteTreinoAtributo } from "../base/regras-rolagem.js?v=20270101-concentracao1";
+import { atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-concentracao1";
 import {
     labelAtributo, opcoesAtributoFisico, opcoesAtributoMental,
     opcoesPericiaFisica, opcoesPericiaMental, iniciarTreinoCaracteristica,
     cancelarTreinoCaracteristica, filaTreino, removerDaFilaTreino, estaDeRepouso,
-} from "./regras-treinamento.js?v=20270101-p2k11";
-import { ouvirPopupTreinamento, confirmarAvancoTreinamento, descartarPopupTreinamento } from "../mestre/passar-dia.js?v=20270101-p2k11";
+} from "./regras-treinamento.js?v=20270101-concentracao1";
+import { ouvirPopupTreinamento, confirmarAvancoTreinamento, descartarPopupTreinamento } from "../mestre/passar-dia.js?v=20270101-concentracao1";
 
 const TIPOS_TREINO = [
     { tipo: "periciaFisica", label: "Perícia física", opcoes: () => opcoesPericiaFisica().map(p => p.nome) },

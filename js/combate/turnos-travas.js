@@ -1,12 +1,12 @@
 // CHUVA DE NEON — turnos-travas (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { renderizarReacaoPendente } from "../mestre/acoes-pendentes.js?v=20270101-p2k11";
-import { somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
-import { calcularDificuldadeDefesaJogador } from "./regras-ataque.js?v=20270101-p2k11";
-import { bonusEsquivaBoxe, PERICIAS_APARAR } from "../dados/dados-manual.js?v=20270101-p2k11";
-import { carregarAlvo } from "./alvo.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { renderizarReacaoPendente } from "../mestre/acoes-pendentes.js?v=20270101-concentracao1";
+import { somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
+import { calcularDificuldadeDefesaJogador } from "./regras-ataque.js?v=20270101-concentracao1";
+import { bonusEsquivaBoxe, PERICIAS_APARAR } from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { carregarAlvo } from "./alvo.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-concentracao1";
 
 
 // Mostra o modal de Esquiva/Bloqueio pra quem RECEBEU o golpe (não pra

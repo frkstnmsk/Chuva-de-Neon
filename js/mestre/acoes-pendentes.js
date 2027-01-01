@@ -18,36 +18,36 @@
 // modularização de ficha.js.
 // ============================================================
 
-import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k11";
-import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20270101-p2k11";
-import { htmlCheckboxesOcasionais, lerDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k11";
-import { calcularModEsquivarParticipante, calcularModApararParticipante, participanteIdPorAlvo, buscarConstituicaoAlvo, combateComIniciativaAtivo } from "../combate/turnos-travas.js?v=20270101-p2k11";
-import { criarSelectFichas, ROTULOS_ACAO_MESTRE } from "../base/componentes-lista.js?v=20270101-p2k11";
-import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k11";
-import { montarPainelXpMultiplo, montarPainelCondicaoMestre } from "./painel-mestre.js?v=20270101-p2k11";
-import { montarPainelNpcs } from "./npcs.js?v=20270101-p2k11";
-import { montarPainelBibliotecaItens, montarPainelBibliotecaReceitas, montarDashboardFichas } from "./bibliotecas.js?v=20270101-p2k11";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k11";
-import { modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
-import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20270101-p2k11";
+import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-concentracao1";
+import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20270101-concentracao1";
+import { htmlCheckboxesOcasionais, lerDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-concentracao1";
+import { calcularModEsquivarParticipante, calcularModApararParticipante, participanteIdPorAlvo, buscarConstituicaoAlvo, combateComIniciativaAtivo } from "../combate/turnos-travas.js?v=20270101-concentracao1";
+import { criarSelectFichas, ROTULOS_ACAO_MESTRE } from "../base/componentes-lista.js?v=20270101-concentracao1";
+import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-concentracao1";
+import { montarPainelXpMultiplo, montarPainelCondicaoMestre } from "./painel-mestre.js?v=20270101-concentracao1";
+import { montarPainelNpcs } from "./npcs.js?v=20270101-concentracao1";
+import { montarPainelBibliotecaItens, montarPainelBibliotecaReceitas, montarDashboardFichas } from "./bibliotecas.js?v=20270101-concentracao1";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-concentracao1";
+import { modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
+import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20270101-concentracao1";
 import {
     PERICIAS_ARMA_BRANCA, PERICIAS_APARAR, TIPOS_DANO, CALIBRES, todosOsSaldos,
-} from "../dados/dados-manual.js?v=20270101-p2k11";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k11";
-import { carregarAlvo } from "../combate/alvo.js?v=20270101-p2k11";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k11";
-import { ouvirAcoesPendentes, rejeitarAcaoPendente } from "./pedidos-mestre.js?v=20270101-p2k11";
-import { confirmarAcaoPendente } from "./confirmar-pedido.js?v=20270101-p2k11";
-import { montarCamposContratoP2K, registrarLogP2K } from "../darknet/p2k-contratos.js?v=20270101-p2k11";
-import { mestreRolarDado } from "./mestre-config.js?v=20270101-p2k11";
-import { aplicarDano } from "./dano-cura.js?v=20270101-p2k11";
-import { testarSangramentoProfundo } from "./sangramento-status.js?v=20270101-p2k11";
-import { aplicarEfeitoQuimicoAlvo } from "./banco-cenarios.js?v=20270101-p2k11";
-import { responderReacaoPendente } from "./combate-reacao.js?v=20270101-p2k11";
-import { montarGerenciadorCombate } from "../combate/gerenciador-combate.js?v=20270101-p2k11";
-import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20270101-p2k11";
+} from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-concentracao1";
+import { carregarAlvo } from "../combate/alvo.js?v=20270101-concentracao1";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-concentracao1";
+import { ouvirAcoesPendentes, rejeitarAcaoPendente } from "./pedidos-mestre.js?v=20270101-concentracao1";
+import { confirmarAcaoPendente } from "./confirmar-pedido.js?v=20270101-concentracao1";
+import { montarCamposContratoP2K, registrarLogP2K } from "../darknet/p2k-contratos.js?v=20270101-concentracao1";
+import { mestreRolarDado } from "./mestre-config.js?v=20270101-concentracao1";
+import { aplicarDano } from "./dano-cura.js?v=20270101-concentracao1";
+import { testarSangramentoProfundo } from "./sangramento-status.js?v=20270101-concentracao1";
+import { aplicarEfeitoQuimicoAlvo } from "./banco-cenarios.js?v=20270101-concentracao1";
+import { responderReacaoPendente } from "./combate-reacao.js?v=20270101-concentracao1";
+import { montarGerenciadorCombate } from "../combate/gerenciador-combate.js?v=20270101-concentracao1";
+import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20270101-concentracao1";
 
 // `alvoUI` (opcional): { corpo, botoes } — monta a mesma tela de reação dentro
 // de um cartão (Painel de Ações Pendentes / Gerenciador de Combate) em vez do

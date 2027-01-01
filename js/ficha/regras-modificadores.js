@@ -1,6 +1,6 @@
 // CHUVA DE NEON — regras-modificadores (recortado do antigo regras.js)
-import { ehArma, ehAcessorioArma, slotsTomada, efeitoChip } from "../dados/dados-manual.js?v=20270101-p2k11";
-import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-p2k11";
+import { ehArma, ehAcessorioArma, slotsTomada, efeitoChip } from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-concentracao1";
 
 
 // Nomes das listas da ficha que carregam entidades com `modificadores`
@@ -21,9 +21,31 @@ function fontesDaFichaComConcentracao(ficha) {
     const fontes = FONTES_MODIFICADOR.map(f => ({ lista: (ficha && ficha[f.lista]) || {}, tipo: f.tipo }));
     const concentracoes = [];
     for (const [periciaId, pericia] of Object.entries((ficha && ficha.pericias) || {})) {
-        (pericia?.vinculos || []).forEach((vinculo, vinculoIndex) => {
-            if (!(Number(vinculo?.ponto) >= 3) || !Array.isArray(vinculo.modificadores)) return;
-            concentracoes.push({ id: periciaId, vinculo, vinculoIndex });
+        const vinculos = Array.isArray(pericia?.vinculos)
+            ? pericia.vinculos.map((v, i) => ({ vinculo: v, vinculoIndex: i }))
+            : Object.entries(pericia?.vinculos || {}).map(([i, v]) => ({ vinculo: v, vinculoIndex: Number(i) }));
+        vinculos.sort((a, b) => Number(a.vinculo?.ponto) - Number(b.vinculo?.ponto));
+        const alvosBonusJaIncluidos = new Set();
+        vinculos.forEach(({ vinculo, vinculoIndex }) => {
+            const ponto = Number(vinculo?.ponto);
+            if (!vinculo || ponto < 1 || ponto > 5) return;
+
+            let modificadores = Array.isArray(vinculo.modificadores) ? vinculo.modificadores : [];
+            if (ponto <= 2) {
+                const alvo = `pericia:${vinculo.pericia}`;
+                // Níveis 1 e 2 concedem um único +1 por perícia, não +1
+                // cumulativo por ponto. Se ambos apontarem para a mesma,
+                // só o vínculo de menor nível gera o checkbox.
+                if (alvosBonusJaIncluidos.has(alvo)) return;
+                alvosBonusJaIncluidos.add(alvo);
+                // Fichas antigas não têm o modificador salvo; sintetizamos
+                // o +1 e o primeiro toggle o persiste no caminho normal.
+                const existeBonus = modificadores.some(m => m && m.alvo === alvo && Number(m.valor) === 1 && m.ocasional);
+                if (!existeBonus) {
+                    modificadores = [...modificadores, { alvo, valor: 1, ocasional: true, ativoOcasional: false, _concentracaoPadrao: true }];
+                }
+            }
+            concentracoes.push({ id: periciaId, vinculo: { ...vinculo, modificadores }, vinculoIndex });
         });
     }
     fontes.push({ lista: null, tipo: "Especialização de Concentração", concentracoes });
@@ -139,10 +161,11 @@ export function coletarModificadores(ficha, diaIndiceAtual, horaAtualTexto) {
             const mods = entidade.modificadores || [];
             for (const m of mods) {
                 if (!m.alvo || !m.valor) continue;
-                // Modificadores de perícia vindos de especializações de
-                // Concentração (pontos 3–5) são acionados pelo checkbox
-                // específico da rolagem, não como bônus passivo.
-                if (fonte.concentracoes && m.alvo === `pericia:${entidade.pericia}`) continue;
+                // Modificadores da perícia vinculada aos pontos 3–5 de
+                // Concentração são acionados pelo checkbox específico da
+                // rolagem, não como bônus passivo. Pontos 1–2 passam pelo
+                // mecanismo normal de Ocasião Especial.
+                if (fonte.concentracoes && Number(entidade.ponto) >= 3 && m.alvo === `pericia:${entidade.pericia}`) continue;
                 // Modificador de Ocasião Especial (m.ocasional): representa
                 // um bônus/penalidade que só vale numa situação pontual
                 // descrita na especialização/vantagem (ex.: "a menos de 10
@@ -227,9 +250,10 @@ export function modificadoresOcasionaisDoAlvo(ficha, alvo) {
             if (entidade.implante?.subtipo === "chip" && !chipEstaAtivo(inventario, entidadeId)) continue;
             const mods = entidade.modificadores || [];
             mods.forEach((m, modIndex) => {
-                // Vínculos de Concentração para perícias já têm checkbox
-                // próprio na rolagem. Não duplicar como Ocasião Especial.
-                if (fonte.concentracoes && m?.alvo === `pericia:${entidade.pericia}`) return;
+                // Pontos 3–5 de Concentração mantêm seus checkboxes
+                // específicos. Pontos 1–2 usam o checkbox comum de
+                // Ocasião Especial e, por isso, não são filtrados aqui.
+                if (fonte.concentracoes && Number(entidade.ponto) >= 3 && m?.alvo === `pericia:${entidade.pericia}`) return;
                 if (!m || !m.ocasional || m.alvo !== alvo) return;
                 resultado.push({
                     lista: vinculoIndex === null ? fonte.lista : "pericias",
@@ -237,8 +261,10 @@ export function modificadoresOcasionaisDoAlvo(ficha, alvo) {
                     vinculoIndex,
                     modIndex,
                     valor: Number(m.valor) || 0,
+                    alvo: m.alvo,
                     ativo: !!m.ativoOcasional,
-                    origem: entidade.nome || `(${fonte.tipo} sem nome)`
+                    concentracaoPadrao: !!m._concentracaoPadrao,
+                    origem: fonte.concentracoes ? `Concentração (ponto ${entidade.ponto})` : (entidade.nome || `(${fonte.tipo} sem nome)`)
                 });
             });
         }

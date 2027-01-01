@@ -1,34 +1,34 @@
 // CHUVA DE NEON — tela-geral (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k11";
+import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { renderizarPerfil } from "./aba-perfil.js?v=20270101-p2k11";
-import { renderizarFinancas } from "./aba-financas.js?v=20270101-p2k11";
-import { renderizarVantagensDesvantagens } from "./aba-vantagens-desvantagens.js?v=20270101-p2k11";
-import { renderizarEspecializacoes } from "../pericias/aba-especializacoes.js?v=20270101-p2k11";
-import { renderizarTreinamento } from "../pericias/aba-treinamento.js?v=20270101-p2k11";
-import { renderizarAtributos } from "./aba-atributos.js?v=20270101-p2k11";
-import { renderizarReceitas } from "../oficina/aba-receitas.js?v=20270101-p2k11";
-import { renderizarPericias } from "../pericias/aba-pericias.js?v=20270101-p2k11";
-import { renderizarInventario } from "../inventario/aba-inventario.js?v=20270101-p2k11";
-import { renderizarVeiculos } from "../veiculos/aba-veiculos.js?v=20270101-p2k11";
-import { renderizarDarknetENotas } from "../darknet/aba-darknet.js?v=20270101-p2k11";
-import { renderizarCenarios } from "../cenario/aba-cenario.js?v=20270101-p2k11";
-import { renderizarLojas } from "../inventario/aba-lojas.js?v=20270101-p2k11";
-import { renderizarCombate } from "../combate/aba-combate.js?v=20270101-p2k11";
-import { renderizarAlertaIniciativaCombate } from "../combate/iniciativa-jogador.js?v=20270101-p2k11";
-import { renderizarImplantes } from "../saude/saude-implantes.js?v=20270101-p2k11";
-import { ATRIBUTOS_SECUNDARIOS } from "./regras-atributos.js?v=20270101-p2k11";
-import { coletarModificadores } from "./regras-modificadores.js?v=20270101-p2k11";
-import { rolarTesteReanimacao, DIFICULDADE_REANIMACAO } from "../base/regras-rolagem.js?v=20270101-p2k11";
-import { buscarPericiaPorNome, ehArma, ehExplosivo } from "../dados/dados-manual.js?v=20270101-p2k11";
-import { itemEhEquipavel } from "../inventario/regras-inventario.js?v=20270101-p2k11";
-import { registrarRolagem } from "./calendario.js?v=20270101-p2k11";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { caminhoBase, idAtivo, caminhoLista } from "./sincronizacao.js?v=20270101-p2k11";
-import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k11";
-import { modificadoresPenalidadeTemporizada, checarConsumoDeAcao, travarAcoesForaDoTurno } from "../combate/turnos-travas.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { renderizarPerfil } from "./aba-perfil.js?v=20270101-concentracao1";
+import { renderizarFinancas } from "./aba-financas.js?v=20270101-concentracao1";
+import { renderizarVantagensDesvantagens } from "./aba-vantagens-desvantagens.js?v=20270101-concentracao1";
+import { renderizarEspecializacoes } from "../pericias/aba-especializacoes.js?v=20270101-concentracao1";
+import { renderizarTreinamento } from "../pericias/aba-treinamento.js?v=20270101-concentracao1";
+import { renderizarAtributos } from "./aba-atributos.js?v=20270101-concentracao1";
+import { renderizarReceitas } from "../oficina/aba-receitas.js?v=20270101-concentracao1";
+import { renderizarPericias } from "../pericias/aba-pericias.js?v=20270101-concentracao1";
+import { renderizarInventario } from "../inventario/aba-inventario.js?v=20270101-concentracao1";
+import { renderizarVeiculos } from "../veiculos/aba-veiculos.js?v=20270101-concentracao1";
+import { renderizarDarknetENotas } from "../darknet/aba-darknet.js?v=20270101-concentracao1";
+import { renderizarCenarios } from "../cenario/aba-cenario.js?v=20270101-concentracao1";
+import { renderizarLojas } from "../inventario/aba-lojas.js?v=20270101-concentracao1";
+import { renderizarCombate } from "../combate/aba-combate.js?v=20270101-concentracao1";
+import { renderizarAlertaIniciativaCombate } from "../combate/iniciativa-jogador.js?v=20270101-concentracao1";
+import { renderizarImplantes } from "../saude/saude-implantes.js?v=20270101-concentracao1";
+import { ATRIBUTOS_SECUNDARIOS } from "./regras-atributos.js?v=20270101-concentracao1";
+import { coletarModificadores } from "./regras-modificadores.js?v=20270101-concentracao1";
+import { rolarTesteReanimacao, DIFICULDADE_REANIMACAO } from "../base/regras-rolagem.js?v=20270101-concentracao1";
+import { buscarPericiaPorNome, ehArma, ehExplosivo } from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { itemEhEquipavel } from "../inventario/regras-inventario.js?v=20270101-concentracao1";
+import { registrarRolagem } from "./calendario.js?v=20270101-concentracao1";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { caminhoBase, idAtivo, caminhoLista } from "./sincronizacao.js?v=20270101-concentracao1";
+import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-concentracao1";
+import { modificadoresPenalidadeTemporizada, checarConsumoDeAcao, travarAcoesForaDoTurno } from "../combate/turnos-travas.js?v=20270101-concentracao1";
 
 
 // Igual coletarModificadores(estado.fichaAtual), mas já injeta o dia atual do
@@ -171,7 +171,10 @@ export async function alternarModificadorOcasional(o, novoValor, baseAlvo = null
         const caminho = o.vinculoIndex !== undefined && o.vinculoIndex !== null
             ? `${baseAlvo || caminhoBase()}/${baseAlvo ? o.lista : caminhoLista(o.lista)}/${o.entidadeId}/vinculos/${o.vinculoIndex}/modificadores/${o.modIndex}`
             : `${baseAlvo || caminhoBase()}/${baseAlvo ? o.lista : caminhoLista(o.lista)}/${o.entidadeId}/modificadores/${o.modIndex}`;
-        await update(ref(db, caminho), { ativoOcasional: novoValor });
+        const dados = o.concentracaoPadrao
+            ? { alvo: o.alvo, valor: Number(o.valor) || 1, ocasional: true, ativoOcasional: novoValor }
+            : { ativoOcasional: novoValor };
+        await update(ref(db, caminho), dados);
     } catch (e) {
         toast("Não foi possível atualizar o modificador de ocasião especial. Tente de novo.", "erro");
     }

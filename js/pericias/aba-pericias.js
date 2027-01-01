@@ -25,21 +25,21 @@
 // o importe.
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k11";
-import { escapeHtml, textoDetalhamento, penalidadeTestesAtual, penalidadeEnergiaParaPericia, alternarModificadorOcasional } from "../ficha/tela-geral.js?v=20270101-p2k11";
-import { lerDeltaOcasionais, rolarComPossibilidadeDeOcasionais } from "./ocasiao-especial.js?v=20270101-p2k11";
-import { reducaoAcertarDaManobra, resolverAgarrar, resolverDesarmar, resolverDerrubar, resolverImobilizar, resolverImobilizarJiuJitsu, resolverQuebrarOssosJiuJitsu } from "../combate/manobras-corpo-a-corpo.js?v=20270101-p2k11";
-import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k11";
-import { abrirModalEscolhaEngenharia } from "./rolagem-testes.js?v=20270101-p2k11";
-import { contextoAlvo } from "../combate/selecao-alvos.js?v=20270101-p2k11";
-import { resolverDelimitarAlcance, resolverRetomarAlcance } from "../combate/manobras-distancia.js?v=20270101-p2k11";
-import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20270101-p2k11";
-import { calcularTotalPericia } from "../saude/regras-estado.js?v=20270101-p2k11";
-import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
-import { listaPericiasPorCategoria, buscarPericiaPorNome } from "../dados/dados-manual.js?v=20270101-p2k11";
-import { renderizarVinculosConcentracao, deltaConcentrado } from "./concentracao.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-concentracao1";
+import { escapeHtml, textoDetalhamento, penalidadeTestesAtual, penalidadeEnergiaParaPericia, alternarModificadorOcasional } from "../ficha/tela-geral.js?v=20270101-concentracao1";
+import { lerDeltaOcasionais, rolarComPossibilidadeDeOcasionais } from "./ocasiao-especial.js?v=20270101-concentracao1";
+import { reducaoAcertarDaManobra, resolverAgarrar, resolverDesarmar, resolverDerrubar, resolverImobilizar, resolverImobilizarJiuJitsu, resolverQuebrarOssosJiuJitsu } from "../combate/manobras-corpo-a-corpo.js?v=20270101-concentracao1";
+import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-concentracao1";
+import { abrirModalEscolhaEngenharia } from "./rolagem-testes.js?v=20270101-concentracao1";
+import { contextoAlvo } from "../combate/selecao-alvos.js?v=20270101-concentracao1";
+import { resolverDelimitarAlcance, resolverRetomarAlcance } from "../combate/manobras-distancia.js?v=20270101-concentracao1";
+import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20270101-concentracao1";
+import { calcularTotalPericia } from "../saude/regras-estado.js?v=20270101-concentracao1";
+import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
+import { listaPericiasPorCategoria, buscarPericiaPorNome } from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { renderizarVinculosConcentracao, deltaConcentrado } from "./concentracao.js?v=20270101-concentracao1";
 
 export function renderizarPericias(modificadoresPlanos) {
     const podeEditar = podeEditarPericiaAtributo();

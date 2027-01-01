@@ -1,17 +1,17 @@
 // CHUVA DE NEON — selecao-alvos (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20270101-p2k11";
-import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
-import { TIPOS_DANO, ehArma, ehArmaDeFogo, LOCAIS_MIRA, difModLocalMira } from "../dados/dados-manual.js?v=20270101-p2k11";
-import { listaArmasInventario } from "../inventario/regras-inventario.js?v=20270101-p2k11";
-import { marcarDispararAvancarUsado } from "../mestre/combate-turnos.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k11";
-import { htmlCheckboxesOcasionais, lerDeltaOcasionais, htmlCheckboxesOcasionaisDificuldade, lerDeltaOcasionaisDificuldade, ocasionaisDificuldadeAcertarDoGolpe, anexarDificuldadeNoCampoExtra, anexarOcasionaisNoCampoExtra } from "../pericias/ocasiao-especial.js?v=20270101-p2k11";
-import { reducaoAcertarDaManobra } from "./manobras-corpo-a-corpo.js?v=20270101-p2k11";
-import { resolverArremessar } from "./manobras-distancia.js?v=20270101-p2k11";
-import { pidDaFichaAberta } from "./turnos-travas.js?v=20270101-p2k11";
-import { htmlCheckboxConcentrado, deltaConcentrado } from "../pericias/concentracao.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20270101-concentracao1";
+import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
+import { TIPOS_DANO, ehArma, ehArmaDeFogo, LOCAIS_MIRA, difModLocalMira } from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { listaArmasInventario } from "../inventario/regras-inventario.js?v=20270101-concentracao1";
+import { marcarDispararAvancarUsado } from "../mestre/combate-turnos.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20270101-concentracao1";
+import { htmlCheckboxesOcasionais, lerDeltaOcasionais, htmlCheckboxesOcasionaisDificuldade, lerDeltaOcasionaisDificuldade, ocasionaisDificuldadeAcertarDoGolpe, anexarDificuldadeNoCampoExtra, anexarOcasionaisNoCampoExtra } from "../pericias/ocasiao-especial.js?v=20270101-concentracao1";
+import { reducaoAcertarDaManobra } from "./manobras-corpo-a-corpo.js?v=20270101-concentracao1";
+import { resolverArremessar } from "./manobras-distancia.js?v=20270101-concentracao1";
+import { pidDaFichaAberta } from "./turnos-travas.js?v=20270101-concentracao1";
+import { htmlCheckboxConcentrado, deltaConcentrado } from "../pericias/concentracao.js?v=20270101-concentracao1";
 
 
 // Contexto da ação que está esperando o jogador escolher um alvo no
@@ -437,10 +437,12 @@ export function abrirModalDispararAvancar() {
     }
     const opts = opcoes.map(([pid, p]) => `<option value="${pid}">${escapeHtml(p.nome)} (${p.tipo === "ficha" ? "jogador" : "NPC"})</option>`).join("");
     // Dificuldade: Acertar em Ocasião Especial (ver
-    // ocasionaisDificuldadeAcertarDoGolpe/htmlCheckboxesOcasionaisDificuldade
-    // acima) — mesmo checkbox de abrirModalSelecionarAlvo, embutido
-    // direto neste modal (que já tem seleção de alvo própria, não passa
-    // por abrirModalSelecionarAlvo) — os 2 disparos usam o mesmo delta.
+    // Ocasião Especial da perícia usada: usa o mesmo mecanismo de
+    // modificadores ocasionais das vantagens, inclusive o +1 de
+    // Concentração dos pontos 1–2.
+    const ocasionaisPericiaDisparo = modificadoresOcasionaisDaPericia(estado.fichaAtual, itemPistola.periciaUso);
+    const ocasionaisPericiaDisparoHtml = htmlCheckboxesOcasionais(ocasionaisPericiaDisparo, itemPistola.periciaUso);
+    // Dificuldade: Acertar (alvo separado dos bônus da perícia).
     const ocasionaisDificuldadeDisparo = ocasionaisDificuldadeAcertarDoGolpe(itemPistola.periciaUso);
     const ocasionaisDificuldadeDisparoHtml = ocasionaisDificuldadeDisparo.length
         ? `<div id="disparar-avancar-ocasionais-lista">${htmlCheckboxesOcasionaisDificuldade(ocasionaisDificuldadeDisparo)}</div>`
@@ -454,15 +456,15 @@ export function abrirModalDispararAvancar() {
         <p class="hint">2 disparos com "${escapeHtml(itemPistola.nome)}", fora da ordem de turno, usando a ação já reservada do seu 1º turno.</p>
         <label for="disparar-avancar-alvo-select">Alvo</label>
         <select id="disparar-avancar-alvo-select">${opts}</select>
+        <div id="disparar-avancar-pericia-ocasionais-lista">${ocasionaisPericiaDisparoHtml}${htmlCheckboxConcentrado(itemPistola.periciaUso)}</div>
         ${ocasionaisDificuldadeDisparoHtml}
-        ${htmlCheckboxConcentrado(itemPistola.periciaUso)}
         <button type="button" class="btn-lime" id="btn-confirmar-disparar-avancar" style="margin-top:10px;width:100%;">Disparar (2x)</button>
     `;
     modal.querySelector(".combate-fechar").addEventListener("click", () => modal.remove());
     modal.querySelector("#btn-confirmar-disparar-avancar").addEventListener("click", async () => {
         const alvoId = document.getElementById("disparar-avancar-alvo-select").value;
         const reducaoDificuldadeOcasional = lerDeltaOcasionaisDificuldade(modal.querySelector("#disparar-avancar-ocasionais-lista"), ocasionaisDificuldadeDisparo);
-        const bonusConcentracao = deltaConcentrado(modal);
+        const bonusConcentracao = lerDeltaOcasionais(modal.querySelector("#disparar-avancar-pericia-ocasionais-lista"), ocasionaisPericiaDisparo);
         modal.remove();
         await resolverDispararAvancar(alvoId, itemPistola, reducaoDificuldadeOcasional, bonusConcentracao);
     });

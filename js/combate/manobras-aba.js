@@ -1,16 +1,16 @@
 // CHUVA DE NEON — manobras-aba (recortado do antigo abas/combate.js)
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { escapeHtml, modificadoresAtuais, penalidadeEnergiaParaPericia, penalidadeTestesAtual, penalidadeEnergiaPara } from "../ficha/tela-geral.js?v=20270101-p2k11";
-import { tentarContraAtaqueDoAparar } from "../inventario/usar-item.js?v=20270101-p2k11";
-import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k11";
-import { abrirModalArremessar, abrirModalQuebrarOssosJJ, abrirModalSelecionarAlvo, abrirModalSelecionarAlvoAgarrar, abrirModalSelecionarAlvoDelimitar, abrirModalSelecionarAlvoDerrubar, abrirModalSelecionarAlvoDesarmar, abrirModalSelecionarAlvoImobilizar, abrirModalSelecionarAlvoImobilizarJJ, abrirModalSelecionarAlvoRetomar } from "./selecao-alvos.js?v=20270101-p2k11";
-import { combateTemParticipantes } from "./turnos-travas.js?v=20270101-p2k11";
-import { executarManobraEsquivar } from "../pericias/rolagem-testes.js?v=20270101-p2k11";
-import { atributoPrimarioEfetivo, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-p2k11";
-import { calcularDanoDesarmado } from "./regras-ataque.js?v=20270101-p2k11";
-import { calcularTotalPericia } from "../saude/regras-estado.js?v=20270101-p2k11";
-import { MANOBRAS_COMBATE, MANOBRA_ARREMESSAR_CQC, MANOBRA_IMOBILIZAR_CQC, MANOBRA_IMOBILIZAR_JIUJITSU, MANOBRA_QUEBRAR_OSSOS_JIUJITSU, bonusCQCDesarmar, bonusEsquivaBoxe, calcularEspecificidadeGolpe, ehGolpeDesarmadoComDano } from "../dados/dados-manual.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { escapeHtml, modificadoresAtuais, penalidadeEnergiaParaPericia, penalidadeTestesAtual, penalidadeEnergiaPara } from "../ficha/tela-geral.js?v=20270101-concentracao1";
+import { tentarContraAtaqueDoAparar } from "../inventario/usar-item.js?v=20270101-concentracao1";
+import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-concentracao1";
+import { abrirModalArremessar, abrirModalQuebrarOssosJJ, abrirModalSelecionarAlvo, abrirModalSelecionarAlvoAgarrar, abrirModalSelecionarAlvoDelimitar, abrirModalSelecionarAlvoDerrubar, abrirModalSelecionarAlvoDesarmar, abrirModalSelecionarAlvoImobilizar, abrirModalSelecionarAlvoImobilizarJJ, abrirModalSelecionarAlvoRetomar } from "./selecao-alvos.js?v=20270101-concentracao1";
+import { combateTemParticipantes } from "./turnos-travas.js?v=20270101-concentracao1";
+import { executarManobraEsquivar } from "../pericias/rolagem-testes.js?v=20270101-concentracao1";
+import { atributoPrimarioEfetivo, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
+import { calcularDanoDesarmado } from "./regras-ataque.js?v=20270101-concentracao1";
+import { calcularTotalPericia } from "../saude/regras-estado.js?v=20270101-concentracao1";
+import { MANOBRAS_COMBATE, MANOBRA_ARREMESSAR_CQC, MANOBRA_IMOBILIZAR_CQC, MANOBRA_IMOBILIZAR_JIUJITSU, MANOBRA_QUEBRAR_OSSOS_JIUJITSU, bonusCQCDesarmar, bonusEsquivaBoxe, calcularEspecificidadeGolpe, ehGolpeDesarmadoComDano } from "../dados/dados-manual.js?v=20270101-concentracao1";
 
 
 // Manobras de combate (lista fixa do manual). Cada perícia listada na

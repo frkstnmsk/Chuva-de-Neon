@@ -1,15 +1,15 @@
 // CHUVA DE NEON — aba-combate (recortado do antigo abas/combate.js)
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { escapeHtml, alternarEquipadaItem, modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k11";
-import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k11";
-import { armaUsaCarregador, carregarCamaraArma, recarregarArma, retirarCarregadorArma } from "../inventario/municao-acessorios.js?v=20270101-p2k11";
-import { iniciarUsoItem } from "../inventario/usar-item.js?v=20270101-p2k11";
-import { abrirModalSelecionarAlvo } from "./selecao-alvos.js?v=20270101-p2k11";
-import { combateTemParticipantes } from "./turnos-travas.js?v=20270101-p2k11";
-import { TIPOS_DANO, ESCALAS_ARMA, ehArma, ehArmaDeFogo, rotuloAlcanceArmaFogo, rotuloCalibre, rotuloClasseProtecao, rotuloPadraoRecuo } from "../dados/dados-manual.js?v=20270101-p2k11";
-import { itemPodeEquipar, itemPodeSerLevadoSolto, itemPodeUsar, listaArmasInventario, listaItensNasMaos, maosDisponiveis } from "../inventario/regras-inventario.js?v=20270101-p2k11";
-import { renderizarManobrasCombate } from "./manobras-aba.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { escapeHtml, alternarEquipadaItem, modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-concentracao1";
+import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-concentracao1";
+import { armaUsaCarregador, carregarCamaraArma, recarregarArma, retirarCarregadorArma } from "../inventario/municao-acessorios.js?v=20270101-concentracao1";
+import { iniciarUsoItem } from "../inventario/usar-item.js?v=20270101-concentracao1";
+import { abrirModalSelecionarAlvo } from "./selecao-alvos.js?v=20270101-concentracao1";
+import { combateTemParticipantes } from "./turnos-travas.js?v=20270101-concentracao1";
+import { TIPOS_DANO, ESCALAS_ARMA, ehArma, ehArmaDeFogo, rotuloAlcanceArmaFogo, rotuloCalibre, rotuloClasseProtecao, rotuloPadraoRecuo } from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { itemPodeEquipar, itemPodeSerLevadoSolto, itemPodeUsar, listaArmasInventario, listaItensNasMaos, maosDisponiveis } from "../inventario/regras-inventario.js?v=20270101-concentracao1";
+import { renderizarManobrasCombate } from "./manobras-aba.js?v=20270101-concentracao1";
 
 // abas/combate.js
 // ---------------------------------------------------------------------

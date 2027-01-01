@@ -1,14 +1,14 @@
 // CHUVA DE NEON — aba-cenario (recortado do antigo abas/cenario.js)
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { el } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k11";
-import { arrombarVeiculoCenario } from "../inventario/usar-item.js?v=20270101-p2k11";
-import { abrirModalMecanicoVeiculoTerceiro, abrirModalManobraVeiculo } from "../veiculos/veiculo-mecanico-manobras.js?v=20270101-p2k11";
-import { pegarItemCenario, pegarDinheiroCenario, testarDirigirVeiculosPerseguicao, tentarRotaFugaPerseguicao } from "../veiculos/veiculo-cenario.js?v=20270101-p2k11";
-import { rotuloTag, rotuloTipoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20270101-p2k11";
-import { ouvirCenarios } from "../mestre/banco-cenarios.js?v=20270101-p2k11";
-import { ouvirPerseguicaoAtiva } from "../mestre/banco-perseguicao.js?v=20270101-p2k11";
-import { montarGerenciadorCenario } from "./gerenciador-cenario.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { el } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-concentracao1";
+import { arrombarVeiculoCenario } from "../inventario/usar-item.js?v=20270101-concentracao1";
+import { abrirModalMecanicoVeiculoTerceiro, abrirModalManobraVeiculo } from "../veiculos/veiculo-mecanico-manobras.js?v=20270101-concentracao1";
+import { pegarItemCenario, pegarDinheiroCenario, testarDirigirVeiculosPerseguicao, tentarRotaFugaPerseguicao } from "../veiculos/veiculo-cenario.js?v=20270101-concentracao1";
+import { rotuloTag, rotuloTipoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20270101-concentracao1";
+import { ouvirCenarios } from "../mestre/banco-cenarios.js?v=20270101-concentracao1";
+import { ouvirPerseguicaoAtiva } from "../mestre/banco-perseguicao.js?v=20270101-concentracao1";
+import { montarGerenciadorCenario } from "./gerenciador-cenario.js?v=20270101-concentracao1";
 
 // abas/cenario.js
 // ---------------------------------------------------------------------

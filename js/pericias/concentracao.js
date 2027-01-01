@@ -1,12 +1,12 @@
 // CHUVA DE NEON — vínculos nativos da perícia Concentração.
-import { db } from "../base/firebase-config.js?v=20270101-p2k11";
+import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k11";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-p2k11";
-import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k11";
-import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-concentracao1";
+import { toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-concentracao1";
+import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-concentracao1";
+import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-concentracao1";
 
 const NOME = "Concentração";
 const comoLista = valor => Array.isArray(valor) ? valor : (valor && typeof valor === "object" ? Object.keys(valor).sort((a, b) => Number(a) - Number(b)).map(k => valor[k]) : []);
@@ -44,10 +44,8 @@ export function htmlCheckboxConcentrado(nomePericia, ficha = estado.fichaAtual) 
     if (!alvo) return "";
     const vinculos = vinculosConcentracao(ficha).filter(v => normalizarNomePericia(v.pericia) === alvo);
     const partes = [];
-    // Pontos 1–2: bônus fixo de +1 quando o jogador declara que está concentrado.
-    if (vinculos.some(v => Number(v.ponto) <= 2)) {
-        partes.push(`<label class="checkbox-inline" style="display:block;margin-top:8px;"><input type="checkbox" class="rolagem-concentrado"> Concentrado (+1)</label>`);
-    }
+    // Pontos 1–2 não criam checkbox próprio: o +1 é cadastrado como
+    // modificador de Ocasião Especial e exibido pelo mecanismo comum.
     // Pontos 3–5: cada especialização vinculada à perícia tem seu próprio
     // acionador na rolagem. Os modificadores não são passivos: só entram
     // quando o jogador marca a especialização correspondente.
@@ -141,7 +139,9 @@ export function abrirEditorVinculoConcentracao(ponto = null, existente = null, c
         }
         const nome = nivelEspecial ? modal.querySelector("#concentracao-nome").value.trim() : "";
         const descricao = nivelEspecial ? modal.querySelector("#concentracao-descricao").value.trim() : "";
-        const modificadores = nivelEspecial ? [...modal.querySelectorAll("#concentracao-lista-modificadores .modificador-row")].map(row => ({ alvo: row.querySelector(".mod-alvo").value, valor: Number(row.querySelector(".mod-valor").value) || 0, ...(row.querySelector(".mod-ocasional").checked ? { ocasional: true, ativoOcasional: false } : {}) })).filter(m => m.alvo && m.valor !== 0) : [];
+        const modificadores = nivelEspecial
+            ? [...modal.querySelectorAll("#concentracao-lista-modificadores .modificador-row")].map(row => ({ alvo: row.querySelector(".mod-alvo").value, valor: Number(row.querySelector(".mod-valor").value) || 0, ...(row.querySelector(".mod-ocasional").checked ? { ocasional: true, ativoOcasional: false } : {}) })).filter(m => m.alvo && m.valor !== 0)
+            : [{ alvo: `pericia:${nomePericia}`, valor: 1, ocasional: true, ativoOcasional: false }];
         if (nivelEspecial && !nome) { toast("Dê um nome à especialização.", "erro"); return; }
         if (!existente && !estado.isMestre && !confirm("Criar este vínculo? Depois de salvo, somente o Mestre poderá alterá-lo ou removê-lo.")) return;
         const atual = estado.fichaAtual.pericias[idConcentracao];

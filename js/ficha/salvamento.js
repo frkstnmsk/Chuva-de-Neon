@@ -1,18 +1,18 @@
 // CHUVA DE NEON — salvamento (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k11";
+import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
 import { ref, set, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k11";
-import { renderizarAtributos } from "./aba-atributos.js?v=20270101-p2k11";
-import { renderizarInventario } from "../inventario/aba-inventario.js?v=20270101-p2k11";
-import { calcularDerivados } from "./regras-modificadores.js?v=20270101-p2k11";
-import { criarCategoriaCustom, criarSubcategoriaCustom } from "../inventario/regras-inventario.js?v=20270101-p2k11";
-import { CAMPOS_SO_MESTRE } from "./constantes-ficha.js?v=20270101-p2k11";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k11";
-import { caminhoBase, idAtivo } from "./sincronizacao.js?v=20270101-p2k11";
-import { podeEditarPericiaAtributo } from "./permissoes-receitas.js?v=20270101-p2k11";
-import { modificadoresAtuais, maximoComOverride } from "./tela-geral.js?v=20270101-p2k11";
-import { abrirModalNovo } from "../inventario/janela-base.js?v=20270101-p2k11";
-import { verificarLevelUpPendente } from "./assistente-levelup.js?v=20270101-p2k11";
+import { estado } from "../base/estado.js?v=20270101-concentracao1";
+import { renderizarAtributos } from "./aba-atributos.js?v=20270101-concentracao1";
+import { renderizarInventario } from "../inventario/aba-inventario.js?v=20270101-concentracao1";
+import { calcularDerivados } from "./regras-modificadores.js?v=20270101-concentracao1";
+import { criarCategoriaCustom, criarSubcategoriaCustom } from "../inventario/regras-inventario.js?v=20270101-concentracao1";
+import { CAMPOS_SO_MESTRE } from "./constantes-ficha.js?v=20270101-concentracao1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
+import { caminhoBase, idAtivo } from "./sincronizacao.js?v=20270101-concentracao1";
+import { podeEditarPericiaAtributo } from "./permissoes-receitas.js?v=20270101-concentracao1";
+import { modificadoresAtuais, maximoComOverride } from "./tela-geral.js?v=20270101-concentracao1";
+import { abrirModalNovo } from "../inventario/janela-base.js?v=20270101-concentracao1";
+import { verificarLevelUpPendente } from "./assistente-levelup.js?v=20270101-concentracao1";
 
 
 // Determinações — renderizarDeterminacoes/configurarRolagemDeterminacoes
