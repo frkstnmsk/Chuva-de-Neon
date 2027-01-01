@@ -114,6 +114,13 @@
     margin-bottom: 8px;
 }
 
+/* Os atributos primários precisam de espaço para nome, botão de rolagem
+   e campo numérico. Com o mínimo antigo (190px), o conteúdo ultrapassava
+   o cartão em larguras intermediárias. Recursos vitais mantêm o grid menor. */
+.grid-atributos {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+
 .attr-card {
     background: #000;
     border: var(--border-style);
@@ -124,8 +131,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    min-width: 0;
+    box-sizing: border-box;
 }
 .attr-card label {
+    flex: 1 1 auto;
+    min-width: 0;
     margin-bottom: 0;
     color: var(--text-main);
     font-family: var(--font-display);
@@ -135,6 +146,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    flex: 0 0 auto;
 }
 .btn-rolar {
     padding: 6px 9px;
@@ -148,9 +160,11 @@
     padding: 5px 9px;
 }
 .attr-card input[type="number"] {
-    width: 64px;
+    width: 52px;
+    min-width: 52px;
+    box-sizing: border-box;
     text-align: center;
-    padding: 6px;
+    padding: 6px 4px;
 }
 .attr-card.calculado {
     border-left-color: var(--neon-lime);
