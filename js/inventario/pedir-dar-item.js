@@ -1,14 +1,14 @@
 // CHUVA DE NEON — pedir-dar-item (recortado do antigo abas/inventario.js)
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { abrirModalEdicao, abrirModalNovo } from "./janela-base.js?v=20270101-p2k5";
-import { contextoDarItem } from "./usar-item.js?v=20270101-p2k5";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k5";
-import { transferirItemEntreFichas, lerMoverItemLivre } from "../mestre/transferir-item.js?v=20270101-p2k5";
-import { listaCategorias, nomeCategoria } from "./regras-inventario.js?v=20270101-p2k5";
-import { rotuloTag } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { buscarItensGlobaisPorNome } from "../dados/itens-globais.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { abrirModalEdicao, abrirModalNovo } from "./janela-base.js?v=20270101-p2k7";
+import { contextoDarItem } from "./usar-item.js?v=20270101-p2k7";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k7";
+import { transferirItemEntreFichas, lerMoverItemLivre } from "../mestre/transferir-item.js?v=20270101-p2k7";
+import { listaCategorias, nomeCategoria } from "./regras-inventario.js?v=20270101-p2k7";
+import { rotuloTag } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { buscarItensGlobaisPorNome } from "../dados/itens-globais.js?v=20270101-p2k7";
 
 
 // ---------------------------------------------------------------------

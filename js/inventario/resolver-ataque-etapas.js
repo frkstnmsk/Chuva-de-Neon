@@ -1,20 +1,20 @@
 // CHUVA DE NEON — resolver-ataque-etapas (partes de resolverAtaque)
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { cobraKaiCriticoAutomatico, ignorarArmaduraForcaBruta, penalidadeEsquivarContraForcaBruta, bloqueioContraForcaBruta, bonusCQC1x1, ehFacaOuAdaga, bonusCQCFacaAdaga, modificadorRecuo, baseDificuldadeAtaque, alvoTemArteMarcialTreinada, ESCALAS_ARMA, buscarPericiaPorNome, TIPOS_DANO, PERICIAS_ARMA_BRANCA, ehDanoPerfurante, localMiraPorKey, ehDanoCortante, ehDanoContundente } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { atributoPrimarioEfetivo, somaModificadoresPara, calcularDerivados } from "../ficha/regras-modificadores.js?v=20270101-p2k5";
-import { modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { combateComIniciativaAtivo, pidDaFichaAberta } from "../combate/turnos-travas.js?v=20270101-p2k5";
-import { proximoNumeroDisparo } from "./ataque-estados.js?v=20270101-p2k5";
-import { carregarAlvo } from "../combate/alvo.js?v=20270101-p2k5";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { calcularDificuldadeArmaFogo, atributoDefesaPorPericia, calcularDificuldadeDefesaJogador, calcularDanoDesarmado, calcularDanoTotalArma } from "../combate/regras-ataque.js?v=20270101-p2k5";
-import { abrirReacaoPendente } from "../mestre/combate-reacao.js?v=20270101-p2k5";
-import { testarSangramento, registrarFeridasDeSangramento, testarSangramentoProfundo } from "../mestre/sangramento-status.js?v=20270101-p2k5";
-import { criarFerida } from "../saude/regras-saude.js?v=20270101-p2k5";
-import { dificuldadeDesmaio, DIFICULDADE_BASE_DESMAIO } from "../base/regras-rolagem.js?v=20270101-p2k5";
-import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20270101-p2k5";
-import { chanceFeridaPorDano } from "../saude/regras-ferimentos.js?v=20270101-p2k5";
-import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { cobraKaiCriticoAutomatico, ignorarArmaduraForcaBruta, penalidadeEsquivarContraForcaBruta, bloqueioContraForcaBruta, bonusCQC1x1, ehFacaOuAdaga, bonusCQCFacaAdaga, modificadorRecuo, baseDificuldadeAtaque, alvoTemArteMarcialTreinada, ESCALAS_ARMA, buscarPericiaPorNome, TIPOS_DANO, PERICIAS_ARMA_BRANCA, ehDanoPerfurante, localMiraPorKey, ehDanoCortante, ehDanoContundente } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { atributoPrimarioEfetivo, somaModificadoresPara, calcularDerivados } from "../ficha/regras-modificadores.js?v=20270101-p2k7";
+import { modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { combateComIniciativaAtivo, pidDaFichaAberta } from "../combate/turnos-travas.js?v=20270101-p2k7";
+import { proximoNumeroDisparo } from "./ataque-estados.js?v=20270101-p2k7";
+import { carregarAlvo } from "../combate/alvo.js?v=20270101-p2k7";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { calcularDificuldadeArmaFogo, atributoDefesaPorPericia, calcularDificuldadeDefesaJogador, calcularDanoDesarmado, calcularDanoTotalArma } from "../combate/regras-ataque.js?v=20270101-p2k7";
+import { abrirReacaoPendente } from "../mestre/combate-reacao.js?v=20270101-p2k7";
+import { testarSangramento, registrarFeridasDeSangramento, testarSangramentoProfundo } from "../mestre/sangramento-status.js?v=20270101-p2k7";
+import { criarFerida } from "../saude/regras-saude.js?v=20270101-p2k7";
+import { dificuldadeDesmaio, DIFICULDADE_BASE_DESMAIO } from "../base/regras-rolagem.js?v=20270101-p2k7";
+import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20270101-p2k7";
+import { chanceFeridaPorDano } from "../saude/regras-ferimentos.js?v=20270101-p2k7";
+import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20270101-p2k7";
 
 export async function prepararModificadoresAtaque({ it, opcoes, nomePericia, armaConfig, ehFogo }) {
   const situacional = ehFogo ? (opcoes.situacional || {}) : {};

@@ -1,15 +1,16 @@
 // CHUVA DE NEON — assistente-criacao (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k5";
+import { db } from "../base/firebase-config.js?v=20270101-p2k7";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-p2k5";
-import { calcularDerivados } from "./regras-modificadores.js?v=20270101-p2k5";
-import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { funcaoDe, calcularPontosAtributoTotais, aplicarAtributosFixosFuncao, aplicarItemPericiaInicialFuncao, opcoesPericiaFuncao, pontosFuncaoDe, LIMITES_CRIACAO, pontosBonusPorDesvantagens, MAX_DESVANTAGENS, listaFuncoes } from "./criacao.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { caminhoBase, pausarSync, retornarSync } from "./sincronizacao.js?v=20270101-p2k5";
-import { modificadoresAtuais, renderizarTudo, escapeHtml } from "./tela-geral.js?v=20270101-p2k5";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-p2k7";
+import { calcularDerivados } from "./regras-modificadores.js?v=20270101-p2k7";
+import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { funcaoDe, calcularPontosAtributoTotais, aplicarAtributosFixosFuncao, aplicarItemPericiaInicialFuncao, opcoesPericiaFuncao, pontosFuncaoDe, LIMITES_CRIACAO, pontosBonusPorDesvantagens, MAX_DESVANTAGENS, listaFuncoes } from "./criacao.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { caminhoBase, pausarSync, retornarSync } from "./sincronizacao.js?v=20270101-p2k7";
+import { modificadoresAtuais, renderizarTudo, escapeHtml } from "./tela-geral.js?v=20270101-p2k7";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k7";
+import { renderizarVinculosConcentracao, pontosConcentracaoPendentes } from "../pericias/concentracao.js?v=20270101-p2k7";
 
 
 // montarGerenciadorCombate foi movida pra abas/combate.js no Passo
@@ -319,6 +320,7 @@ function montarSeletorPericiasGenerico(c, campoPontos, restricaoNomes, onMudou, 
         grid.appendChild(linha);
     });
     destino.appendChild(grid);
+    renderizarVinculosConcentracao(destino);
     const hint = document.createElement("p");
     hint.className = "hint";
     hint.innerText = `Limite por perícia aqui: ${limite}.`;
@@ -465,6 +467,11 @@ function renderEtapaRevisao() {
 
     botaoCriacao("← Voltar", "btn-ghost", () => { c.etapa = 5; salvarEstadoCriacao(); renderEtapaCriacao(); });
     botaoCriacao("Confirmar e começar a jogar", "btn-lime", async () => {
+        const pendentesConcentracao = pontosConcentracaoPendentes();
+        if (pendentesConcentracao.length) {
+            toast(`Vincule todos os pontos de Concentração antes de concluir a criação. Pendentes: ${pendentesConcentracao.join(", ")}.`, "erro");
+            return;
+        }
         c.concluida = true;
         estado.fichaAtual.dados.criacaoConcluida = true;
         estado.fichaAtual.dados.funcao = c.funcaoEscolhida; // persiste a função nos dados da ficha

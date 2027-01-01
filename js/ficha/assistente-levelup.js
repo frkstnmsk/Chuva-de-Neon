@@ -1,17 +1,18 @@
 // CHUVA DE NEON — assistente-levelup (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k5";
+import { db } from "../base/firebase-config.js?v=20270101-p2k7";
 import { ref, set, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-p2k5";
-import { MAX_ATRIBUTO_JOGO } from "../base/regras-rolagem.js?v=20270101-p2k5";
-import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { iniciarLevelUpSeNecessario, confirmarPassoAtributo, executarPassoDadoVida, gastarPontoPericiaLevelUp, finalizarLevelUp, podeComprarEspecializacao, gastarPontoEspecializacaoLevelUp } from "./levelup.js?v=20270101-p2k5";
-import { registrarRolagem } from "./calendario.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k5";
-import { escapeHtml } from "./tela-geral.js?v=20270101-p2k5";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k5";
-import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-p2k7";
+import { MAX_ATRIBUTO_JOGO } from "../base/regras-rolagem.js?v=20270101-p2k7";
+import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { iniciarLevelUpSeNecessario, confirmarPassoAtributo, executarPassoDadoVida, gastarPontoPericiaLevelUp, finalizarLevelUp, podeComprarEspecializacao, gastarPontoEspecializacaoLevelUp } from "./levelup.js?v=20270101-p2k7";
+import { registrarRolagem } from "./calendario.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k7";
+import { escapeHtml } from "./tela-geral.js?v=20270101-p2k7";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k7";
+import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k7";
+import { renderizarVinculosConcentracao, pontosConcentracaoPendentes } from "../pericias/concentracao.js?v=20270101-p2k7";
 
 
 // =====================================================================
@@ -194,6 +195,7 @@ function renderPassoLevelUp() {
                             if (gastarPontoEspecializacaoLevelUp(estado.fichaAtual, p.nome)) {
                                 await salvarEstadoLevelUp();
                                 renderPassoLevelUp();
+                                toast("Especialização comprada. Escreva ela na aba Especializações depois do Level Up.");
                             }
                         });
                     } else {
@@ -239,6 +241,11 @@ function renderPassoLevelUp() {
             const btn = document.createElement("button");
             btn.className = "btn-lime"; btn.type = "button"; btn.innerText = "Finalizar Level Up";
             btn.addEventListener("click", async () => {
+                const pendentesConcentracao = pontosConcentracaoPendentes();
+                if (pendentesConcentracao.length) {
+                    toast(`Vincule todos os pontos de Concentração antes de finalizar o Level Up. Pendentes: ${pendentesConcentracao.join(", ")}.`, "erro");
+                    return;
+                }
                 finalizarLevelUp(estado.fichaAtual);
                 await salvarEstadoLevelUp(); // levelUpPendente = null aqui apaga a chave no update()
                 el.modalLevelup.classList.remove("active");
@@ -246,5 +253,6 @@ function renderPassoLevelUp() {
             });
             el.levelupBotoes.appendChild(btn);
         }
+        renderizarVinculosConcentracao(el.levelupCorpo);
     }
 }

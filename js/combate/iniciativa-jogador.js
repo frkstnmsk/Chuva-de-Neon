@@ -1,17 +1,17 @@
 // CHUVA DE NEON — iniciativa-jogador (recortado do antigo abas/combate.js)
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { el } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { escapeHtml, badgeEstadoEnergiaCombate, badgeEstadoSaudeCombate, badgeInfeccaoCombate, badgeStatusAtivosCombate } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { abrirModalDispararAvancar } from "./selecao-alvos.js?v=20270101-p2k5";
-import { avaliarReacaoPendente, travarAcoesForaDoTurno, combateComIniciativaAtivo, meuParticipanteIdCombate } from "./turnos-travas.js?v=20270101-p2k5";
-import { tentarLevantarDerrubado } from "./manobras-corpo-a-corpo.js?v=20270101-p2k5";
-import { tentarLibertarImobilizado } from "./manobras-distancia.js?v=20270101-p2k5";
-import { montarPainelAcoesPendentes, atualizarBadgePendentesLateral } from "../mestre/acoes-pendentes.js?v=20270101-p2k5";
-import { atualizarStatusTopoCarrossel } from "../ficha/aba-atributos.js?v=20270101-p2k5";
-import { ouvirCombateAtivo } from "../mestre/combate-iniciativa.js?v=20270101-p2k5";
-import { ouvirAvisoTorniquete, descartarAvisoTorniquete } from "../mestre/passar-dia.js?v=20270101-p2k5";
-import { soltarAgarrado } from "../mestre/combate-condicoes.js?v=20270101-p2k5";
-import { montarGerenciadorCombate } from "./gerenciador-combate.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { el } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { escapeHtml, badgeEstadoEnergiaCombate, badgeEstadoSaudeCombate, badgeInfeccaoCombate, badgeStatusAtivosCombate } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { abrirModalDispararAvancar } from "./selecao-alvos.js?v=20270101-p2k7";
+import { avaliarReacaoPendente, travarAcoesForaDoTurno, combateComIniciativaAtivo, meuParticipanteIdCombate } from "./turnos-travas.js?v=20270101-p2k7";
+import { tentarLevantarDerrubado } from "./manobras-corpo-a-corpo.js?v=20270101-p2k7";
+import { tentarLibertarImobilizado } from "./manobras-distancia.js?v=20270101-p2k7";
+import { montarPainelAcoesPendentes, atualizarBadgePendentesLateral } from "../mestre/acoes-pendentes.js?v=20270101-p2k7";
+import { atualizarStatusTopoCarrossel } from "../ficha/aba-atributos.js?v=20270101-p2k7";
+import { ouvirCombateAtivo } from "../mestre/combate-iniciativa.js?v=20270101-p2k7";
+import { ouvirAvisoTorniquete, descartarAvisoTorniquete } from "../mestre/passar-dia.js?v=20270101-p2k7";
+import { soltarAgarrado } from "../mestre/combate-condicoes.js?v=20270101-p2k7";
+import { montarGerenciadorCombate } from "./gerenciador-combate.js?v=20270101-p2k7";
 
 
 // =====================================================================

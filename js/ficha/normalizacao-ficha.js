@@ -1,9 +1,9 @@
 // CHUVA DE NEON — normalizacao-ficha (recortado do antigo normalizacao.js)
-import { buscarPericiaPorNome } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { deltaModificadoresOverrideNpc } from "../mestre/npc-detalhado.js?v=20270101-p2k5";
-import { normalizarDarknetCredenciais, normalizarDeterminacoes } from "./normalizacao-darknet.js?v=20270101-p2k5";
-import { normalizarVeiculos } from "./normalizacao-veiculos.js?v=20270101-p2k5";
-import { normalizarInventario, normalizarCompartimentos } from "./normalizacao-inventario.js?v=20270101-p2k5";
+import { buscarPericiaPorNome } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { deltaModificadoresOverrideNpc } from "../mestre/npc-detalhado.js?v=20270101-p2k7";
+import { normalizarDarknetCredenciais, normalizarDeterminacoes } from "./normalizacao-darknet.js?v=20270101-p2k7";
+import { normalizarVeiculos } from "./normalizacao-veiculos.js?v=20270101-p2k7";
+import { normalizarInventario, normalizarCompartimentos } from "./normalizacao-inventario.js?v=20270101-p2k7";
 
 // =====================================================================
 // CHUVA DE NEON — Normalização / migração de ficha
@@ -255,6 +255,7 @@ function normalizarPericias(lista) {
             descricao: p.descricao || "",
             modificadores: p.modificadores || [],
             especializacoes: Array.isArray(p.especializacoes) ? p.especializacoes : [],
+            vinculos: Array.isArray(p.vinculos) ? p.vinculos : [],
             legado: !oficial // marca perícias fora da lista fechada (criadas antes da migração)
         };
     }
@@ -294,6 +295,7 @@ export function normalizarNpcComoFicha(npcId, raw) {
             descricao: p.descricao || "",
             modificadores: p.modificadores || [],
             especializacoes: Array.isArray(p.especializacoes) ? p.especializacoes : [],
+            vinculos: Array.isArray(p.vinculos) ? p.vinculos : [],
             legado: !buscarPericiaPorNome(p.nome)
         };
     }

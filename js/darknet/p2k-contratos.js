@@ -2,10 +2,10 @@
 // Rolagem com sucesso gera um contrato (nível 1 a 5) que fica na fila do
 // Mestre. Quando ele confirma, a pontuação (= nível) e o pagamento (se
 // houver) caem direto na ficha.
-import { db } from "../base/firebase-config.js?v=20270101-p2k5";
+import { db } from "../base/firebase-config.js?v=20270101-p2k7";
 import { ref, get, set, update, push, serverTimestamp, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa, obterMesaIdAtual } from "../base/mesa.js?v=20270101-p2k5";
-import { todosOsSaldos, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, subtipoSaldoDoId, arredondarMoeda } from "../dados/dados-saldos.js?v=20270101-p2k5";
+import { caminhoMesa, obterMesaIdAtual } from "../base/mesa.js?v=20270101-p2k7";
+import { todosOsSaldos, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, subtipoSaldoDoId, arredondarMoeda } from "../dados/dados-saldos.js?v=20270101-p2k7";
 
 export const DIFICULDADE_P2K = 15;
 

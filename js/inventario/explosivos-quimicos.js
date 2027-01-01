@@ -1,17 +1,18 @@
 // CHUVA DE NEON — explosivos-quimicos (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k5";
+import { db } from "../base/firebase-config.js?v=20270101-p2k7";
 import { ref, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { modificadoresOcasionaisDaPericia, extrairDuracaoHorasDaDescricao } from "../ficha/regras-modificadores.js?v=20270101-p2k5";
-import { adicionarExplosivoCenario, adicionarQuimicoCenario } from "../mestre/banco-cenarios.js?v=20270101-p2k5";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k5";
-import { escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { rolarERegistrar, modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-p2k5";
-import { moduloAcopladoDe, moduloEfetivoDoExplosivo } from "./municao-acessorios.js?v=20270101-p2k5";
-import { htmlCheckboxesOcasionais, lerDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k5";
-import { cenarioAtualDoPersonagem } from "../saude/implantes-cirurgia.js?v=20270101-p2k5";
-import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { modificadoresOcasionaisDaPericia, extrairDuracaoHorasDaDescricao } from "../ficha/regras-modificadores.js?v=20270101-p2k7";
+import { adicionarExplosivoCenario, adicionarQuimicoCenario } from "../mestre/banco-cenarios.js?v=20270101-p2k7";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k7";
+import { escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { rolarERegistrar, modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-p2k7";
+import { moduloAcopladoDe, moduloEfetivoDoExplosivo } from "./municao-acessorios.js?v=20270101-p2k7";
+import { htmlCheckboxesOcasionais, lerDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k7";
+import { cenarioAtualDoPersonagem } from "../saude/implantes-cirurgia.js?v=20270101-p2k7";
+import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20270101-p2k7";
+import { htmlCheckboxConcentrado } from "../pericias/concentracao.js?v=20270101-p2k7";
 
 
 // "Usar" um item Explosivo = ARMAR (manual pg. 81-82): diferente de
@@ -57,7 +58,7 @@ export function abrirModalArmarExplosivo(it, modificadoresPlanos) {
                 ? `Módulo de detonação: <strong>${escapeHtml(modulo.nome)}</strong>${modulo.efeito ? ` — ${escapeHtml(modulo.efeito)}` : ""}`
                 : "Nenhum módulo de detonação cadastrado neste item — o Mestre decide como ele detona."}
         </p>
-        <div id="explosivo-ocasionais-lista">${htmlCheckboxesOcasionais(ocasionaisExplosivo, nomePericia)}</div>
+        <div id="explosivo-ocasionais-lista">${htmlCheckboxesOcasionais(ocasionaisExplosivo, nomePericia)}${htmlCheckboxConcentrado(nomePericia)}</div>
         <div class="modal-btns">
             <button type="button" class="btn-lime" id="btn-confirmar-armar-explosivo">Armar (rolar ${escapeHtml(nomePericia)})</button>
         </div>
@@ -154,7 +155,7 @@ export function abrirModalUsarQuimicoArea(it, modificadoresPlanos) {
             ${cfg.raio ? `Raio: <strong>${cfg.raio}m</strong> — aplique manualmente a quem estiver na área quando o Mestre liberar.<br>` : ""}
             Dificuldade de uso: <strong>${cfg.dificuldadeUsar || "não definida"}</strong> (perícia ${escapeHtml(nomePericia)}).
         </p>
-        <div id="quimico-ocasionais-lista">${htmlCheckboxesOcasionais(ocasionaisQuimico, nomePericia)}</div>
+        <div id="quimico-ocasionais-lista">${htmlCheckboxesOcasionais(ocasionaisQuimico, nomePericia)}${htmlCheckboxConcentrado(nomePericia)}</div>
         <div class="modal-btns">
             <button type="button" class="btn-lime" id="btn-confirmar-usar-quimico">Usar (rolar ${escapeHtml(nomePericia)})</button>
         </div>

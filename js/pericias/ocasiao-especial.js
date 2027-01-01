@@ -1,11 +1,12 @@
 // CHUVA DE NEON — ocasiao-especial (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k5";
-import { periciaUsoComoArray, ehFerramentaCriacaoGeral, PERICIAS_FERRAMENTA_CRIACAO } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { itemPodeUsarEmCasa } from "../inventario/regras-inventario.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { alternarModificadorOcasional, escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { rolarERegistrar, modificadorDePericiaComPenalidade } from "./rolagem-testes.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k7";
+import { periciaUsoComoArray, ehFerramentaCriacaoGeral, PERICIAS_FERRAMENTA_CRIACAO } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { itemPodeUsarEmCasa } from "../inventario/regras-inventario.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { alternarModificadorOcasional, escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { rolarERegistrar, modificadorDePericiaComPenalidade } from "./rolagem-testes.js?v=20270101-p2k7";
+import { htmlCheckboxConcentrado, deltaConcentrado } from "./concentracao.js?v=20270101-p2k7";
 
 
 // ---------------------------------------------------------------------
@@ -50,7 +51,7 @@ export function lerDeltaOcasionais(container, ocasionais, baseAlvo = null) {
             alternarModificadorOcasional(o, chk.checked, baseAlvo);
         }
     });
-    return delta;
+    return delta + deltaConcentrado(container);
 }
 
 // ---------------------------------------------------------------------
@@ -88,7 +89,7 @@ export function lerDeltaOcasionaisDificuldade(container, ocasionais) {
             alternarModificadorOcasional(o, chk.checked);
         }
     });
-    return delta;
+    return delta + deltaConcentrado(container);
 }
 
 // Junta os dois alvos possíveis de "Dificuldade: Acertar" (geral +
@@ -121,9 +122,10 @@ export function anexarDificuldadeNoCampoExtra(nomePericia) {
 
 export function anexarOcasionaisNoCampoExtra(nomePericia) {
     const ocasionais = modificadoresOcasionaisDaPericia(estado.fichaAtual, nomePericia);
-    if (ocasionais.length) {
+    const concentradoHtml = htmlCheckboxConcentrado(nomePericia);
+    if (ocasionais.length || concentradoHtml) {
         el.alvoCampoExtra.style.display = "block";
-        el.alvoCampoExtra.innerHTML += htmlCheckboxesOcasionais(ocasionais, nomePericia);
+        el.alvoCampoExtra.innerHTML += htmlCheckboxesOcasionais(ocasionais, nomePericia) + concentradoHtml;
     }
     return ocasionais;
 }
@@ -194,7 +196,8 @@ function rotuloUsoItem(it) {
 
 export async function rolarComPericiaDoItem(it, nomePericia, modificadoresPlanos) {
     const ocasionais = modificadoresOcasionaisDaPericia(estado.fichaAtual, nomePericia);
-    if (!ocasionais.length) {
+    const concentradoHtml = htmlCheckboxConcentrado(nomePericia);
+    if (!ocasionais.length && !concentradoHtml) {
         const modificadorFinal = modificadorDePericiaComPenalidade(nomePericia, estado.fichaAtual.dados, estado.fichaAtual.pericias, modificadoresPlanos, penalidadeTestesAtual(), limiteRolagemDoItem(it));
         await rolarERegistrar(`${rotuloUsoItem(it)} (${nomePericia})`, modificadorFinal, nomePericia === "CQC");
         return;
@@ -203,6 +206,7 @@ export async function rolarComPericiaDoItem(it, nomePericia, modificadoresPlanos
 }
 
 function abrirModalConfirmarOcasionaisUso(it, nomePericia, modificadoresPlanos, ocasionais) {
+    const concentradoHtml = htmlCheckboxConcentrado(nomePericia);
     let modal = document.getElementById("modal-ocasionais-uso-item");
     if (!modal) {
         modal = document.createElement("div");
@@ -216,8 +220,8 @@ function abrirModalConfirmarOcasionaisUso(it, nomePericia, modificadoresPlanos, 
             <button type="button" class="combate-fechar" aria-label="Fechar">×</button>
         </div>
         <h4>${escapeHtml(nomePericia)}</h4>
-        <p class="hint">Marque as Ocasiões Especiais que se aplicam a este uso antes de rolar.</p>
-        <div id="ocasionais-uso-item-lista">${htmlCheckboxesOcasionais(ocasionais, nomePericia)}</div>
+        <p class="hint">Marque as condições que se aplicam a este uso antes de rolar.</p>
+        <div id="ocasionais-uso-item-lista">${htmlCheckboxesOcasionais(ocasionais, nomePericia)}${concentradoHtml}</div>
         <div class="modal-btns">
             <button type="button" class="btn-lime" id="btn-confirmar-ocasionais-uso">Rolar ${escapeHtml(nomePericia)}</button>
         </div>
@@ -241,8 +245,9 @@ function abrirModalConfirmarOcasionaisUso(it, nomePericia, modificadoresPlanos, 
 // resultado (ex.: executarManobraEsquivar, que ainda guarda uma esquiva
 // extra) que não pode simplesmente delegar tudo pra rolarERegistrar.
 // ---------------------------------------------------------------------
-export function abrirModalDeltaOcasionais(nomeAlvo, ocasionais) {
-    if (!ocasionais.length) return Promise.resolve({ confirmado: true, delta: 0 });
+export function abrirModalDeltaOcasionais(nomeAlvo, ocasionais, nomePericia = null) {
+    const concentradoHtml = nomePericia ? htmlCheckboxConcentrado(nomePericia) : "";
+    if (!ocasionais.length && !concentradoHtml) return Promise.resolve({ confirmado: true, delta: 0 });
     return new Promise((resolve) => {
         let modal = document.getElementById("modal-ocasionais-rolagem");
         if (!modal) {
@@ -256,8 +261,8 @@ export function abrirModalDeltaOcasionais(nomeAlvo, ocasionais) {
                 <span class="eyebrow">${escapeHtml(nomeAlvo)}</span>
                 <button type="button" class="combate-fechar" aria-label="Fechar">×</button>
             </div>
-            <p class="hint">Marque as Ocasiões Especiais que se aplicam a esta rolagem antes de rolar.</p>
-            <div id="ocasionais-rolagem-lista">${htmlCheckboxesOcasionais(ocasionais, nomeAlvo)}</div>
+            <p class="hint">Marque as condições que se aplicam a esta rolagem antes de rolar.</p>
+            <div id="ocasionais-rolagem-lista">${htmlCheckboxesOcasionais(ocasionais, nomeAlvo)}${concentradoHtml}</div>
             <div class="modal-btns">
                 <button type="button" class="btn-lime" id="btn-confirmar-ocasionais-rolagem">Rolar ${escapeHtml(nomeAlvo)}</button>
             </div>
@@ -293,8 +298,9 @@ export function abrirModalDeltaOcasionais(nomeAlvo, ocasionais) {
 // nenhum ocasional cadastrado, o caso mais comum), nada muda: resolve
 // instantâneo, sem essa tela a mais no meio.
 // ---------------------------------------------------------------------
-export function abrirModalDeltaOcasionaisDificuldade(nomeAlvo, ocasionais) {
-    if (!ocasionais.length) return Promise.resolve({ confirmado: true, delta: 0 });
+export function abrirModalDeltaOcasionaisDificuldade(nomeAlvo, ocasionais, nomePericia = null) {
+    const concentradoHtml = nomePericia ? htmlCheckboxConcentrado(nomePericia) : "";
+    if (!ocasionais.length && !concentradoHtml) return Promise.resolve({ confirmado: true, delta: 0 });
     return new Promise((resolve) => {
         let modal = document.getElementById("modal-ocasionais-dificuldade");
         if (!modal) {
@@ -308,8 +314,8 @@ export function abrirModalDeltaOcasionaisDificuldade(nomeAlvo, ocasionais) {
                 <span class="eyebrow">${escapeHtml(nomeAlvo)}</span>
                 <button type="button" class="combate-fechar" aria-label="Fechar">×</button>
             </div>
-            <p class="hint">Marque as Ocasiões Especiais de dificuldade de acerto que se aplicam a este golpe antes de confirmar.</p>
-            <div id="ocasionais-dificuldade-lista">${htmlCheckboxesOcasionaisDificuldade(ocasionais)}</div>
+            <p class="hint">Marque as condições que se aplicam a este golpe antes de confirmar.</p>
+            <div id="ocasionais-dificuldade-lista">${htmlCheckboxesOcasionaisDificuldade(ocasionais)}${concentradoHtml}</div>
             <div class="modal-btns">
                 <button type="button" class="btn-lime" id="btn-confirmar-ocasionais-dificuldade">Confirmar ataque</button>
             </div>
@@ -343,7 +349,8 @@ export function abrirModalDeltaOcasionaisDificuldade(nomeAlvo, ocasionais) {
 // ---------------------------------------------------------------------
 export async function rolarComPossibilidadeDeOcasionais(nomeAlvo, alvoModificador, modificadorBase, ehCQC = false, dificuldade = null) {
     const ocasionais = modificadoresOcasionaisDoAlvo(estado.fichaAtual, alvoModificador);
-    const { confirmado, delta } = await abrirModalDeltaOcasionais(nomeAlvo, ocasionais);
+    const nomePericia = String(alvoModificador || "").startsWith("pericia:") ? String(alvoModificador).slice(7) : null;
+    const { confirmado, delta } = await abrirModalDeltaOcasionais(nomeAlvo, ocasionais, nomePericia);
     if (!confirmado) return undefined;
     return rolarERegistrar(nomeAlvo, modificadorBase + delta, ehCQC, dificuldade);
 }

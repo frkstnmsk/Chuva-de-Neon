@@ -6,14 +6,14 @@
 // docs/estado-compartilhado.md e plano-modularizacao-ficha-js.txt).
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { el } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { renderizarListaSimples } from "./tela-geral.js?v=20270101-p2k5";
-import { podeEditarCaracteristicaNarrativa } from "./permissoes-receitas.js?v=20270101-p2k5";
-import { resumoModificadores } from "../saude/drogas-medicamentos.js?v=20270101-p2k5";
-import { montarDistribuidorBonus } from "./assistente-criacao.js?v=20270101-p2k5";
-import { podeAdicionarDesvantagem, MAX_DESVANTAGENS, pontosBonusPorDesvantagens } from "./criacao.js?v=20270101-p2k5";
-import { calcularAbstinenciaVicio } from "./regras-modificadores.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { el } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { renderizarListaSimples } from "./tela-geral.js?v=20270101-p2k7";
+import { podeAdicionarCaracteristica } from "./permissoes-receitas.js?v=20270101-p2k7";
+import { resumoModificadores } from "../saude/drogas-medicamentos.js?v=20270101-p2k7";
+import { montarDistribuidorBonus } from "./assistente-criacao.js?v=20270101-p2k7";
+import { podeAdicionarDesvantagem, MAX_DESVANTAGENS, pontosBonusPorDesvantagens } from "./criacao.js?v=20270101-p2k7";
+import { calcularAbstinenciaVicio } from "./regras-modificadores.js?v=20270101-p2k7";
 
 // Subtítulo de uma Desvantagem: descrição normal, mas se for um "Vício"
 // (tem `.substancia`), acrescenta o status de abstinência calculado na
@@ -35,18 +35,15 @@ function subDesvantagem(v) {
 }
 
 export function renderizarVantagensDesvantagens() {
-    const podeEditar = podeEditarCaracteristicaNarrativa();
-    // Botões "+ Adicionar" só ficam visíveis durante a Criação (ou pro
-    // Mestre, a qualquer momento) — correção do exploit de edição livre.
-    el.btnAddVantagem.style.display = podeEditar ? "inline-block" : "none";
-    el.btnAddFato.style.display = podeEditar ? "inline-block" : "none";
+    const mostrar = (botao, lista) => {
+        botao.style.display = podeAdicionarCaracteristica(lista) ? "inline-block" : "none";
+    };
+    mostrar(el.btnAddVantagem, "vantagens");
+    mostrar(el.btnAddDesvantagem, "desvantagens");
+    mostrar(el.btnAddFato, "fatosUniversais");
 
-    // Desvantagem: além da trava normal de edição, tem o limite de no
-    // máximo MAX_DESVANTAGENS (3) cadastradas. Pro Mestre (que pode
-    // editar characterísticas a qualquer momento) o limite não se aplica,
-    // já que NPCs/exceções narrativas ficam a critério dele.
+    // Limite de 3 desvantagens vale pro jogador; o Mestre não tem limite.
     const jaNoLimite = !estado.isMestre && !podeAdicionarDesvantagem(estado.fichaAtual);
-    el.btnAddDesvantagem.style.display = podeEditar ? "inline-block" : "none";
     el.btnAddDesvantagem.disabled = jaNoLimite;
     el.btnAddDesvantagem.title = jaNoLimite
         ? `Limite de ${MAX_DESVANTAGENS} desvantagens atingido.`

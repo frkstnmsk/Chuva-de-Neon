@@ -1,10 +1,10 @@
 // CHUVA DE NEON — darknet-credenciais (recortado do antigo abas/darknet.js)
-import { agendarSalvamento } from "../ficha/salvamento.js?v=20270101-p2k5";
-import { CONTRATOS_P2K, textoPontos, textoPagamento, aplicarPerfisP2K, definirPerfilP2K } from "./p2k-contratos.js?v=20270101-p2k5";
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { modificadorDarknet } from "./regras-darknet.js?v=20270101-p2k5";
-import { DARKNET_SITES, DARKNET_SITES_PONTUACAO, DARKNET_SITES_AVALIACAO, DARKNET_SITES_STATUS, DARKNET_SITES_CONTATOS, DARKNET_SITES_STATS, DARKNET_SITES_ITENS, alternarCardCredencialDarknet, rolarDarknet, removerCredencialDarknet } from "./aba-darknet.js?v=20270101-p2k5";
-import { renderizarAvaliacoesDarknet, criarListaContatosDm, renderizarContatosDm, criarPainelStatsVoid, renderizarItensVendaDarknet } from "./darknet-conteudo.js?v=20270101-p2k5";
+import { agendarSalvamento } from "../ficha/salvamento.js?v=20270101-p2k7";
+import { CONTRATOS_P2K, textoPontos, textoPagamento, aplicarPerfisP2K, definirPerfilP2K } from "./p2k-contratos.js?v=20270101-p2k7";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { modificadorDarknet } from "./regras-darknet.js?v=20270101-p2k7";
+import { DARKNET_SITES, DARKNET_SITES_PONTUACAO, DARKNET_SITES_AVALIACAO, DARKNET_SITES_STATUS, DARKNET_SITES_CONTATOS, DARKNET_SITES_STATS, DARKNET_SITES_ITENS, alternarCardCredencialDarknet, rolarDarknet, removerCredencialDarknet } from "./aba-darknet.js?v=20270101-p2k7";
+import { renderizarAvaliacoesDarknet, criarListaContatosDm, renderizarContatosDm, criarPainelStatsVoid, renderizarItensVendaDarknet } from "./darknet-conteudo.js?v=20270101-p2k7";
 
 
 // Credenciais da Dark Net: cada site guarda uma lista de CARDS — objetos

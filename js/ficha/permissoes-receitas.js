@@ -1,10 +1,11 @@
 // CHUVA DE NEON — permissoes-receitas (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k5";
+import { db } from "../base/firebase-config.js?v=20270101-p2k7";
 import { ref, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k5";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { caminhoBase } from "./sincronizacao.js?v=20270101-p2k7";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k7";
+import { especializacoesDePericiaPendentes, resumoSlotsEspecializacaoAtributo } from "./levelup.js?v=20270101-p2k7";
 
 
 // =====================================================================
@@ -33,15 +34,31 @@ export function podeEditarPericiaAtributo() {
     return false;
 }
 
-// Vantagens, Desvantagens e Fatos Universais: características escolhidas
-// na criação do personagem (parte do pano de fundo narrativo). O jogador
-// só pode cadastrá-las enquanto a criação estiver em andamento; depois
-// de "criacaoConcluida", só o Mestre pode adicionar, editar ou remover
-// (correção de exploit — regra 2 do pedido de refatoração).
-export function podeEditarCaracteristicaNarrativa() {
+// Quem mexe em Vantagens, Desvantagens, Fatos Universais e
+// Especializações. O Mestre pode tudo, a qualquer momento. Jogador:
+//   Desvantagens e Fatos Universais: só durante a Criação.
+//   Vantagens: nunca.
+//   Especializações: cria só o que comprou ao subir de nível (ver
+//   podeAdicionarCaracteristica) e, depois de criada, não edita mais.
+function criacaoEmAndamento() {
+    // Os dois campos marcam "criação concluída" (fichas antigas podem
+    // ter só um deles).
+    return !estado.fichaAtual.criacao.concluida && !estado.fichaAtual.dados.criacaoConcluida;
+}
+
+// Editar ou remover um registro já existente.
+export function podeEditarCaracteristica(lista) {
     if (!estado.fichaAtual) return false;
     if (estado.isMestre) return true;
-    return !estado.fichaAtual.criacao.concluida;
+    if (lista === "desvantagens" || lista === "fatosUniversais") return criacaoEmAndamento();
+    return false;
+}
+
+export function podeAdicionarCaracteristica(lista) {
+    if (!estado.fichaAtual) return false;
+    if (lista !== "especializacoes" || estado.isMestre) return podeEditarCaracteristica(lista);
+    return especializacoesDePericiaPendentes(estado.fichaAtual).length > 0
+        || resumoSlotsEspecializacaoAtributo(estado.fichaAtual).livres > 0;
 }
 
 // ---------------------------------------------------------------------

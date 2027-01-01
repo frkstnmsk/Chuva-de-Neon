@@ -1,16 +1,17 @@
 // CHUVA DE NEON — selecao-alvos (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20270101-p2k5";
-import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k5";
-import { TIPOS_DANO, ehArma, ehArmaDeFogo, LOCAIS_MIRA, difModLocalMira } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { listaArmasInventario } from "../inventario/regras-inventario.js?v=20270101-p2k5";
-import { marcarDispararAvancarUsado } from "../mestre/combate-turnos.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { htmlCheckboxesOcasionais, lerDeltaOcasionais, htmlCheckboxesOcasionaisDificuldade, lerDeltaOcasionaisDificuldade, ocasionaisDificuldadeAcertarDoGolpe, anexarDificuldadeNoCampoExtra, anexarOcasionaisNoCampoExtra } from "../pericias/ocasiao-especial.js?v=20270101-p2k5";
-import { reducaoAcertarDaManobra } from "./manobras-corpo-a-corpo.js?v=20270101-p2k5";
-import { resolverArremessar } from "./manobras-distancia.js?v=20270101-p2k5";
-import { pidDaFichaAberta } from "./turnos-travas.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20270101-p2k7";
+import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo } from "../ficha/regras-modificadores.js?v=20270101-p2k7";
+import { TIPOS_DANO, ehArma, ehArmaDeFogo, LOCAIS_MIRA, difModLocalMira } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { listaArmasInventario } from "../inventario/regras-inventario.js?v=20270101-p2k7";
+import { marcarDispararAvancarUsado } from "../mestre/combate-turnos.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { htmlCheckboxesOcasionais, lerDeltaOcasionais, htmlCheckboxesOcasionaisDificuldade, lerDeltaOcasionaisDificuldade, ocasionaisDificuldadeAcertarDoGolpe, anexarDificuldadeNoCampoExtra, anexarOcasionaisNoCampoExtra } from "../pericias/ocasiao-especial.js?v=20270101-p2k7";
+import { reducaoAcertarDaManobra } from "./manobras-corpo-a-corpo.js?v=20270101-p2k7";
+import { resolverArremessar } from "./manobras-distancia.js?v=20270101-p2k7";
+import { pidDaFichaAberta } from "./turnos-travas.js?v=20270101-p2k7";
+import { htmlCheckboxConcentrado, deltaConcentrado } from "../pericias/concentracao.js?v=20270101-p2k7";
 
 
 // Contexto da ação que está esperando o jogador escolher um alvo no
@@ -93,6 +94,7 @@ export function abrirModalSelecionarAlvo(it, modificadoresPlanos) {
     // de cada um (ligado ou não nesta rolagem) é lido e aplicado direto
     // no ataque em alvoConfirmar, além de persistido pra ficar
     // consistente com a aba Perícias depois.
+    const concentradoHtml = htmlCheckboxConcentrado(it.periciaUso);
     const ocasionaisHtml = contextoAlvo.ataque.ocasionaisPericia.length ? `
         <div class="pericia-ocasionais" style="margin-top:10px;">
             ${contextoAlvo.ataque.ocasionaisPericia.map((o, idx) => `
@@ -146,6 +148,7 @@ export function abrirModalSelecionarAlvo(it, modificadoresPlanos) {
         <input type="number" id="alvo-combatentes-input" min="0" step="1" value="0">
         ` : ""}
         ${ocasionaisHtml}
+        ${concentradoHtml}
         ${ocasionaisDificuldadeHtml}
     `;
     el.modalSelecionarAlvo.classList.add("active");
@@ -452,18 +455,20 @@ export function abrirModalDispararAvancar() {
         <label for="disparar-avancar-alvo-select">Alvo</label>
         <select id="disparar-avancar-alvo-select">${opts}</select>
         ${ocasionaisDificuldadeDisparoHtml}
+        ${htmlCheckboxConcentrado(itemPistola.periciaUso)}
         <button type="button" class="btn-lime" id="btn-confirmar-disparar-avancar" style="margin-top:10px;width:100%;">Disparar (2x)</button>
     `;
     modal.querySelector(".combate-fechar").addEventListener("click", () => modal.remove());
     modal.querySelector("#btn-confirmar-disparar-avancar").addEventListener("click", async () => {
         const alvoId = document.getElementById("disparar-avancar-alvo-select").value;
         const reducaoDificuldadeOcasional = lerDeltaOcasionaisDificuldade(modal.querySelector("#disparar-avancar-ocasionais-lista"), ocasionaisDificuldadeDisparo);
+        const bonusConcentracao = deltaConcentrado(modal);
         modal.remove();
-        await resolverDispararAvancar(alvoId, itemPistola, reducaoDificuldadeOcasional);
+        await resolverDispararAvancar(alvoId, itemPistola, reducaoDificuldadeOcasional, bonusConcentracao);
     });
 }
 
-async function resolverDispararAvancar(alvoId, itemPistola, reducaoDificuldadeOcasional = 0) {
+async function resolverDispararAvancar(alvoId, itemPistola, reducaoDificuldadeOcasional = 0, bonusConcentracao = 0) {
     const meuPid = pidDaFichaAberta();
     const meuParticipante = meuPid && estado.combateAtivoCache.participantes && estado.combateAtivoCache.participantes[meuPid];
     if (!meuParticipante || !meuParticipante.dispararAvancarDisponivel || meuParticipante.dispararAvancarUsado) {
@@ -478,8 +483,8 @@ async function resolverDispararAvancar(alvoId, itemPistola, reducaoDificuldadeOc
 
     const modificadoresPlanos = modificadoresAtuais();
     toast(`CQC nível 4 — Disparar e Avançar: 2 disparos em ${alvo.nome}, fora da ordem de turno.`);
-    await resolverAtaque(itemPistola, modificadoresPlanos, { ...alvo, _pid: alvoId }, { ehDisparoAvancarCQC: true, reducaoDificuldadeOcasional });
-    await resolverAtaque(itemPistola, modificadoresPlanos, { ...alvo, _pid: alvoId }, { ehDisparoAvancarCQC: true, reducaoDificuldadeOcasional });
+    await resolverAtaque(itemPistola, modificadoresPlanos, { ...alvo, _pid: alvoId }, { ehDisparoAvancarCQC: true, reducaoDificuldadeOcasional, modificadorExtra: bonusConcentracao });
+    await resolverAtaque(itemPistola, modificadoresPlanos, { ...alvo, _pid: alvoId }, { ehDisparoAvancarCQC: true, reducaoDificuldadeOcasional, modificadorExtra: bonusConcentracao });
     await marcarDispararAvancarUsado(meuPid);
     toast(`Disparar e Avançar concluído — pode avançar com sua movimentação livre (igual à Velocidade) em direção aos inimigos restantes.`);
 }
@@ -531,7 +536,7 @@ export function abrirModalArremessar(nomePericia, modificadorBase) {
         <select id="arremessar-alvo-select">${opts}</select>
         <label for="arremessar-combatentes-input" style="margin-top:8px;">Combatentes adicionais (além de 1, máx. 2)</label>
         <input type="number" id="arremessar-combatentes-input" min="0" max="2" value="0" step="1">
-        <div id="arremessar-ocasionais-lista">${htmlCheckboxesOcasionais(ocasionaisArremessar, nomePericia)}${htmlCheckboxesOcasionaisDificuldade(ocasionaisDificuldade)}</div>
+        <div id="arremessar-ocasionais-lista">${htmlCheckboxesOcasionais(ocasionaisArremessar, nomePericia)}${htmlCheckboxConcentrado(nomePericia)}${htmlCheckboxesOcasionaisDificuldade(ocasionaisDificuldade)}</div>
         <button type="button" class="btn-lime" id="btn-confirmar-arremessar" style="margin-top:10px;width:100%;">Arremessar</button>
     `;
     modal.querySelector(".combate-fechar").addEventListener("click", () => modal.remove());

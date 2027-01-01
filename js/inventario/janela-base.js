@@ -1,19 +1,19 @@
 // CHUVA DE NEON — janela-base (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { abrirModalCriarReceita } from "../oficina/janela-criar-receita.js?v=20270101-p2k5";
-import { prepararModalPericia } from "../pericias/aba-pericias.js?v=20270101-p2k5";
-import { ATRIBUTOS_PRIMARIOS } from "../ficha/regras-atributos.js?v=20270101-p2k5";
-import { nomeCategoria, listaContainersDisponiveis, TAMANHOS_ITEM, SUBTIPOS_PORTE } from "./regras-inventario.js?v=20270101-p2k5";
-import { podeAdicionarDesvantagem, MAX_DESVANTAGENS } from "../ficha/criacao.js?v=20270101-p2k5";
-import { resumoSlotsEspecializacaoAtributo, categoriaEspecializacao } from "../ficha/levelup.js?v=20270101-p2k5";
-import { TITULOS_MODAL, LISTAS_CARACTERISTICA_NARRATIVA } from "../ficha/constantes-ficha.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { podeEditarCaracteristicaNarrativa } from "../ficha/permissoes-receitas.js?v=20270101-p2k5";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { limparImagemModal } from "./janela-imagem.js?v=20270101-p2k5";
-import { prepararModalItem } from "./janela-item-campos.js?v=20270101-p2k5";
-import { prepararModalGasto, prepararModalVeiculo, montarListaModificadores } from "./janela-modificadores.js?v=20270101-p2k5";
-import { gerarIdLocal, salvarEntidadeAtual, excluirEntidadeAtual } from "./janela-salvar.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { abrirModalCriarReceita } from "../oficina/janela-criar-receita.js?v=20270101-p2k7";
+import { prepararModalPericia } from "../pericias/aba-pericias.js?v=20270101-p2k7";
+import { ATRIBUTOS_PRIMARIOS } from "../ficha/regras-atributos.js?v=20270101-p2k7";
+import { nomeCategoria, listaContainersDisponiveis, TAMANHOS_ITEM, SUBTIPOS_PORTE } from "./regras-inventario.js?v=20270101-p2k7";
+import { podeAdicionarDesvantagem, MAX_DESVANTAGENS } from "../ficha/criacao.js?v=20270101-p2k7";
+import { resumoSlotsEspecializacaoAtributo, categoriaEspecializacao, especializacoesDePericiaPendentes } from "../ficha/levelup.js?v=20270101-p2k7";
+import { TITULOS_MODAL, LISTAS_CARACTERISTICA_NARRATIVA } from "../ficha/constantes-ficha.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { podeAdicionarCaracteristica, podeEditarCaracteristica } from "../ficha/permissoes-receitas.js?v=20270101-p2k7";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { limparImagemModal } from "./janela-imagem.js?v=20270101-p2k7";
+import { prepararModalItem } from "./janela-item-campos.js?v=20270101-p2k7";
+import { prepararModalGasto, prepararModalVeiculo, montarListaModificadores } from "./janela-modificadores.js?v=20270101-p2k7";
+import { gerarIdLocal, salvarEntidadeAtual, excluirEntidadeAtual } from "./janela-salvar.js?v=20270101-p2k7";
 
 
 // =====================================================================
@@ -35,15 +35,17 @@ export function abrirModalNovo(lista) {
     // ainda não existe no banco. Editar/excluir um item já existente
     // continua travado só pro Mestre (ver salvarItemBancoDoModal/
     // excluirEntidadeAtual).
-    if (LISTAS_CARACTERISTICA_NARRATIVA.includes(lista) && !podeEditarCaracteristicaNarrativa()) {
-        toast("Só o Mestre pode adicionar isso depois da criação do personagem.", "erro");
+    if (LISTAS_CARACTERISTICA_NARRATIVA.includes(lista) && !podeAdicionarCaracteristica(lista)) {
+        toast(lista === "especializacoes"
+            ? "Compre uma especialização ao subir de nível antes de criar."
+            : "Só o Mestre pode adicionar isso agora.", "erro");
         return;
     }
     // Trava de limite de Desvantagens (regra: no máximo 3, mesmo pro
     // Mestre editando durante a criação — a exceção de "sem limite" do
     // Mestre vale só pra edição narrativa fora da criação, não pra
     // burlar o teto de pontos bônus).
-    if (lista === "desvantagens" && !podeAdicionarDesvantagem(estado.fichaAtual)) {
+    if (lista === "desvantagens" && !estado.isMestre && !podeAdicionarDesvantagem(estado.fichaAtual)) {
         toast(`Limite de ${MAX_DESVANTAGENS} desvantagens atingido — não é possível adicionar mais.`, "erro");
         return;
     }
@@ -198,31 +200,42 @@ function prepararModalParaLista(lista, objetoExistente) {
         }
         if (lista === "especializacoes") {
             el.modalCampoEspecializacaoCategoria.style.display = "flex";
-            el.modalEspecializacaoCategoria.value = categoriaEspecializacao(objetoExistente);
+            // Jogador criando: só pode escolher o que tem direito.
+            const restrito = !objetoExistente && !estado.isMestre;
+            const idEditando = estado.modalContexto ? estado.modalContexto.id : null;
+            const pendentes = especializacoesDePericiaPendentes(estado.fichaAtual, idEditando);
+            const slots = resumoSlotsEspecializacaoAtributo(estado.fichaAtual, idEditando);
+            Array.from(el.modalEspecializacaoCategoria.options).forEach(o => {
+                o.disabled = restrito && (o.value === "atributo" ? slots.livres === 0 : pendentes.length === 0);
+            });
+            el.modalEspecializacaoCategoria.value = restrito
+                ? (pendentes.length ? "pericia" : "atributo")
+                : categoriaEspecializacao(objetoExistente);
             el.modalEspecializacaoAtributo.innerHTML = ATRIBUTOS_PRIMARIOS.map(a => `<option value="${a.key}">${escapeHtml(a.label)}</option>`).join("");
             el.modalEspecializacaoAtributo.value = (objetoExistente && objetoExistente.atributoVinculado) || ATRIBUTOS_PRIMARIOS[0].key;
-            const idEditando = estado.modalContexto ? estado.modalContexto.id : null;
             const atualizarCategoriaEspecializacao = () => {
                 const ehAtributo = el.modalEspecializacaoCategoria.value === "atributo";
                 el.modalCampoEspecializacaoAtributo.style.display = ehAtributo ? "flex" : "none";
                 el.modalCampoEspecializacaoPericia.style.display = ehAtributo ? "none" : "flex";
-                const r = resumoSlotsEspecializacaoAtributo(estado.fichaAtual, idEditando);
                 el.hintSlotsEspecializacaoAtributo.style.display = ehAtributo ? "block" : "none";
-                el.hintSlotsEspecializacaoAtributo.textContent = `Nível ${r.nivel}: ${r.usados}/${r.total} slot(s) de atributo em uso${r.livres === 0 ? " — nenhum slot livre." : "."}`;
+                el.hintSlotsEspecializacaoAtributo.textContent = `Nível ${slots.nivel}: ${slots.usados}/${slots.total} slot(s) de atributo em uso${slots.livres === 0 ? " — nenhum slot livre." : "."}`;
             };
             el.modalEspecializacaoCategoria.onchange = atualizarCategoriaEspecializacao;
             atualizarCategoriaEspecializacao();
             const periciaVinculadaAtual = (objetoExistente && objetoExistente.periciaVinculada) || "";
-            const idsPericias = Object.keys(estado.fichaAtual.pericias || {})
-                .filter(id => (Number(estado.fichaAtual.pericias[id].nivel) || 0) >= 3 || estado.fichaAtual.pericias[id].nome === periciaVinculadaAtual)
-                .sort((a, b) => estado.fichaAtual.pericias[a].nome.localeCompare(estado.fichaAtual.pericias[b].nome));
-            el.modalEspecializacaoPericia.innerHTML = `<option value="">-- nenhuma --</option>` +
-                idsPericias.map(id => {
-                    const p = estado.fichaAtual.pericias[id];
-                    const abaixoDoMinimo = p.nome === periciaVinculadaAtual && (Number(p.nivel) || 0) < 3;
-                    return `<option value="${escapeHtml(p.nome)}">${escapeHtml(p.nome)} (nível ${p.nivel})${abaixoDoMinimo ? " — abaixo do nível 3" : ""}</option>`;
-                }).join("");
-            el.modalEspecializacaoPericia.value = periciaVinculadaAtual;
+            const opcao = (valor, texto) => `<option value="${escapeHtml(valor)}">${escapeHtml(texto)}</option>`;
+            if (restrito) {
+                const nomes = [...new Set(pendentes.map(p => p.nome))];
+                el.modalEspecializacaoPericia.innerHTML = nomes.map(n =>
+                    opcao(n, `${n} — especialização de nível ${pendentes.find(p => p.nome === n).nivel}`)).join("");
+                el.modalEspecializacaoPericia.value = nomes[0] || "";
+            } else {
+                const nomes = Object.values(estado.fichaAtual.pericias || {}).map(p => p.nome);
+                if (periciaVinculadaAtual && !nomes.includes(periciaVinculadaAtual)) nomes.push(periciaVinculadaAtual);
+                el.modalEspecializacaoPericia.innerHTML = opcao("", "-- nenhuma --") +
+                    nomes.sort((a, b) => a.localeCompare(b)).map(n => opcao(n, n)).join("");
+                el.modalEspecializacaoPericia.value = periciaVinculadaAtual;
+            }
         }
     }
 
@@ -236,10 +249,9 @@ function prepararModalParaLista(lista, objetoExistente) {
     // card de "Ações Pendentes" do Mestre) — objetoExistente null (criando
     // um item novo pelo próprio jogador) continua totalmente editável.
     const somenteLeituraItem = (lista === "inventario" || lista === "itensGlobais") && !!objetoExistente && !estado.isMestre;
-    // Trava de edição de Vantagem/Desvantagem/Fato Universal (correção de
-    // exploit): fora da Criação, só o Mestre edita ou remove — o jogador
-    // só visualiza, sem nem a opção de pedir remoção.
-    const somenteLeituraCaracteristica = LISTAS_CARACTERISTICA_NARRATIVA.includes(lista) && !podeEditarCaracteristicaNarrativa();
+    // Vantagem/Desvantagem/Fato/Especialização já existente: quem não
+    // pode editar (ver permissoes-receitas.js) só visualiza.
+    const somenteLeituraCaracteristica = !!objetoExistente && LISTAS_CARACTERISTICA_NARRATIVA.includes(lista) && !podeEditarCaracteristica(lista);
     const somenteLeitura = somenteLeituraItem || somenteLeituraCaracteristica;
     aplicarSomenteLeituraModal(somenteLeitura);
     if (somenteLeituraCaracteristica) {

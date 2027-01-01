@@ -1,15 +1,15 @@
 // CHUVA DE NEON — aba-inventario (recortado do antigo abas/inventario.js)
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { textoDetalhamento, modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k5";
-import { moduloEstaAcoplado } from "./municao-acessorios.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { textoDetalhamento, modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k7";
+import { moduloEstaAcoplado } from "./municao-acessorios.js?v=20270101-p2k7";
 import { ref, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20270101-p2k5";
-import { listaCategorias, nomeCategoria, pesoTotalPorCategoria, calcularCargaAtual, listaSubcategorias, nomeSubcategoria, pesoComFilhos, carregadorEstaAnexado, acessorioEstaAnexado, maosDisponiveis } from "./regras-inventario.js?v=20270101-p2k5";
-import { ehCarregador, ehAcessorioArma, itemOcupaMao } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { modificadoresQueAfetam } from "../ficha/regras-modificadores.js?v=20270101-p2k5";
-import { itemPopupAbertoId, itemPopupFoiRenderizadoNesteCiclo, marcarPopupNaoRenderizado, fecharItemPopup, criarLiItem } from "./cartao-item.js?v=20270101-p2k5";
+import { db } from "../base/firebase-config.js?v=20270101-p2k7";
+import { listaCategorias, nomeCategoria, pesoTotalPorCategoria, calcularCargaAtual, listaSubcategorias, nomeSubcategoria, pesoComFilhos, carregadorEstaAnexado, acessorioEstaAnexado, maosDisponiveis } from "./regras-inventario.js?v=20270101-p2k7";
+import { ehCarregador, ehAcessorioArma, itemOcupaMao } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { modificadoresQueAfetam } from "../ficha/regras-modificadores.js?v=20270101-p2k7";
+import { itemPopupAbertoId, itemPopupFoiRenderizadoNesteCiclo, marcarPopupNaoRenderizado, fecharItemPopup, criarLiItem } from "./cartao-item.js?v=20270101-p2k7";
 
 // abas/inventario.js
 // ---------------------------------------------------------------------

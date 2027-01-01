@@ -25,20 +25,21 @@
 // o importe.
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k5";
-import { escapeHtml, textoDetalhamento, penalidadeTestesAtual, penalidadeEnergiaParaPericia, alternarModificadorOcasional } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { lerDeltaOcasionais, rolarComPossibilidadeDeOcasionais } from "./ocasiao-especial.js?v=20270101-p2k5";
-import { reducaoAcertarDaManobra, resolverAgarrar, resolverDesarmar, resolverDerrubar, resolverImobilizar, resolverImobilizarJiuJitsu, resolverQuebrarOssosJiuJitsu } from "../combate/manobras-corpo-a-corpo.js?v=20270101-p2k5";
-import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k5";
-import { abrirModalEscolhaEngenharia } from "./rolagem-testes.js?v=20270101-p2k5";
-import { contextoAlvo } from "../combate/selecao-alvos.js?v=20270101-p2k5";
-import { resolverDelimitarAlcance, resolverRetomarAlcance } from "../combate/manobras-distancia.js?v=20270101-p2k5";
-import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20270101-p2k5";
-import { calcularTotalPericia } from "../saude/regras-estado.js?v=20270101-p2k5";
-import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-p2k5";
-import { listaPericiasPorCategoria, buscarPericiaPorNome } from "../dados/dados-manual.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k7";
+import { escapeHtml, textoDetalhamento, penalidadeTestesAtual, penalidadeEnergiaParaPericia, alternarModificadorOcasional } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { lerDeltaOcasionais, rolarComPossibilidadeDeOcasionais } from "./ocasiao-especial.js?v=20270101-p2k7";
+import { reducaoAcertarDaManobra, resolverAgarrar, resolverDesarmar, resolverDerrubar, resolverImobilizar, resolverImobilizarJiuJitsu, resolverQuebrarOssosJiuJitsu } from "../combate/manobras-corpo-a-corpo.js?v=20270101-p2k7";
+import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k7";
+import { abrirModalEscolhaEngenharia } from "./rolagem-testes.js?v=20270101-p2k7";
+import { contextoAlvo } from "../combate/selecao-alvos.js?v=20270101-p2k7";
+import { resolverDelimitarAlcance, resolverRetomarAlcance } from "../combate/manobras-distancia.js?v=20270101-p2k7";
+import { resolverAtaque } from "../inventario/resolver-ataque.js?v=20270101-p2k7";
+import { calcularTotalPericia } from "../saude/regras-estado.js?v=20270101-p2k7";
+import { modificadoresOcasionaisDaPericia, modificadoresOcasionaisDoAlvo, somaModificadoresPara } from "../ficha/regras-modificadores.js?v=20270101-p2k7";
+import { listaPericiasPorCategoria, buscarPericiaPorNome } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { renderizarVinculosConcentracao, deltaConcentrado } from "./concentracao.js?v=20270101-p2k7";
 
 export function renderizarPericias(modificadoresPlanos) {
     const podeEditar = podeEditarPericiaAtributo();
@@ -155,6 +156,7 @@ export function renderizarPericias(modificadoresPlanos) {
                 alternarModificadorOcasional(o, chk.checked);
             });
         });
+        if (p.nome === "Concentração") renderizarVinculosConcentracao(li);
         li.addEventListener("click", () => abrirModalEdicao("pericias", id));
         el.listaPericias.appendChild(li);
     });
@@ -336,7 +338,7 @@ export function configurarModalSelecionarAlvo() {
             // tempo real, então soma-se aqui em cima o que mudou desde então.
             // Cada checkbox também é persistida (alternarModificadorOcasional),
             // pra ficar consistente com o que aparece depois na aba Perícias.
-            let modificadorOcasionalDelta = 0;
+            let modificadorOcasionalDelta = deltaConcentrado(el.alvoCampoExtra);
             const togglesOcasionais = [];
             document.querySelectorAll(".alvo-ocasional-check").forEach(chk => {
                 const o = ocasionaisPericia[Number(chk.dataset.idx)];

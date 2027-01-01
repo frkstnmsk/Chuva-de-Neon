@@ -1,19 +1,19 @@
 // CHUVA DE NEON — janela-item-campos (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { atualizarCamposPorTag } from "./campos-por-tag.js?v=20270101-p2k5";
-import { slotsAcessoriosLivres } from "../veiculos/regras-veiculos.js?v=20270101-p2k5";
-import { itensArmaInstaladosEmVeiculo, instalarArmaNoVeiculo } from "../veiculos/regras-veiculos-uso.js?v=20270101-p2k5";
-import { TIPOS_DANO, ESCALAS_ARMA, ehArma, rotuloTag, CLASSES_PROTECAO, ehArmaDeFogo, tagExigeClasseProtecao, calibresPorClasse, calibreSugereDilacera, tagUsaCalibreEspecifico, ehCalibreEscopeta, ALCANCES_ARMA_FOGO, PADROES_RECUO, qualidadesDoMaterial, CATALOGO_DROGAS } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { listaCategorias, listaCarregadoresInventario, ehContainer } from "./regras-inventario.js?v=20270101-p2k5";
-import { buscarItensGlobaisPorNome } from "../dados/itens-globais.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { normalizarTextoBusca } from "../saude/drogas-medicamentos.js?v=20270101-p2k5";
-import { popularSelectGuardarDentro, popularSelectTamanho } from "./janela-base.js?v=20270101-p2k5";
-import { limparImagemModal, definirImagemModal, atualizarCampoSubcategoriaItem } from "./janela-imagem.js?v=20270101-p2k5";
-import { montarListaModificadores } from "./janela-modificadores.js?v=20270101-p2k5";
-import { atualizarBlocoSubtipoImplante } from "./janela-quimico-implante.js?v=20270101-p2k5";
-import { categoriasDistintas } from "../base/componentes-lista.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { atualizarCamposPorTag } from "./campos-por-tag.js?v=20270101-p2k7";
+import { slotsAcessoriosLivres } from "../veiculos/regras-veiculos.js?v=20270101-p2k7";
+import { itensArmaInstaladosEmVeiculo, instalarArmaNoVeiculo } from "../veiculos/regras-veiculos-uso.js?v=20270101-p2k7";
+import { TIPOS_DANO, ESCALAS_ARMA, ehArma, rotuloTag, CLASSES_PROTECAO, ehArmaDeFogo, tagExigeClasseProtecao, calibresPorClasse, calibreSugereDilacera, tagUsaCalibreEspecifico, ehCalibreEscopeta, ALCANCES_ARMA_FOGO, PADROES_RECUO, qualidadesDoMaterial, CATALOGO_DROGAS } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { listaCategorias, listaCarregadoresInventario, ehContainer } from "./regras-inventario.js?v=20270101-p2k7";
+import { buscarItensGlobaisPorNome } from "../dados/itens-globais.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { normalizarTextoBusca } from "../saude/drogas-medicamentos.js?v=20270101-p2k7";
+import { popularSelectGuardarDentro, popularSelectTamanho } from "./janela-base.js?v=20270101-p2k7";
+import { limparImagemModal, definirImagemModal, atualizarCampoSubcategoriaItem } from "./janela-imagem.js?v=20270101-p2k7";
+import { montarListaModificadores } from "./janela-modificadores.js?v=20270101-p2k7";
+import { atualizarBlocoSubtipoImplante } from "./janela-quimico-implante.js?v=20270101-p2k7";
+import { categoriasDistintas } from "../base/componentes-lista.js?v=20270101-p2k7";
 
 
 export function prepararModalItem(existente, ehBanco) {

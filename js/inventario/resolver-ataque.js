@@ -1,16 +1,16 @@
 // CHUVA DE NEON — resolver-ataque (recortado do antigo abas/inventario.js)
-import { prepararModificadoresAtaque, calcularDefesaDoAlvo, calcularDanoDoAtaque, resolverReacaoDoAlvo, aplicarEfeitosNoAlvo } from "./resolver-ataque-etapas.js?v=20270101-p2k5";
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { checarConsumoDeAcao } from "../combate/turnos-travas.js?v=20270101-p2k5";
-import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-p2k5";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k5";
-import { aplicarDano } from "../mestre/dano-cura.js?v=20270101-p2k5";
-import { ehArmaDeFogo, TIPOS_DANO, bonusDanoFracaoLocalMira, difModLocalMira, localMiraPorKey, sortearLocalDetalhado } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k5";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k5";
-import { formatarDetalheRolagemAtaque, meuStatusAlcanceLimitado, alcanceDoGolpe, verificarAlcanceLimitado, golpeBloqueadoPorAgarrar, meuStatusAgarrado, meuStatusImobilizado, meuStatusDesacordado, meuStatusDesmaioTemporizado, soltarItemArremessado } from "./ataque-estados.js?v=20270101-p2k5";
+import { prepararModificadoresAtaque, calcularDefesaDoAlvo, calcularDanoDoAtaque, resolverReacaoDoAlvo, aplicarEfeitosNoAlvo } from "./resolver-ataque-etapas.js?v=20270101-p2k7";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { checarConsumoDeAcao } from "../combate/turnos-travas.js?v=20270101-p2k7";
+import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-p2k7";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k7";
+import { aplicarDano } from "../mestre/dano-cura.js?v=20270101-p2k7";
+import { ehArmaDeFogo, TIPOS_DANO, bonusDanoFracaoLocalMira, difModLocalMira, localMiraPorKey, sortearLocalDetalhado } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k7";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k7";
+import { formatarDetalheRolagemAtaque, meuStatusAlcanceLimitado, alcanceDoGolpe, verificarAlcanceLimitado, golpeBloqueadoPorAgarrar, meuStatusAgarrado, meuStatusImobilizado, meuStatusDesacordado, meuStatusDesmaioTemporizado, soltarItemArremessado } from "./ataque-estados.js?v=20270101-p2k7";
 
 // Fluxo completo de ataque automatizado: rola d20 + perícia do
 // atacante (+ Precisão e penalidade de Recuo, se for arma de fogo),

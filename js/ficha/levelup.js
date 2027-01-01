@@ -9,8 +9,8 @@
 // O estado fica em fichaAtual.levelUpPendente, sincronizado no Firebase,
 // pra sobreviver a um reload de página no meio do processo.
 
-import { xpNecessariaProximoNivel, rolarDadoVida, MAX_ATRIBUTO_JOGO } from "../base/regras-rolagem.js?v=20270101-p2k5";
-import { atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k5";
+import { xpNecessariaProximoNivel, rolarDadoVida, MAX_ATRIBUTO_JOGO } from "../base/regras-rolagem.js?v=20270101-p2k7";
+import { atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k7";
 
 export function precisaSubirNivel(fichaAtual) {
     const xp = Number(fichaAtual.dados.xp) || 0;
@@ -190,4 +190,28 @@ export function resumoSlotsEspecializacaoAtributo(fichaAtual, ignorarId = null) 
     const total = slotsEspecializacaoAtributoTotal(nivel);
     const usados = slotsEspecializacaoAtributoUsados(fichaAtual, ignorarId);
     return { nivel, total, usados, livres: Math.max(0, total - usados) };
+}
+
+// Especializações de perícia já COMPRADAS no Level Up e ainda não
+// escritas na aba "Especializações". Devolve [{ nome, nivel }].
+// Registro sem `nivelEspecializacao` (antigo) ocupa a compra mais baixa
+// da perícia; registro antigo sem perícia ocupa qualquer compra.
+export function especializacoesDePericiaPendentes(fichaAtual, ignorarId = null) {
+    const registros = Object.entries((fichaAtual && fichaAtual.especializacoes) || {})
+        .filter(([id, v]) => id !== ignorarId && categoriaEspecializacao(v) === "pericia")
+        .map(([, v]) => v);
+    const pendentes = [];
+    Object.values((fichaAtual && fichaAtual.pericias) || {}).forEach(p => {
+        const livres = [...(p.especializacoes || [])].sort((a, b) => a - b);
+        registros.filter(r => r.periciaVinculada === p.nome)
+            // os que têm nível certo saem primeiro
+            .sort((a, b) => (b.nivelEspecializacao || 0) - (a.nivelEspecializacao || 0))
+            .forEach(r => {
+                const i = livres.indexOf(r.nivelEspecializacao);
+                livres.splice(i >= 0 ? i : 0, 1);
+            });
+        livres.forEach(nivel => pendentes.push({ nome: p.nome, nivel }));
+    });
+    pendentes.sort((a, b) => a.nome.localeCompare(b.nome) || a.nivel - b.nivel);
+    return pendentes.slice(registros.filter(r => !r.periciaVinculada).length);
 }

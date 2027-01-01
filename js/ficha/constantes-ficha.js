@@ -135,10 +135,8 @@ export const TITULOS_MODAL = {
     especializacoes: "Especialização", gastosExtras: "Gasto semanal extra",
     itensGlobais: "Item do Banco Global", veiculos: "Veículo"
 };
-// Vantagens, Desvantagens e Fatos Universais só podem ser adicionados,
-// editados ou removidos livremente pelo jogador durante a Criação de
-// Personagem — depois disso, só o Mestre mexe (correção de exploit).
-export const LISTAS_CARACTERISTICA_NARRATIVA = ["vantagens", "desvantagens", "fatosUniversais"];
+// Listas com trava de permissão (regras em permissoes-receitas.js).
+export const LISTAS_CARACTERISTICA_NARRATIVA = ["vantagens", "desvantagens", "fatosUniversais", "especializacoes"];
 
 // Categorias fixas da navegação em 2 camadas (categoria → sub-aba) e
 // chaves de localStorage do layout — ver montarNavegacaoAbas() mais

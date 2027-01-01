@@ -1,16 +1,16 @@
 // CHUVA DE NEON — usar-item (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { resolverAtaque } from "./resolver-ataque.js?v=20270101-p2k5";
-import { ehArma, ehExplosivo, ehProdutoQuimico, periciaUsoComoArray } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { consumirContraAtaquePendente } from "../mestre/combate-turnos.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k5";
-import { ehArmaComCarregador, consumirMunicaoSeArmaDeFogo } from "./municao-acessorios.js?v=20270101-p2k5";
-import { ocasionaisDificuldadeAcertarDoGolpe, rolarComPericiaDoItem, abrirModalDeltaOcasionaisDificuldade, rolarUsoItem } from "../pericias/ocasiao-especial.js?v=20270101-p2k5";
-import { abrirModalArmarExplosivo, abrirModalUsarQuimicoArea, abrirModalUsarQuimicoForaCombate } from "./explosivos-quimicos.js?v=20270101-p2k5";
-import { abrirModalCirurgiaImplante } from "../saude/implantes-cirurgia.js?v=20270101-p2k5";
-import { abrirModalSelecionarAlvo } from "../combate/selecao-alvos.js?v=20270101-p2k5";
-import { combateTemParticipantes, pidDaFichaAberta } from "../combate/turnos-travas.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { resolverAtaque } from "./resolver-ataque.js?v=20270101-p2k7";
+import { ehArma, ehExplosivo, ehProdutoQuimico, periciaUsoComoArray } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { consumirContraAtaquePendente } from "../mestre/combate-turnos.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { modificadoresAtuais, escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k7";
+import { ehArmaComCarregador, consumirMunicaoSeArmaDeFogo } from "./municao-acessorios.js?v=20270101-p2k7";
+import { ocasionaisDificuldadeAcertarDoGolpe, rolarComPericiaDoItem, abrirModalDeltaOcasionaisDificuldade, rolarUsoItem } from "../pericias/ocasiao-especial.js?v=20270101-p2k7";
+import { abrirModalArmarExplosivo, abrirModalUsarQuimicoArea, abrirModalUsarQuimicoForaCombate } from "./explosivos-quimicos.js?v=20270101-p2k7";
+import { abrirModalCirurgiaImplante } from "../saude/implantes-cirurgia.js?v=20270101-p2k7";
+import { abrirModalSelecionarAlvo } from "../combate/selecao-alvos.js?v=20270101-p2k7";
+import { combateTemParticipantes, pidDaFichaAberta } from "../combate/turnos-travas.js?v=20270101-p2k7";
 
 
 // ---------------------------------------------------------------------
@@ -112,7 +112,7 @@ export async function tentarContraAtaqueDoAparar(it, modificadoresPlanos) {
     }
     // Dificuldade: Acertar em Ocasião Especial (mesmo checkbox do ataque normal).
     const ocasionaisDificuldadeContra = ocasionaisDificuldadeAcertarDoGolpe(it.periciaUso);
-    const { confirmado, delta } = await abrirModalDeltaOcasionaisDificuldade(`Contra-ataque: ${it.nome}`, ocasionaisDificuldadeContra);
+    const { confirmado, delta } = await abrirModalDeltaOcasionaisDificuldade(`Contra-ataque: ${it.nome}`, ocasionaisDificuldadeContra, it.periciaUso);
     if (!confirmado) return true;
     await consumirContraAtaquePendente(meuPid);
     toast(`Contra-ataque do Aparar: atacando ${contraAtaque.contraAlvoNome} com modificador ${contraAtaque.modificador}.`);

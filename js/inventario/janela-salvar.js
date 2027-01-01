@@ -1,24 +1,24 @@
 // CHUVA DE NEON — janela-salvar (recortado do antigo ficha.js)
-import { gerarIdLocal } from "../ficha/criacao.js?v=20270101-p2k5";
+import { gerarIdLocal } from "../ficha/criacao.js?v=20270101-p2k7";
 export { gerarIdLocal };
-import { db } from "../base/firebase-config.js?v=20270101-p2k5";
+import { db } from "../base/firebase-config.js?v=20270101-p2k7";
 import { ref, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k5";
-import { salvarItemDoModal } from "./salvar-item-inventario.js?v=20270101-p2k5";
-import { itensArmaInstaladosEmVeiculo } from "../veiculos/regras-veiculos-uso.js?v=20270101-p2k5";
-import { buscarPericiaPorNome, ehArma, ehArmaDeFogo, atendeRequisitoPericia, ATRIBUTOS_VEICULO } from "../dados/dados-manual.js?v=20270101-p2k5";
-import { itensDentroDe } from "./regras-inventario.js?v=20270101-p2k5";
-import { podeAdicionarDesvantagem, MAX_DESVANTAGENS } from "../ficha/criacao.js?v=20270101-p2k5";
-import { resumoSlotsEspecializacaoAtributo } from "../ficha/levelup.js?v=20270101-p2k5";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k5";
-import { excluirItemBanco } from "../dados/itens-globais.js?v=20270101-p2k5";
-import { TITULOS_MODAL, LISTAS_CARACTERISTICA_NARRATIVA } from "../ficha/constantes-ficha.js?v=20270101-p2k5";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
-import { caminhoBase, idAtivo, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k5";
-import { podeEditarPericiaAtributo, podeEditarCaracteristicaNarrativa } from "../ficha/permissoes-receitas.js?v=20270101-p2k5";
-import { fecharModal } from "./janela-base.js?v=20270101-p2k5";
-import { lerModificadoresDoModal, lerModificacoesArmaDoModal } from "./janela-modificadores.js?v=20270101-p2k5";
-import { salvarItemBancoDoModal } from "./janela-quimico-implante.js?v=20270101-p2k5";
+import { estado } from "../base/estado.js?v=20270101-p2k7";
+import { salvarItemDoModal } from "./salvar-item-inventario.js?v=20270101-p2k7";
+import { itensArmaInstaladosEmVeiculo } from "../veiculos/regras-veiculos-uso.js?v=20270101-p2k7";
+import { buscarPericiaPorNome, ehArma, ehArmaDeFogo, atendeRequisitoPericia, ATRIBUTOS_VEICULO } from "../dados/dados-manual.js?v=20270101-p2k7";
+import { itensDentroDe } from "./regras-inventario.js?v=20270101-p2k7";
+import { podeAdicionarDesvantagem, MAX_DESVANTAGENS } from "../ficha/criacao.js?v=20270101-p2k7";
+import { resumoSlotsEspecializacaoAtributo, especializacoesDePericiaPendentes } from "../ficha/levelup.js?v=20270101-p2k7";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k7";
+import { excluirItemBanco } from "../dados/itens-globais.js?v=20270101-p2k7";
+import { TITULOS_MODAL, LISTAS_CARACTERISTICA_NARRATIVA } from "../ficha/constantes-ficha.js?v=20270101-p2k7";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k7";
+import { caminhoBase, idAtivo, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k7";
+import { podeEditarPericiaAtributo, podeEditarCaracteristica, podeAdicionarCaracteristica } from "../ficha/permissoes-receitas.js?v=20270101-p2k7";
+import { fecharModal } from "./janela-base.js?v=20270101-p2k7";
+import { lerModificadoresDoModal, lerModificacoesArmaDoModal } from "./janela-modificadores.js?v=20270101-p2k7";
+import { salvarItemBancoDoModal } from "./janela-quimico-implante.js?v=20270101-p2k7";
 
 
 // ---------------------------------------------------------------------
@@ -55,14 +55,14 @@ export async function salvarEntidadeAtual() {
     }
 
     // vantagens, desvantagens, fatosUniversais, especializacoes
-    if (LISTAS_CARACTERISTICA_NARRATIVA.includes(lista) && !podeEditarCaracteristicaNarrativa()) {
-        toast("Só o Mestre pode editar isso depois da criação do personagem.", "erro");
+    if (LISTAS_CARACTERISTICA_NARRATIVA.includes(lista) && !(id ? podeEditarCaracteristica(lista) : podeAdicionarCaracteristica(lista))) {
+        toast("Só o Mestre pode fazer essa alteração.", "erro");
         return;
     }
     // Revalidação no momento de salvar (não só ao abrir o modal): cobre
     // o caso de duas abas abertas ao mesmo tempo tentando cadastrar a
     // 4ª desvantagem em paralelo.
-    if (lista === "desvantagens" && !id && !podeAdicionarDesvantagem(estado.fichaAtual)) {
+    if (lista === "desvantagens" && !id && !estado.isMestre && !podeAdicionarDesvantagem(estado.fichaAtual)) {
         toast(`Limite de ${MAX_DESVANTAGENS} desvantagens atingido — não é possível adicionar mais.`, "erro");
         fecharModal();
         return;
@@ -71,7 +71,7 @@ export async function salvarEntidadeAtual() {
     if (!nome) { toast("Dê um nome antes de salvar.", "erro"); return; }
     // Especialização de atributo: valida o slot no momento de salvar
     // (nível 3 = 1 slot, nível 6 = 2, nível 9 = 3).
-    if (lista === "especializacoes" && el.modalEspecializacaoCategoria.value === "atributo") {
+    if (!estado.isMestre && lista === "especializacoes" && el.modalEspecializacaoCategoria.value === "atributo") {
         const r = resumoSlotsEspecializacaoAtributo(estado.fichaAtual, id);
         if (r.usados >= r.total) {
             toast(r.total === 0
@@ -116,6 +116,19 @@ export async function salvarEntidadeAtual() {
         registro.categoria = ehAtributo ? "atributo" : "pericia";
         registro.atributoVinculado = ehAtributo ? (el.modalEspecializacaoAtributo.value || null) : null;
         registro.periciaVinculada = ehAtributo ? null : (el.modalEspecializacaoPericia.value || null);
+        // Marca qual compra do Level Up este registro está usando.
+        if (!ehAtributo) {
+            const compra = especializacoesDePericiaPendentes(estado.fichaAtual, id)
+                .find(p => p.nome === registro.periciaVinculada);
+            const mesmaPericia = existente.periciaVinculada === registro.periciaVinculada;
+            const nivelEsp = (mesmaPericia && existente.nivelEspecializacao) || compra?.nivel;
+            if (!estado.isMestre && !compra) {
+                toast("Você não tem especialização comprada pra essa perícia.", "erro");
+                return;
+            }
+            if (nivelEsp) registro.nivelEspecializacao = nivelEsp;
+        }
+        if (!estado.isMestre && !confirm("Criar a especialização? Depois de criada, só o Mestre pode editar ou remover.")) return;
     }
     const idFinal = id || gerarIdLocal();
     if (!estado.fichaAtual[lista]) estado.fichaAtual[lista] = {};
@@ -146,7 +159,11 @@ async function salvarPericiaDoModal(id) {
     }
 
     const nivel = Math.max(0, Math.min(5, Number(el.modalNivel.value) || 0));
+    // As especializações compradas ficam na perícia: editar não pode apagar.
+    const anterior = id ? estado.fichaAtual.pericias[id] : null;
     const registro = {
+        especializacoes: anterior?.nome === nome ? (anterior.especializacoes || []) : [],
+        vinculos: anterior?.nome === nome ? (anterior.vinculos || []) : [],
         nome,
         nivel,
         descricao: el.modalDescricao.value.trim(),
@@ -366,8 +383,8 @@ export async function excluirEntidadeAtual() {
         return;
     }
 
-    if (LISTAS_CARACTERISTICA_NARRATIVA.includes(lista) && !podeEditarCaracteristicaNarrativa()) {
-        toast("Só o Mestre pode remover isso depois da criação do personagem.", "erro");
+    if (LISTAS_CARACTERISTICA_NARRATIVA.includes(lista) && !podeEditarCaracteristica(lista)) {
+        toast("Só o Mestre pode remover isso.", "erro");
         return;
     }
 
