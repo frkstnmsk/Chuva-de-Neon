@@ -44,9 +44,9 @@
 // }
 // =====================================================================
 
-import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "../ficha/regras-atributos.js?v=20261231-custo";
-import { calcularDerivados } from "../ficha/regras-modificadores.js?v=20261231-custo";
-import { MAX_ATRIBUTO_CRIACAO } from "../base/regras-rolagem.js?v=20261231-custo";
+import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "../ficha/regras-atributos.js?v=20270101-p2k4";
+import { calcularDerivados } from "../ficha/regras-modificadores.js?v=20270101-p2k4";
+import { MAX_ATRIBUTO_CRIACAO } from "../base/regras-rolagem.js?v=20270101-p2k4";
 
 export function estadoInicialAtributosPrimariosNpc() {
     const out = {};

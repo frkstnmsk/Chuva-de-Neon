@@ -1,8 +1,10 @@
 // CHUVA DE NEON — darknet-credenciais (recortado do antigo abas/darknet.js)
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { modificadorDarknet } from "./regras-darknet.js?v=20261231-custo";
-import { DARKNET_SITES, DARKNET_SITES_PONTUACAO, DARKNET_SITES_AVALIACAO, DARKNET_SITES_STATUS, DARKNET_SITES_CONTATOS, DARKNET_SITES_STATS, DARKNET_SITES_ITENS, alternarCardCredencialDarknet, rolarDarknet, removerCredencialDarknet } from "./aba-darknet.js?v=20261231-custo";
-import { renderizarAvaliacoesDarknet, criarListaContatosDm, renderizarContatosDm, criarPainelStatsVoid, renderizarItensVendaDarknet } from "./darknet-conteudo.js?v=20261231-custo";
+import { agendarSalvamento } from "../ficha/salvamento.js?v=20270101-p2k4";
+import { CONTRATOS_P2K, textoPontos, textoPagamento, aplicarPerfisP2K, definirPerfilP2K } from "./p2k-contratos.js?v=20270101-p2k4";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { modificadorDarknet } from "./regras-darknet.js?v=20270101-p2k4";
+import { DARKNET_SITES, DARKNET_SITES_PONTUACAO, DARKNET_SITES_AVALIACAO, DARKNET_SITES_STATUS, DARKNET_SITES_CONTATOS, DARKNET_SITES_STATS, DARKNET_SITES_ITENS, alternarCardCredencialDarknet, rolarDarknet, removerCredencialDarknet } from "./aba-darknet.js?v=20270101-p2k4";
+import { renderizarAvaliacoesDarknet, criarListaContatosDm, renderizarContatosDm, criarPainelStatsVoid, renderizarItensVendaDarknet } from "./darknet-conteudo.js?v=20270101-p2k4";
 
 
 // Credenciais da Dark Net: cada site guarda uma lista de CARDS — objetos
@@ -14,7 +16,9 @@ import { renderizarAvaliacoesDarknet, criarListaContatosDm, renderizarContatosDm
 export function credenciaisDoSite(siteId) {
     if (!estado.fichaAtual.darknetCredenciais) estado.fichaAtual.darknetCredenciais = {};
     if (!Array.isArray(estado.fichaAtual.darknetCredenciais[siteId])) estado.fichaAtual.darknetCredenciais[siteId] = [];
-    return estado.fichaAtual.darknetCredenciais[siteId];
+    const lista = estado.fichaAtual.darknetCredenciais[siteId];
+    if (siteId === "p2k" && !estado.modoNpc) aplicarPerfisP2K(estado.fichaAtualId, lista);
+    return lista;
 }
 
 // Conjunto (em memória, não salvo no Firebase — cada jogador/Mestre abre
@@ -25,6 +29,7 @@ export const credenciaisDarknetAbertas = new Set();
 
 const darknetCredenciaisContagemRenderizada = {};
 export function renderizarCredenciaisDarknet() {
+    if (!estado.fichaAtual) return;
     DARKNET_SITES.forEach(site => {
         const lista = document.querySelector(`[data-site-credenciais="${site.id}"]`);
         if (!lista) return;
@@ -134,6 +139,10 @@ function criarCardCredencialDarknet(site, credencial) {
 
         if (DARKNET_SITES_PONTUACAO.includes(site.id)) {
             corpo.appendChild(criarCampoPontuacaoDarknet(site, credencial));
+            const niveis = document.createElement("div");
+            niveis.dataset.p2kNiveis = credencial.id;
+            renderizarNiveisP2K(credencial.id, niveis);
+            corpo.appendChild(niveis);
         }
 
         if (DARKNET_SITES_AVALIACAO.includes(site.id)) {
@@ -189,6 +198,8 @@ function atualizarCardCredencialDarknet(site, credencial) {
         if (inputPontuacao && document.activeElement !== inputPontuacao) {
             inputPontuacao.value = Number(credencial.pontuacao) || 0;
         }
+        const niveis = document.querySelector(`[data-p2k-niveis="${credencial.id}"]`);
+        if (niveis) renderizarNiveisP2K(credencial.id, niveis);
     }
 
     if (DARKNET_SITES_AVALIACAO.includes(site.id)) {
@@ -303,7 +314,49 @@ function criarCampoPontuacaoDarknet(site, credencial) {
     input.dataset.darknetCredencialPontuacao = site.id;
     input.dataset.darknetCredencialId = credencial.id;
     input.value = Number(credencial.pontuacao) || 0;
+    input.disabled = !estado.isMestre;
+    if (!estado.isMestre) input.title = "Só o Mestre pode alterar a pontuação.";
     linha.appendChild(input);
 
     return linha;
+}
+
+// Níveis de serviço que o assassino aceita (guarda só os recusados, assim
+// credencial antiga aceita todos) e o selo de perfil verificado (só Mestre).
+function renderizarNiveisP2K(credencialId, caixa) {
+    const buscar = () => credenciaisDoSite("p2k").find(c => c.id === credencialId);
+    const credencial = buscar();
+    if (!credencial) return;
+    caixa.innerHTML = "";
+    const marcar = (texto, marcado, travado, aoMudar) => {
+        const linha = document.createElement("label");
+        linha.style.cssText = "display:flex;gap:6px;align-items:center;margin:4px 0";
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.style.width = "auto";
+        box.checked = marcado;
+        box.disabled = travado;
+        box.addEventListener("change", () => {
+            const atual = buscar();
+            if (!atual) return;
+            aoMudar(atual, box.checked);
+            agendarSalvamento("darknetCredenciais", estado.fichaAtual.darknetCredenciais);
+            renderizarNiveisP2K(credencialId, caixa);
+        });
+        linha.append(box, document.createTextNode(texto));
+        caixa.appendChild(linha);
+    };
+    marcar("Perfil verificado pela administração", !!credencial.verificado, !estado.isMestre,
+        (c, v) => {
+            c.verificado = v;
+            if (!estado.modoNpc) definirPerfilP2K(estado.fichaAtualId, c, "verificado", v).catch(console.error);
+        });
+    caixa.append("Serviços que aceito receber:");
+    for (const [chave, contrato] of Object.entries(CONTRATOS_P2K)) {
+        const n = Number(chave);
+        const semSelo = n === 4 && !credencial.verificado;
+        marcar(`Nível ${n} — ${contrato.nome} (${textoPagamento(n)}, ${textoPontos(n)})${semSelo ? " · exige perfil verificado" : ""}`,
+            !semSelo && !(credencial.niveisRecusados || []).includes(n), semSelo,
+            (c, v) => { c.niveisRecusados = [...(c.niveisRecusados || []).filter(x => x !== n), ...(v ? [] : [n])]; });
+    }
 }

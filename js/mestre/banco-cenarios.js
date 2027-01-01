@@ -1,9 +1,9 @@
 // CHUVA DE NEON — banco-cenarios (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20261231-custo";
+import { db } from "../base/firebase-config.js?v=20270101-p2k4";
 import { ref, set, get, update, push, remove, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261231-custo";
-import { normalizarTexto } from "./mestre-config.js?v=20261231-custo";
-import { criarAcaoPendente } from "./pedidos-mestre.js?v=20261231-custo";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k4";
+import { normalizarTexto } from "./mestre-config.js?v=20270101-p2k4";
+import { criarAcaoPendente } from "./pedidos-mestre.js?v=20270101-p2k4";
 
 
 // ---------------------------------------------------------------------

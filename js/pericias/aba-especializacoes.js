@@ -7,13 +7,13 @@
 // docs/estado-compartilhado.md e plano-modularizacao-ficha-js.txt).
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { el } from "../base/elementos-tela.js?v=20261231-custo";
-import { renderizarListaSimples, escapeHtml } from "../ficha/tela-geral.js?v=20261231-custo";
-import { resumoModificadores } from "../saude/drogas-medicamentos.js?v=20261231-custo";
-import { CATALOGO_DROGAS } from "../dados/dados-manual.js?v=20261231-custo";
-import { ATRIBUTOS_PRIMARIOS } from "../ficha/regras-atributos.js?v=20261231-custo";
-import { categoriaEspecializacao, resumoSlotsEspecializacaoAtributo } from "../ficha/levelup.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { el } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { renderizarListaSimples, escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k4";
+import { resumoModificadores } from "../saude/drogas-medicamentos.js?v=20270101-p2k4";
+import { CATALOGO_DROGAS } from "../dados/dados-manual.js?v=20270101-p2k4";
+import { ATRIBUTOS_PRIMARIOS } from "../ficha/regras-atributos.js?v=20270101-p2k4";
+import { categoriaEspecializacao, resumoSlotsEspecializacaoAtributo } from "../ficha/levelup.js?v=20270101-p2k4";
 
 export function renderizarEspecializacoes() {
     const resumo = document.getElementById("resumo-slots-especializacao-atributo");

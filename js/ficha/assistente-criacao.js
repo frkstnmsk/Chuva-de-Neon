@@ -1,15 +1,15 @@
 // CHUVA DE NEON — assistente-criacao (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261231-custo";
+import { db } from "../base/firebase-config.js?v=20270101-p2k4";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20261231-custo";
-import { calcularDerivados } from "./regras-modificadores.js?v=20261231-custo";
-import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20261231-custo";
-import { funcaoDe, calcularPontosAtributoTotais, aplicarAtributosFixosFuncao, aplicarItemPericiaInicialFuncao, opcoesPericiaFuncao, pontosFuncaoDe, LIMITES_CRIACAO, pontosBonusPorDesvantagens, MAX_DESVANTAGENS, listaFuncoes } from "./criacao.js?v=20261231-custo";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
-import { caminhoBase, pausarSync, retornarSync } from "./sincronizacao.js?v=20261231-custo";
-import { modificadoresAtuais, renderizarTudo, escapeHtml } from "./tela-geral.js?v=20261231-custo";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-p2k4";
+import { calcularDerivados } from "./regras-modificadores.js?v=20270101-p2k4";
+import { PERICIAS_MANUAL, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-p2k4";
+import { funcaoDe, calcularPontosAtributoTotais, aplicarAtributosFixosFuncao, aplicarItemPericiaInicialFuncao, opcoesPericiaFuncao, pontosFuncaoDe, LIMITES_CRIACAO, pontosBonusPorDesvantagens, MAX_DESVANTAGENS, listaFuncoes } from "./criacao.js?v=20270101-p2k4";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { caminhoBase, pausarSync, retornarSync } from "./sincronizacao.js?v=20270101-p2k4";
+import { modificadoresAtuais, renderizarTudo, escapeHtml } from "./tela-geral.js?v=20270101-p2k4";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k4";
 
 
 // montarGerenciadorCombate foi movida pra abas/combate.js no Passo

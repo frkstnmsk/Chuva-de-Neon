@@ -1,18 +1,19 @@
 // CHUVA DE NEON — aba-darknet (recortado do antigo abas/darknet.js)
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
-import { idAtivo } from "../ficha/sincronizacao.js?v=20261231-custo";
-import { agendarSalvamento } from "../ficha/salvamento.js?v=20261231-custo";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20261231-custo";
-import { rolarERegistrar } from "../pericias/rolagem-testes.js?v=20261231-custo";
-import { nomeDeFicha } from "../base/componentes-lista.js?v=20261231-custo";
-import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20261231-custo";
-import { renderizarNotas } from "./aba-notas.js?v=20261231-custo";
-import { modificadorDarknet, sortearItemPorResultado } from "./regras-darknet.js?v=20261231-custo";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261231-custo";
-import { ouvirFatorPrecoDarknet, definirFatorPrecoDarknet } from "../mestre/mestre-config.js?v=20261231-custo";
-import { credenciaisDoSite, credenciaisDarknetAbertas, renderizarCredenciaisDarknet, atualizarBadgeCredencialDarknet, resumoModificadorDarknet } from "./darknet-credenciais.js?v=20261231-custo";
-import { atualizarStatVoid } from "./darknet-conteudo.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { idAtivo } from "../ficha/sincronizacao.js?v=20270101-p2k4";
+import { agendarSalvamento } from "../ficha/salvamento.js?v=20270101-p2k4";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k4";
+import { rolarERegistrar } from "../pericias/rolagem-testes.js?v=20270101-p2k4";
+import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k4";
+import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20270101-p2k4";
+import { renderizarNotas } from "./aba-notas.js?v=20270101-p2k4";
+import { modificadorDarknet, sortearItemPorResultado } from "./regras-darknet.js?v=20270101-p2k4";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k4";
+import { ouvirFatorPrecoDarknet, definirFatorPrecoDarknet } from "../mestre/mestre-config.js?v=20270101-p2k4";
+import { credenciaisDoSite, credenciaisDarknetAbertas, renderizarCredenciaisDarknet, atualizarBadgeCredencialDarknet, resumoModificadorDarknet } from "./darknet-credenciais.js?v=20270101-p2k4";
+import { atualizarStatVoid } from "./darknet-conteudo.js?v=20270101-p2k4";
+import { DIFICULDADE_P2K, CONTRATOS_P2K, sortearNivelContrato, textoPagamento, contratoEmAberto, criarContratoP2K, textoPontos, definirPerfilP2K } from "./p2k-contratos.js?v=20270101-p2k4";
 
 // abas/darknet.js
 // ---------------------------------------------------------------------
@@ -266,6 +267,11 @@ export async function rolarDarknet(site, credencial) {
     const nomeCred = credencialAtual.nome ? ` — ${credencialAtual.nome}` : "";
     const nomeAlvo = `${site.nome}${nomeCred}`;
 
+    if (site.id === "p2k") {
+        await rolarContratoP2K(nomeAlvo, mod, credencialAtual);
+        return;
+    }
+
     if (!DARKNET_SITES_ITENS.includes(site.id)) {
         await rolarERegistrar(nomeAlvo, mod, false, null);
         return;
@@ -281,8 +287,7 @@ export async function rolarDarknet(site, credencial) {
         return;
     }
 
-    const valorMin = Math.min(...itens.map(it => Number(it.valor) || 0));
-    const item = sortearItemPorResultado(itens, resultadoRolagem.resultado, valorMin, estado.fatorPrecoDarknetAtivo);
+    const item = sortearItemPorResultado(itens, resultadoRolagem.resultado);
 
     if (!item) {
         toast(`${nomeAlvo}: sucesso, mas nenhum item disponível nesse resultado.`, "erro");
@@ -296,6 +301,48 @@ export async function rolarDarknet(site, credencial) {
         modificador: 0,
         resultado: resultadoRolagem.resultado,
         detalhe: `${nomeAlvo}: item sorteado — ${item.nome} (CN$ ${Number(item.valor) || 0} — ${rotuloTipo})`,
+        critico: null
+    });
+}
+
+// P2K: sucesso na rolagem sorteia um contrato entre os níveis aceitos e
+// manda pra aprovação do Mestre. NPC só rola, sem contrato.
+async function rolarContratoP2K(nomeAlvo, mod, credencial) {
+    const fichaId = estado.fichaAtualId;
+    const comContrato = !estado.modoNpc && !!fichaId;
+    if (comContrato) {
+        const aberto = await contratoEmAberto(fichaId, credencial.id);
+        if (aberto) {
+            toast(`Já existe um contrato nível ${aberto.payload?.nivel} esperando o Mestre.`, "erro");
+            return;
+        }
+    }
+
+    const rolagem = await rolarERegistrar(nomeAlvo, mod, false, DIFICULDADE_P2K);
+    if (!rolagem || !rolagem.sucesso) return;
+
+    // Relê a credencial: os níveis aceitos podem ter mudado.
+    const atual = credenciaisDoSite("p2k").find(c => c.id === credencial.id) || credencial;
+    const nivel = sortearNivelContrato(atual);
+    if (!nivel) {
+        toast(`${nomeAlvo}: sucesso, mas não há nível de serviço marcado que você possa receber.`, "erro");
+        return;
+    }
+    const resumo = `contrato nível ${nivel} — ${CONTRATOS_P2K[nivel].nome} (${textoPagamento(nivel)}, ${textoPontos(nivel)})`;
+    const nomeJogador = estado.fichaAtual?.config?.nomeExibicao || nomeDeFicha(fichaId) || estado.sessao?.nome || "Jogador";
+
+    if (comContrato) {
+        // Garante a credencial salva (com o mesmo id) antes do Mestre confirmar.
+        agendarSalvamento("darknetCredenciais", estado.fichaAtual.darknetCredenciais);
+        await criarContratoP2K({ fichaId, credencialId: credencial.id, nomeJogador, nick: credencial.nome, nivel, resultado: rolagem.resultado });
+    }
+
+    toast(`${nomeAlvo}: ${resumo}`, "ok");
+    await registrarRolagem({
+        quem: estado.isMestre ? `Mestre (${nomeJogador})` : nomeJogador,
+        modificador: 0,
+        resultado: rolagem.resultado,
+        detalhe: `${nomeAlvo}: ${resumo}`,
         critico: null
     });
 }
@@ -352,12 +399,13 @@ document.addEventListener("input", (e) => {
 // badge e o resumo na hora (sem recriar o card, pra não perder o foco
 // de quem tá digitando).
 function atualizarPontuacaoDarknet(siteId, credencialId, novoValor) {
-    if (!estado.fichaAtual || !idAtivo()) return;
+    if (!estado.isMestre || !estado.fichaAtual || !idAtivo()) return;
     const lista = credenciaisDoSite(siteId);
     const credencial = lista.find(c => c.id === credencialId);
     if (!credencial) return;
     credencial.pontuacao = Math.max(0, Math.floor(Number(novoValor) || 0));
-    agendarSalvamento("darknetCredenciais", estado.fichaAtual.darknetCredenciais);
+    if (estado.modoNpc) agendarSalvamento("darknetCredenciais", estado.fichaAtual.darknetCredenciais);
+    else definirPerfilP2K(estado.fichaAtualId, credencial, "pontos", credencial.pontuacao).catch(console.error);
 
     const site = DARKNET_SITES.find(s => s.id === siteId);
     if (site) {
@@ -368,7 +416,8 @@ function atualizarPontuacaoDarknet(siteId, credencialId, novoValor) {
     }
 }
 
-document.addEventListener("input", (e) => {
+// "change" (e não "input"): grava e registra só o número final, não cada tecla.
+document.addEventListener("change", (e) => {
     const siteId = e.target.dataset && e.target.dataset.darknetCredencialPontuacao;
     const credId = e.target.dataset && e.target.dataset.darknetCredencialId;
     if (siteId === undefined || credId === undefined) return;

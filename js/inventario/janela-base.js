@@ -1,19 +1,19 @@
 // CHUVA DE NEON — janela-base (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { abrirModalCriarReceita } from "../oficina/janela-criar-receita.js?v=20261231-custo";
-import { prepararModalPericia } from "../pericias/aba-pericias.js?v=20261231-custo";
-import { ATRIBUTOS_PRIMARIOS } from "../ficha/regras-atributos.js?v=20261231-custo";
-import { nomeCategoria, listaContainersDisponiveis, TAMANHOS_ITEM, SUBTIPOS_PORTE } from "./regras-inventario.js?v=20261231-custo";
-import { podeAdicionarDesvantagem, MAX_DESVANTAGENS } from "../ficha/criacao.js?v=20261231-custo";
-import { resumoSlotsEspecializacaoAtributo, categoriaEspecializacao } from "../ficha/levelup.js?v=20261231-custo";
-import { TITULOS_MODAL, LISTAS_CARACTERISTICA_NARRATIVA } from "../ficha/constantes-ficha.js?v=20261231-custo";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
-import { podeEditarCaracteristicaNarrativa } from "../ficha/permissoes-receitas.js?v=20261231-custo";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-custo";
-import { limparImagemModal } from "./janela-imagem.js?v=20261231-custo";
-import { prepararModalItem } from "./janela-item-campos.js?v=20261231-custo";
-import { prepararModalGasto, prepararModalVeiculo, montarListaModificadores } from "./janela-modificadores.js?v=20261231-custo";
-import { gerarIdLocal, salvarEntidadeAtual, excluirEntidadeAtual } from "./janela-salvar.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { abrirModalCriarReceita } from "../oficina/janela-criar-receita.js?v=20270101-p2k4";
+import { prepararModalPericia } from "../pericias/aba-pericias.js?v=20270101-p2k4";
+import { ATRIBUTOS_PRIMARIOS } from "../ficha/regras-atributos.js?v=20270101-p2k4";
+import { nomeCategoria, listaContainersDisponiveis, TAMANHOS_ITEM, SUBTIPOS_PORTE } from "./regras-inventario.js?v=20270101-p2k4";
+import { podeAdicionarDesvantagem, MAX_DESVANTAGENS } from "../ficha/criacao.js?v=20270101-p2k4";
+import { resumoSlotsEspecializacaoAtributo, categoriaEspecializacao } from "../ficha/levelup.js?v=20270101-p2k4";
+import { TITULOS_MODAL, LISTAS_CARACTERISTICA_NARRATIVA } from "../ficha/constantes-ficha.js?v=20270101-p2k4";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { podeEditarCaracteristicaNarrativa } from "../ficha/permissoes-receitas.js?v=20270101-p2k4";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k4";
+import { limparImagemModal } from "./janela-imagem.js?v=20270101-p2k4";
+import { prepararModalItem } from "./janela-item-campos.js?v=20270101-p2k4";
+import { prepararModalGasto, prepararModalVeiculo, montarListaModificadores } from "./janela-modificadores.js?v=20270101-p2k4";
+import { gerarIdLocal, salvarEntidadeAtual, excluirEntidadeAtual } from "./janela-salvar.js?v=20270101-p2k4";
 
 
 // =====================================================================

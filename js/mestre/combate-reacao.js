@@ -1,16 +1,16 @@
 // CHUVA DE NEON — combate-reacao (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20261231-custo";
+import { db } from "../base/firebase-config.js?v=20270101-p2k4";
 import { ref, set, get, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20261231-custo";
-import { dificuldadeDesmaio, DIFICULDADE_BASE_DESMAIO } from "../base/regras-rolagem.js?v=20261231-custo";
-import { chanceFeridaPorDano } from "../saude/regras-ferimentos.js?v=20261231-custo";
-import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20261231-custo";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261231-custo";
-import { PERICIAS_ARMA_BRANCA, ehDanoPerfurante, ehDanoCortante, ehDanoContundente, sortearLocalDetalhado } from "../dados/dados-manual.js?v=20261231-custo";
-import { criarFerida } from "../saude/regras-saude.js?v=20261231-custo";
-import { aplicarDano } from "./dano-cura.js?v=20261231-custo";
-import { testarSangramento, testarSangramentoProfundo, registrarFeridasDeSangramento } from "./sangramento-status.js?v=20261231-custo";
-import { usarEsquivaBloqueio, definirContraAtaquePendente } from "./combate-turnos.js?v=20261231-custo";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k4";
+import { dificuldadeDesmaio, DIFICULDADE_BASE_DESMAIO } from "../base/regras-rolagem.js?v=20270101-p2k4";
+import { chanceFeridaPorDano } from "../saude/regras-ferimentos.js?v=20270101-p2k4";
+import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20270101-p2k4";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k4";
+import { PERICIAS_ARMA_BRANCA, ehDanoPerfurante, ehDanoCortante, ehDanoContundente, sortearLocalDetalhado } from "../dados/dados-manual.js?v=20270101-p2k4";
+import { criarFerida } from "../saude/regras-saude.js?v=20270101-p2k4";
+import { aplicarDano } from "./dano-cura.js?v=20270101-p2k4";
+import { testarSangramento, testarSangramentoProfundo, registrarFeridasDeSangramento } from "./sangramento-status.js?v=20270101-p2k4";
+import { usarEsquivaBloqueio, definirContraAtaquePendente } from "./combate-turnos.js?v=20270101-p2k4";
 
 
 // ---------------------------------------------------------------------

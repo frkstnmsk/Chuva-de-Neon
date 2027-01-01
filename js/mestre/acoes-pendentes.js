@@ -18,35 +18,36 @@
 // modularização de ficha.js.
 // ============================================================
 
-import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20261231-custo";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20261231-custo";
-import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20261231-custo";
-import { htmlCheckboxesOcasionais, lerDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20261231-custo";
-import { calcularModEsquivarParticipante, calcularModApararParticipante, participanteIdPorAlvo, buscarConstituicaoAlvo, combateComIniciativaAtivo } from "../combate/turnos-travas.js?v=20261231-custo";
-import { criarSelectFichas, ROTULOS_ACAO_MESTRE } from "../base/componentes-lista.js?v=20261231-custo";
-import { abrirModalEdicao } from "../inventario/janela-base.js?v=20261231-custo";
-import { montarPainelXpMultiplo, montarPainelCondicaoMestre } from "./painel-mestre.js?v=20261231-custo";
-import { montarPainelNpcs } from "./npcs.js?v=20261231-custo";
-import { montarPainelBibliotecaItens, montarPainelBibliotecaReceitas, montarDashboardFichas } from "./bibliotecas.js?v=20261231-custo";
-import { rolarD20 } from "../base/regras-rolagem.js?v=20261231-custo";
-import { modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20261231-custo";
-import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20261231-custo";
+import { estado, definirLimpezaPainelMestre } from "../base/estado.js?v=20270101-p2k4";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k4";
+import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20270101-p2k4";
+import { htmlCheckboxesOcasionais, lerDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k4";
+import { calcularModEsquivarParticipante, calcularModApararParticipante, participanteIdPorAlvo, buscarConstituicaoAlvo, combateComIniciativaAtivo } from "../combate/turnos-travas.js?v=20270101-p2k4";
+import { criarSelectFichas, ROTULOS_ACAO_MESTRE } from "../base/componentes-lista.js?v=20270101-p2k4";
+import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k4";
+import { montarPainelXpMultiplo, montarPainelCondicaoMestre } from "./painel-mestre.js?v=20270101-p2k4";
+import { montarPainelNpcs } from "./npcs.js?v=20270101-p2k4";
+import { montarPainelBibliotecaItens, montarPainelBibliotecaReceitas, montarDashboardFichas } from "./bibliotecas.js?v=20270101-p2k4";
+import { rolarD20 } from "../base/regras-rolagem.js?v=20270101-p2k4";
+import { modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-p2k4";
+import { golpeDilacera, deveTestarSangramentoProfundo } from "../saude/regras-estado.js?v=20270101-p2k4";
 import {
     PERICIAS_ARMA_BRANCA, PERICIAS_APARAR, TIPOS_DANO, CALIBRES, todosOsSaldos,
-} from "../dados/dados-manual.js?v=20261231-custo";
-import { registrarRolagem } from "../ficha/calendario.js?v=20261231-custo";
-import { carregarAlvo } from "../combate/alvo.js?v=20261231-custo";
-import { caminhoMesa } from "../base/mesa.js?v=20261231-custo";
-import { ouvirAcoesPendentes, rejeitarAcaoPendente } from "./pedidos-mestre.js?v=20261231-custo";
-import { confirmarAcaoPendente } from "./confirmar-pedido.js?v=20261231-custo";
-import { mestreRolarDado } from "./mestre-config.js?v=20261231-custo";
-import { aplicarDano } from "./dano-cura.js?v=20261231-custo";
-import { testarSangramentoProfundo } from "./sangramento-status.js?v=20261231-custo";
-import { aplicarEfeitoQuimicoAlvo } from "./banco-cenarios.js?v=20261231-custo";
-import { responderReacaoPendente } from "./combate-reacao.js?v=20261231-custo";
-import { montarGerenciadorCombate } from "../combate/gerenciador-combate.js?v=20261231-custo";
-import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20261231-custo";
+} from "../dados/dados-manual.js?v=20270101-p2k4";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k4";
+import { carregarAlvo } from "../combate/alvo.js?v=20270101-p2k4";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k4";
+import { ouvirAcoesPendentes, rejeitarAcaoPendente } from "./pedidos-mestre.js?v=20270101-p2k4";
+import { confirmarAcaoPendente } from "./confirmar-pedido.js?v=20270101-p2k4";
+import { montarCamposContratoP2K, registrarLogP2K } from "../darknet/p2k-contratos.js?v=20270101-p2k4";
+import { mestreRolarDado } from "./mestre-config.js?v=20270101-p2k4";
+import { aplicarDano } from "./dano-cura.js?v=20270101-p2k4";
+import { testarSangramentoProfundo } from "./sangramento-status.js?v=20270101-p2k4";
+import { aplicarEfeitoQuimicoAlvo } from "./banco-cenarios.js?v=20270101-p2k4";
+import { responderReacaoPendente } from "./combate-reacao.js?v=20270101-p2k4";
+import { montarGerenciadorCombate } from "../combate/gerenciador-combate.js?v=20270101-p2k4";
+import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20270101-p2k4";
 
 // `alvoUI` (opcional): { corpo, botoes } — monta a mesma tela de reação dentro
 // de um cartão (Painel de Ações Pendentes / Gerenciador de Combate) em vez do
@@ -428,10 +429,14 @@ export function montarPainelAcoesPendentes(corpo) {
             card.appendChild(selectSaldoDestino);
         }
 
+        const contratoP2K = acao.tipo === "contrato_p2k"
+            ? montarCamposContratoP2K(card, acao, estado.todasAsFichasCache[acao.fichaId])
+            : null;
+
         const botoes = document.createElement("div");
         botoes.className = "pendente-botoes";
         const btnConfirmar = document.createElement("button");
-        btnConfirmar.className = "btn-lime"; btnConfirmar.type = "button"; btnConfirmar.innerText = "Confirmar";
+        btnConfirmar.className = "btn-lime"; btnConfirmar.type = "button"; btnConfirmar.innerText = contratoP2K ? "Sim, concluiu" : "Confirmar";
         if (selectSaldoDestino) {
             btnConfirmar.disabled = true;
             selectSaldoDestino.addEventListener("change", () => { btnConfirmar.disabled = !selectSaldoDestino.value; });
@@ -439,10 +444,13 @@ export function montarPainelAcoesPendentes(corpo) {
         btnConfirmar.addEventListener("click", async () => {
             if (selectSaldoDestino && !selectSaldoDestino.value) { toast("Escolha em qual saldo o dinheiro vai cair.", "erro"); return; }
             try {
-                await confirmarAcaoPendente(acao, selectSaldoDestino ? { saldoDestinoId: selectSaldoDestino.value } : {});
+                if (contratoP2K) btnConfirmar.disabled = true;
+                await confirmarAcaoPendente(acao, contratoP2K ? contratoP2K.ler()
+                    : selectSaldoDestino ? { saldoDestinoId: selectSaldoDestino.value } : {});
                 toast("Ação confirmada e aplicada.");
             } catch (err) {
                 console.error(err);
+                if (contratoP2K) btnConfirmar.disabled = false;
                 // guardar_item revalida no confirmarAcaoPendente (Fase 6) e,
                 // se não couber mais, já cancela (remove) o pedido e lança
                 // um erro com o motivo — mostra ele direto pro Mestre em vez
@@ -452,9 +460,10 @@ export function montarPainelAcoesPendentes(corpo) {
             }
         });
         const btnRejeitar = document.createElement("button");
-        btnRejeitar.className = "btn-red"; btnRejeitar.type = "button"; btnRejeitar.innerText = "Rejeitar";
+        btnRejeitar.className = "btn-red"; btnRejeitar.type = "button"; btnRejeitar.innerText = contratoP2K ? "Não concluiu" : "Rejeitar";
         btnRejeitar.addEventListener("click", async () => {
             await rejeitarAcaoPendente(acao.id);
+            if (contratoP2K) await registrarLogP2K(acao.fichaId, `P2K: contrato nível ${acao.payload?.nivel} NÃO concluído. Sem pontuação e sem pagamento.`);
             toast("Solicitação rejeitada.");
         });
         botoes.append(btnConfirmar, btnRejeitar);

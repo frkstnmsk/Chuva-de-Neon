@@ -61,7 +61,8 @@ function normalizarItemVendaDarknet(raw) {
     return {
         id: (typeof raw.id === "string" && raw.id) ? raw.id : gerarIdCredencialDarknet(),
         nome: typeof raw.nome === "string" ? raw.nome : String(raw.nome ?? ""),
-        valor: Math.max(0, Number(raw.valor) || 0)
+        valor: Math.max(0, Number(raw.valor) || 0),
+        tipo: raw.tipo === "assinatura" ? "assinatura" : "unico"
     };
 }
 
@@ -84,6 +85,7 @@ function normalizarCredencialDarknet(raw) {
             id: gerarIdCredencialDarknet(),
             nome: raw,
             pontuacao: 0,
+            status: 0,
             avaliacoes: [],
             contatos: [],
             stats: normalizarStatsVoidDarknet(null),
@@ -95,6 +97,11 @@ function normalizarCredencialDarknet(raw) {
         id: (typeof raw.id === "string" && raw.id) ? raw.id : gerarIdCredencialDarknet(),
         nome: typeof raw.nome === "string" ? raw.nome : String(raw.nome ?? ""),
         pontuacao: Math.max(0, Number(raw.pontuacao) || 0),
+        status: Math.floor(Number(raw.status) || 0),
+        verificado: raw.verificado === true,
+        niveisRecusados: Array.isArray(raw.niveisRecusados)
+            ? raw.niveisRecusados.map(Number).filter(n => n >= 1 && n <= 5)
+            : [],
         avaliacoes: Array.isArray(raw.avaliacoes)
             ? raw.avaliacoes.map(normalizarAvaliacaoDarknet).filter(Boolean)
             : [],

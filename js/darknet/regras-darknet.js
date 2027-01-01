@@ -49,36 +49,31 @@ export function modificadorDarknet(siteId, credencial = {}) {
 }
 
 // ---------------------------------------------------------------------
-// Dark Net — sorteio de item por dificuldade (Creators/BlackPrint, ver
-// plano-darknet-passo9.txt Parte 4 e 5). Funções puras, sem tocar
-// Firebase, mesmo espírito de modificadorDarknet acima.
+// Dark Net — item obtido conforme o resultado da rolagem (Creators,
+// BlackPrint e P2C).
 //
-// Item mais barato cadastrado = dificuldade base 15. Itens mais caros
-// somam dificuldade proporcionalmente à diferença de preço em relação ao
-// mais barato, usando um fator "CN$ por ponto de dificuldade" ajustável
-// pelo Mestre por mesa (fatorPrecoDarknet, mesmo padrão de
-// fatorPrecoMateriaisVeiculo). fatorCnPorPonto <= 0 é tratado como "sem
-// fórmula configurada" — todo item cai na base, 15.
+// 15 (dificuldade base) entrega o preço mais barato e 20 ou mais entrega
+// o mais caro. Os preços cadastrados são ordenados e divididos entre os
+// resultados de 15 a 20. Sorteio só entre itens da mesma faixa:
+//   - até 6 preços diferentes: cada faixa é um preço só (sorteia apenas
+//     em caso de empate);
+//   - 7 ou mais: 15 e 20 continuam exatos, e os preços intermediários
+//     são repartidos entre 16, 17, 18 e 19.
 // ---------------------------------------------------------------------
-export function dificuldadeItemDarknet(valor, valorMin, fatorCnPorPonto) {
-    if (fatorCnPorPonto <= 0) return 15;
-    return 15 + Math.floor((Number(valor) - Number(valorMin)) / fatorCnPorPonto);
+export function precosDoResultado(precos, resultado) {
+    const n = precos.length;
+    const k = Math.max(0, Math.min(5, resultado - 15));
+    if (n <= 6) return [precos[Math.floor(k * n / 6)]];
+    if (k === 0) return [precos[0]];
+    if (k === 5) return [precos[n - 1]];
+    return precos.slice(1 + Math.floor((k - 1) * (n - 2) / 4), 1 + Math.floor(k * (n - 2) / 4));
 }
 
-// Dado o resultado de uma rolagem (1d20 + modificadorDarknet) já
-// aprovada na dificuldade base 15, sorteia o item mais caro cadastrado
-// cuja dificuldade (calculada por dificuldadeItemDarknet) ainda é <=
-// resultado — ou seja, quanto melhor a rolagem, mais caro/raro pode ser
-// o item entregue. Devolve null se a lista de itens estiver vazia ou se
-// nenhum item tiver dificuldade <= resultado (não deveria acontecer já
-// que o mais barato é sempre 15, a mesma dificuldade base do sucesso,
-// mas fica protegido mesmo assim).
-export function sortearItemPorResultado(itens, resultado, valorMin, fator) {
+export function sortearItemPorResultado(itens, resultado) {
     if (!Array.isArray(itens) || itens.length === 0) return null;
-    const ordenados = [...itens].sort((a, b) => (Number(a.valor) || 0) - (Number(b.valor) || 0));
-    const comDificuldade = ordenados.map(it => ({
-        ...it,
-        dificuldade: dificuldadeItemDarknet(Number(it.valor) || 0, valorMin, fator)
-    }));
-    return [...comDificuldade].reverse().find(it => resultado >= it.dificuldade) || null;
+    const preco = it => Number(it.valor) || 0;
+    const precos = [...new Set(itens.map(preco))].sort((a, b) => a - b);
+    const faixa = precosDoResultado(precos, resultado);
+    const candidatos = itens.filter(it => faixa.includes(preco(it)));
+    return candidatos[Math.floor(Math.random() * candidatos.length)];
 }

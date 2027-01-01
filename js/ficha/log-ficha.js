@@ -18,7 +18,7 @@
 // - Ficam de fora de propósito, por serem barulho que muda o tempo todo:
 //   PV/energia atuais, ferimentos, estados de combate e anotações.
 
-import { db } from "../base/firebase-config.js?v=20261231-custo";
+import { db } from "../base/firebase-config.js?v=20270101-p2k4";
 import {
     ref, get, set, update, push, onChildAdded, onChildChanged, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
@@ -95,8 +95,16 @@ export function rastrearFicha(ficha) {
         for (const [k, v] of Object.entries(obj || {})) out[k] = textoDe(v, k);
         return out;
     };
+    const p2k = { _v: true };
+    for (const c of Object.values(f.darknetCredenciais?.p2k || {})) {
+        if (!c?.id) continue;
+        p2k[c.id] = {
+            nome: c.nome || "sem nick", pontuacao: Number(c.pontuacao) || 0, verificado: c.verificado === true,
+            niveis: [1, 2, 3, 4, 5].filter(n => !Object.values(c.niveisRecusados || {}).map(Number).includes(n)).join(", ") || "nenhum"
+        };
+    }
     return {
-        dados, saldos, inventario, pericias,
+        p2k, dados, saldos, inventario, pericias,
         vantagens: listaPorNome(f.vantagens),
         desvantagens: listaPorNome(f.desvantagens),
         especializacoes: listaPorNome(f.especializacoes),
@@ -155,6 +163,18 @@ export function compararRecortes(antes, depois) {
         if (a === undefined) add("pericia", `Perícia adquirida: ${k} (${formatarValor(b)})`);
         else if (b === undefined) add("pericia", `Perícia removida: ${k}`);
         else add("pericia", `Perícia ${k}: ${formatarValor(a)} → ${formatarValor(b)}`);
+    }
+
+    // P2K (registro antigo, sem esse recorte, só passa a valer daqui pra frente)
+    if (A.p2k) {
+        for (const id of uniao(A.p2k, D.p2k)) {
+            if (id === "_v") continue;
+            const a = A.p2k[id], b = (D.p2k || {})[id];
+            if (!b) { add("ficha", `P2K: perfil removido: ${a.nome}`); continue; }
+            if (!a) add("ficha", `P2K: perfil criado: ${b.nome}`);
+            const antes = a || { pontuacao: 0, verificado: false, niveis: "1, 2, 3, 4, 5" };
+            if (antes.niveis !== b.niveis) add("ficha", `P2K (${b.nome}): níveis aceitos ${antes.niveis} → ${b.niveis}`);
+        }
     }
 
     // listas simples

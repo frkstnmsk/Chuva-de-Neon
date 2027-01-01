@@ -1,6 +1,6 @@
 // CHUVA DE NEON — regras-estado (recortado do antigo regras.js)
-import { buscarPericiaPorNome } from "../dados/dados-manual.js?v=20261231-custo";
-import { modificadoresQueAfetam, ALVO_TESTES_POR_CATEGORIA } from "../ficha/regras-modificadores.js?v=20261231-custo";
+import { buscarPericiaPorNome } from "../dados/dados-manual.js?v=20270101-p2k4";
+import { modificadoresQueAfetam, ALVO_TESTES_POR_CATEGORIA } from "../ficha/regras-modificadores.js?v=20270101-p2k4";
 
 
 // Total de rolagem de uma perícia: SOMENTE o nível da perícia + modificadores

@@ -1,18 +1,18 @@
 // CHUVA DE NEON — salvamento (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261231-custo";
+import { db } from "../base/firebase-config.js?v=20270101-p2k4";
 import { ref, set, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { renderizarAtributos } from "./aba-atributos.js?v=20261231-custo";
-import { renderizarInventario } from "../inventario/aba-inventario.js?v=20261231-custo";
-import { calcularDerivados } from "./regras-modificadores.js?v=20261231-custo";
-import { criarCategoriaCustom, criarSubcategoriaCustom } from "../inventario/regras-inventario.js?v=20261231-custo";
-import { CAMPOS_SO_MESTRE } from "./constantes-ficha.js?v=20261231-custo";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
-import { caminhoBase, idAtivo } from "./sincronizacao.js?v=20261231-custo";
-import { podeEditarPericiaAtributo } from "./permissoes-receitas.js?v=20261231-custo";
-import { modificadoresAtuais, maximoComOverride } from "./tela-geral.js?v=20261231-custo";
-import { abrirModalNovo } from "../inventario/janela-base.js?v=20261231-custo";
-import { verificarLevelUpPendente } from "./assistente-levelup.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { renderizarAtributos } from "./aba-atributos.js?v=20270101-p2k4";
+import { renderizarInventario } from "../inventario/aba-inventario.js?v=20270101-p2k4";
+import { calcularDerivados } from "./regras-modificadores.js?v=20270101-p2k4";
+import { criarCategoriaCustom, criarSubcategoriaCustom } from "../inventario/regras-inventario.js?v=20270101-p2k4";
+import { CAMPOS_SO_MESTRE } from "./constantes-ficha.js?v=20270101-p2k4";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { caminhoBase, idAtivo } from "./sincronizacao.js?v=20270101-p2k4";
+import { podeEditarPericiaAtributo } from "./permissoes-receitas.js?v=20270101-p2k4";
+import { modificadoresAtuais, maximoComOverride } from "./tela-geral.js?v=20270101-p2k4";
+import { abrirModalNovo } from "../inventario/janela-base.js?v=20270101-p2k4";
+import { verificarLevelUpPendente } from "./assistente-levelup.js?v=20270101-p2k4";
 
 
 // Determinações — renderizarDeterminacoes/configurarRolagemDeterminacoes

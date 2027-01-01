@@ -1,11 +1,11 @@
 // CHUVA DE NEON — implantes-cirurgia (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { rotuloSubtipoImplante, subtipoContaComoImplante, PERICIAS_FERRAMENTA_CRIACAO_BIOMECANICA } from "../dados/dados-manual.js?v=20261231-custo";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261231-custo";
-import { toast } from "../base/elementos-tela.js?v=20261231-custo";
-import { escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20261231-custo";
-import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20261231-custo";
-import { limiteRolagemDoItem, rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { rotuloSubtipoImplante, subtipoContaComoImplante, PERICIAS_FERRAMENTA_CRIACAO_BIOMECANICA } from "../dados/dados-manual.js?v=20270101-p2k4";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k4";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k4";
+import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-p2k4";
+import { limiteRolagemDoItem, rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k4";
 
 
 // =====================================================================

@@ -1,5 +1,5 @@
 CHUVA DE NEON - MAPA DO CÓDIGO
-Versão 20261231-custo
+Versão 20261231-p2k
 
 PÁGINAS (raiz): index.html (entrada), registro.html, conta.html, admin.html, ficha.html, mapa.html
 database.rules.json: regras do Firebase
@@ -57,6 +57,7 @@ js/darknet/
   aba-notas.js - anotações
   darknet-conteudo.js - avaliações, contatos, stats e itens à venda
   darknet-credenciais.js - cartões de credenciais
+  p2k-contratos.js - contratos do Pay to Kill (nível, aprovação, pontuação e pagamento)
   regras-darknet.js - modificador e dificuldade na Dark Net
 
 js/ficha/

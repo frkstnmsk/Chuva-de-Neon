@@ -1,5 +1,5 @@
 // CHUVA DE NEON — normalizacao-veiculos (recortado do antigo normalizacao.js)
-import { ATRIBUTOS_VEICULO, TIPOS_VEICULO, buscarAcessorioVeiculo } from "../dados/dados-manual.js?v=20261231-custo";
+import { ATRIBUTOS_VEICULO, TIPOS_VEICULO, buscarAcessorioVeiculo } from "../dados/dados-manual.js?v=20270101-p2k4";
 
 
 // Veículos (manual pg. 36-43) — Fase 1 do plano (ver plano-veiculos.txt):

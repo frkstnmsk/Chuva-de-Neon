@@ -17,21 +17,21 @@
 // precisam morar no mesmo arquivo pra continuar funcionando.
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { el, toast } from "../base/elementos-tela.js?v=20261231-custo";
-import { idAtivo } from "./sincronizacao.js?v=20261231-custo";
-import { textoDetalhamento, maximoComOverride } from "./tela-geral.js?v=20261231-custo";
-import { podeEditarPericiaAtributo } from "./permissoes-receitas.js?v=20261231-custo";
-import { pidDaFichaAberta } from "../combate/turnos-travas.js?v=20261231-custo";
-import { renderizarEstadoSaude, renderizarEstadoEnergia, renderizarComaBadge, renderizarDesmaioBadge } from "../saude/aba-saude.js?v=20261231-custo";
-import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20261231-custo";
-import { modificadoresQueAfetam, calcularDerivados, horasTotaisCalendario, calcularAbstinenciaVicio } from "./regras-modificadores.js?v=20261231-custo";
-import { temPericiaTreinada, calcularEstadoSaude, calcularEstadoEnergia, aplicarEstadoSaudeVelocidade, calcularTempoRecuperacaoPV } from "../saude/regras-estado.js?v=20261231-custo";
-import { feridaEstaFechada, aplicarReducaoTratamentoHospital, aplicarFatoresRecuperacaoItens } from "../saude/regras-ferimentos.js?v=20261231-custo";
-import { PADROES_DE_VIDA, limiteRecuperacaoSemTratamento } from "../mestre/mestre-config.js?v=20261231-custo";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20261231-custo";
-import { aplicarTickSangramentoNpc } from "../mestre/sangramento-status.js?v=20261231-custo";
-import { aplicarTickSangramento } from "../saude/regras-saude.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { idAtivo } from "./sincronizacao.js?v=20270101-p2k4";
+import { textoDetalhamento, maximoComOverride } from "./tela-geral.js?v=20270101-p2k4";
+import { podeEditarPericiaAtributo } from "./permissoes-receitas.js?v=20270101-p2k4";
+import { pidDaFichaAberta } from "../combate/turnos-travas.js?v=20270101-p2k4";
+import { renderizarEstadoSaude, renderizarEstadoEnergia, renderizarComaBadge, renderizarDesmaioBadge } from "../saude/aba-saude.js?v=20270101-p2k4";
+import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-p2k4";
+import { modificadoresQueAfetam, calcularDerivados, horasTotaisCalendario, calcularAbstinenciaVicio } from "./regras-modificadores.js?v=20270101-p2k4";
+import { temPericiaTreinada, calcularEstadoSaude, calcularEstadoEnergia, aplicarEstadoSaudeVelocidade, calcularTempoRecuperacaoPV } from "../saude/regras-estado.js?v=20270101-p2k4";
+import { feridaEstaFechada, aplicarReducaoTratamentoHospital, aplicarFatoresRecuperacaoItens } from "../saude/regras-ferimentos.js?v=20270101-p2k4";
+import { PADROES_DE_VIDA, limiteRecuperacaoSemTratamento } from "../mestre/mestre-config.js?v=20270101-p2k4";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-p2k4";
+import { aplicarTickSangramentoNpc } from "../mestre/sangramento-status.js?v=20270101-p2k4";
+import { aplicarTickSangramento } from "../saude/regras-saude.js?v=20270101-p2k4";
 
 // ---------------------------------------------------------------------
 // ATRIBUTOS

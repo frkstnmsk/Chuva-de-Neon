@@ -1,17 +1,17 @@
 // CHUVA DE NEON — explosivos-quimicos (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261231-custo";
+import { db } from "../base/firebase-config.js?v=20270101-p2k4";
 import { ref, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { modificadoresOcasionaisDaPericia, extrairDuracaoHorasDaDescricao } from "../ficha/regras-modificadores.js?v=20261231-custo";
-import { adicionarExplosivoCenario, adicionarQuimicoCenario } from "../mestre/banco-cenarios.js?v=20261231-custo";
-import { toast } from "../base/elementos-tela.js?v=20261231-custo";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-custo";
-import { escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20261231-custo";
-import { rolarERegistrar, modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20261231-custo";
-import { moduloAcopladoDe, moduloEfetivoDoExplosivo } from "./municao-acessorios.js?v=20261231-custo";
-import { htmlCheckboxesOcasionais, lerDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20261231-custo";
-import { cenarioAtualDoPersonagem } from "../saude/implantes-cirurgia.js?v=20261231-custo";
-import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { modificadoresOcasionaisDaPericia, extrairDuracaoHorasDaDescricao } from "../ficha/regras-modificadores.js?v=20270101-p2k4";
+import { adicionarExplosivoCenario, adicionarQuimicoCenario } from "../mestre/banco-cenarios.js?v=20270101-p2k4";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k4";
+import { escapeHtml, penalidadeTestesAtual } from "../ficha/tela-geral.js?v=20270101-p2k4";
+import { rolarERegistrar, modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-p2k4";
+import { moduloAcopladoDe, moduloEfetivoDoExplosivo } from "./municao-acessorios.js?v=20270101-p2k4";
+import { htmlCheckboxesOcasionais, lerDeltaOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k4";
+import { cenarioAtualDoPersonagem } from "../saude/implantes-cirurgia.js?v=20270101-p2k4";
+import { despacharEfeitosQuimicos } from "../saude/drogas-medicamentos.js?v=20270101-p2k4";
 
 
 // "Usar" um item Explosivo = ARMAR (manual pg. 81-82): diferente de

@@ -1,15 +1,15 @@
 // CHUVA DE NEON — cartao-item (recortado do antigo abas/inventario.js)
-import { ligarBotoesUsoEquipar, ligarGuardarTransferir, ligarBotoesArmaSaldo, ligarCliqueEConteudo } from "./cartao-item-acoes.js?v=20261231-custo";
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { escapeHtml, alternarAtivoEntidade } from "../ficha/tela-geral.js?v=20261231-custo";
-import { abrirModalEdicao } from "./janela-base.js?v=20261231-custo";
-import { armaUsaCarregador, anexarAcessorioArma, desanexarAcessorioArma, acoplarModuloExplosivo, desacoplarModuloExplosivo, listaModulosInventario, moduloAcopladoDe } from "./municao-acessorios.js?v=20261231-custo";
-import { resumoModificadores } from "../saude/drogas-medicamentos.js?v=20261231-custo";
-import { cenarioAtualDoPersonagem } from "../saude/implantes-cirurgia.js?v=20261231-custo";
+import { ligarBotoesUsoEquipar, ligarGuardarTransferir, ligarBotoesArmaSaldo, ligarCliqueEConteudo } from "./cartao-item-acoes.js?v=20270101-p2k4";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { escapeHtml, alternarAtivoEntidade } from "../ficha/tela-geral.js?v=20270101-p2k4";
+import { abrirModalEdicao } from "./janela-base.js?v=20270101-p2k4";
+import { armaUsaCarregador, anexarAcessorioArma, desanexarAcessorioArma, acoplarModuloExplosivo, desacoplarModuloExplosivo, listaModulosInventario, moduloAcopladoDe } from "./municao-acessorios.js?v=20270101-p2k4";
+import { resumoModificadores } from "../saude/drogas-medicamentos.js?v=20270101-p2k4";
+import { cenarioAtualDoPersonagem } from "../saude/implantes-cirurgia.js?v=20270101-p2k4";
 import "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { itemPodeUsar, itemPodeEquipar, itemEhEquipavel, carregadorEstaAnexado, acessorioEstaAnexado, listaAcessoriosInventario, listaAcessoriosAnexados, limiteAcessoriosArma, ehContainer, itensDentroDe, volumeTotalDentroDe, rotuloSubtipoPorte, listaCompartimentos, maosDisponiveis, itemPodeEquiparContainer, subtipoPorteExclusivo } from "./regras-inventario.js?v=20261231-custo";
-import { ehCarregador, ehAcessorioArma, ehArma, ehArmaDeFogo, ehExplosivo, periciaUsoComoArray, ehFerramentaCriacaoGeral, rotuloTag, rotuloClasseProtecao, rotuloCalibre, rotuloLocalProtecao, arredondarMoeda, TIPOS_DANO, itemOcupaMao, slotsTomada, PERICIAS_FERRAMENTA_CRIACAO } from "../dados/dados-manual.js?v=20261231-custo";
-import { tomadaSlotsOcupados, chipEstaAtivo } from "../ficha/regras-modificadores.js?v=20261231-custo";
+import { itemPodeUsar, itemPodeEquipar, itemEhEquipavel, carregadorEstaAnexado, acessorioEstaAnexado, listaAcessoriosInventario, listaAcessoriosAnexados, limiteAcessoriosArma, ehContainer, itensDentroDe, volumeTotalDentroDe, rotuloSubtipoPorte, listaCompartimentos, maosDisponiveis, itemPodeEquiparContainer, subtipoPorteExclusivo } from "./regras-inventario.js?v=20270101-p2k4";
+import { ehCarregador, ehAcessorioArma, ehArma, ehArmaDeFogo, ehExplosivo, periciaUsoComoArray, ehFerramentaCriacaoGeral, rotuloTag, rotuloClasseProtecao, rotuloCalibre, rotuloLocalProtecao, arredondarMoeda, TIPOS_DANO, itemOcupaMao, slotsTomada, PERICIAS_FERRAMENTA_CRIACAO } from "../dados/dados-manual.js?v=20270101-p2k4";
+import { tomadaSlotsOcupados, chipEstaAtivo } from "../ficha/regras-modificadores.js?v=20270101-p2k4";
 
 // Monta o <li> de um item do inventário (usado tanto pros itens de topo
 // quanto, recursivamente, pros itens guardados dentro de um recipiente —

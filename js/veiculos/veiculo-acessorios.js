@@ -1,17 +1,17 @@
 // CHUVA DE NEON — veiculo-acessorios (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20261231-custo";
+import { db } from "../base/firebase-config.js?v=20270101-p2k4";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20261231-custo";
-import { slotsAcessoriosLivres, podeInstalarAcessorio } from "./regras-veiculos.js?v=20261231-custo";
-import { efeitoOleoVeiculo, efeitoCospePregoVeiculo, itensArmaInstaladosEmVeiculo, instalarArmaNoVeiculo } from "./regras-veiculos-uso.js?v=20261231-custo";
-import { ehArma, CATALOGO_ACESSORIOS_VEICULO, buscarAcessorioVeiculo } from "../dados/dados-manual.js?v=20261231-custo";
-import { aparecerVeiculoNoCenario, removerVeiculoDoCenario } from "../mestre/banco-cenarios.js?v=20261231-custo";
-import { toast } from "../base/elementos-tela.js?v=20261231-custo";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20261231-custo";
-import { modificadoresAtuais, escapeHtml, penalidadeTestesAtual, penalidadeEnergiaParaPericia } from "../ficha/tela-geral.js?v=20261231-custo";
-import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20261231-custo";
-import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20261231-custo";
-import { cenarioAtualDoPersonagem } from "../saude/implantes-cirurgia.js?v=20261231-custo";
+import { estado } from "../base/estado.js?v=20270101-p2k4";
+import { slotsAcessoriosLivres, podeInstalarAcessorio } from "./regras-veiculos.js?v=20270101-p2k4";
+import { efeitoOleoVeiculo, efeitoCospePregoVeiculo, itensArmaInstaladosEmVeiculo, instalarArmaNoVeiculo } from "./regras-veiculos-uso.js?v=20270101-p2k4";
+import { ehArma, CATALOGO_ACESSORIOS_VEICULO, buscarAcessorioVeiculo } from "../dados/dados-manual.js?v=20270101-p2k4";
+import { aparecerVeiculoNoCenario, removerVeiculoDoCenario } from "../mestre/banco-cenarios.js?v=20270101-p2k4";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-p2k4";
+import { modificadoresAtuais, escapeHtml, penalidadeTestesAtual, penalidadeEnergiaParaPericia } from "../ficha/tela-geral.js?v=20270101-p2k4";
+import { modificadorDePericiaComPenalidade } from "../pericias/rolagem-testes.js?v=20270101-p2k4";
+import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k4";
+import { cenarioAtualDoPersonagem } from "../saude/implantes-cirurgia.js?v=20270101-p2k4";
 
 
 // ---------------------------------------------------------------------
