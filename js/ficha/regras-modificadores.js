@@ -1,6 +1,6 @@
 // CHUVA DE NEON — regras-modificadores (recortado do antigo regras.js)
-import { ehArma, ehAcessorioArma, slotsTomada, efeitoChip } from "../dados/dados-manual.js?v=20270101-p2k9";
-import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-p2k9";
+import { ehArma, ehAcessorioArma, slotsTomada, efeitoChip } from "../dados/dados-manual.js?v=20270101-p2k10";
+import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-p2k10";
 
 
 // Nomes das listas da ficha que carregam entidades com `modificadores`
@@ -139,6 +139,10 @@ export function coletarModificadores(ficha, diaIndiceAtual, horaAtualTexto) {
             const mods = entidade.modificadores || [];
             for (const m of mods) {
                 if (!m.alvo || !m.valor) continue;
+                // Modificadores de perícia vindos de especializações de
+                // Concentração (pontos 3–5) são acionados pelo checkbox
+                // específico da rolagem, não como bônus passivo.
+                if (fonte.concentracoes && m.alvo === `pericia:${entidade.pericia}`) continue;
                 // Modificador de Ocasião Especial (m.ocasional): representa
                 // um bônus/penalidade que só vale numa situação pontual
                 // descrita na especialização/vantagem (ex.: "a menos de 10
@@ -223,6 +227,9 @@ export function modificadoresOcasionaisDoAlvo(ficha, alvo) {
             if (entidade.implante?.subtipo === "chip" && !chipEstaAtivo(inventario, entidadeId)) continue;
             const mods = entidade.modificadores || [];
             mods.forEach((m, modIndex) => {
+                // Vínculos de Concentração para perícias já têm checkbox
+                // próprio na rolagem. Não duplicar como Ocasião Especial.
+                if (fonte.concentracoes && m?.alvo === `pericia:${entidade.pericia}`) return;
                 if (!m || !m.ocasional || m.alvo !== alvo) return;
                 resultado.push({
                     lista: vinculoIndex === null ? fonte.lista : "pericias",

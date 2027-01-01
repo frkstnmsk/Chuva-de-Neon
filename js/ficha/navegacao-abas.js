@@ -1,14 +1,14 @@
 // CHUVA DE NEON — navegacao-abas (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k9";
-import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-p2k9";
-import { atributoParaRolagemPropria } from "./regras-modificadores.js?v=20270101-p2k9";
-import { CATEGORIAS_PERICIA, TAGS_ITEM, NIVEIS_ARMA, TIPOS_DANO, ESCALAS_ARMA, LOCAIS_PROTECAO, ALCANCES_ARMA_FOGO, PADROES_RECUO, ehChaveVeiculo } from "../dados/dados-manual.js?v=20270101-p2k9";
-import { diasSemana, climas } from "./calendario.js?v=20270101-p2k9";
-import { PADROES_DE_VIDA } from "../mestre/mestre-config.js?v=20270101-p2k9";
-import { CATEGORIAS_ABAS, categoriaDaAba, CHAVE_SPLIT_ATIVO, CHAVE_ABA_POR_CATEGORIA } from "./constantes-ficha.js?v=20270101-p2k9";
-import { el, toast, atualizarIcones } from "../base/elementos-tela.js?v=20270101-p2k9";
-import { modificadoresAtuais, mostrarDetalheSecundario } from "./tela-geral.js?v=20270101-p2k9";
-import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k9";
+import { estado } from "../base/estado.js?v=20270101-p2k10";
+import { ATRIBUTOS_PRIMARIOS, ATRIBUTOS_SECUNDARIOS, RECURSOS } from "./regras-atributos.js?v=20270101-p2k10";
+import { atributoParaRolagemPropria } from "./regras-modificadores.js?v=20270101-p2k10";
+import { CATEGORIAS_PERICIA, TAGS_ITEM, NIVEIS_ARMA, TIPOS_DANO, ESCALAS_ARMA, LOCAIS_PROTECAO, ALCANCES_ARMA_FOGO, PADROES_RECUO, ehChaveVeiculo } from "../dados/dados-manual.js?v=20270101-p2k10";
+import { diasSemana, climas } from "./calendario.js?v=20270101-p2k10";
+import { PADROES_DE_VIDA } from "../mestre/mestre-config.js?v=20270101-p2k10";
+import { CATEGORIAS_ABAS, categoriaDaAba, CHAVE_SPLIT_ATIVO, CHAVE_ABA_POR_CATEGORIA } from "./constantes-ficha.js?v=20270101-p2k10";
+import { el, toast, atualizarIcones } from "../base/elementos-tela.js?v=20270101-p2k10";
+import { modificadoresAtuais, mostrarDetalheSecundario } from "./tela-geral.js?v=20270101-p2k10";
+import { rolarComPossibilidadeDeOcasionais } from "../pericias/ocasiao-especial.js?v=20270101-p2k10";
 
 
 

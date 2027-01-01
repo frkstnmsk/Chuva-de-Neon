@@ -1,12 +1,12 @@
 // CHUVA DE NEON — vínculos nativos da perícia Concentração.
-import { db } from "../base/firebase-config.js?v=20270101-p2k9";
+import { db } from "../base/firebase-config.js?v=20270101-p2k10";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-p2k9";
-import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k9";
-import { toast } from "../base/elementos-tela.js?v=20270101-p2k9";
-import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-p2k9";
-import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k9";
-import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-p2k9";
+import { estado } from "../base/estado.js?v=20270101-p2k10";
+import { caminhoBase, caminhoLista } from "../ficha/sincronizacao.js?v=20270101-p2k10";
+import { toast } from "../base/elementos-tela.js?v=20270101-p2k10";
+import { PERICIAS_MANUAL } from "../dados/dados-pericias.js?v=20270101-p2k10";
+import { podeEditarPericiaAtributo } from "../ficha/permissoes-receitas.js?v=20270101-p2k10";
+import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-p2k10";
 
 const NOME = "Concentração";
 const escapeHtml = valor => String(valor ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -37,12 +37,33 @@ export function pontosConcentracaoPendentes(ficha = estado.fichaAtual) {
 }
 
 export function htmlCheckboxConcentrado(nomePericia, ficha = estado.fichaAtual) {
-    if (!temBonusConcentracao(ficha, nomePericia)) return "";
-    return `<label class="checkbox-inline" style="display:block;margin-top:8px;"><input type="checkbox" class="rolagem-concentrado"> Concentrado (+1)</label>`;
+    const vinculos = vinculosConcentracao(ficha).filter(v => v.pericia === nomePericia);
+    const partes = [];
+    // Pontos 1–2: bônus fixo de +1 quando o jogador declara que está concentrado.
+    if (vinculos.some(v => Number(v.ponto) <= 2)) {
+        partes.push(`<label class="checkbox-inline" style="display:block;margin-top:8px;"><input type="checkbox" class="rolagem-concentrado"> Concentrado (+1)</label>`);
+    }
+    // Pontos 3–5: cada especialização vinculada à perícia tem seu próprio
+    // acionador na rolagem. Os modificadores não são passivos: só entram
+    // quando o jogador marca a especialização correspondente.
+    vinculos.filter(v => Number(v.ponto) >= 3).forEach(v => {
+        const mods = (Array.isArray(v.modificadores) ? v.modificadores : [])
+            .filter(m => m && m.alvo === `pericia:${nomePericia}` && Number(m.valor));
+        const delta = mods.reduce((total, m) => total + (Number(m.valor) || 0), 0);
+        if (!delta) return;
+        const rotulo = escapeHtml(v.nome || `Concentração ${v.ponto}`);
+        partes.push(`<label class="checkbox-inline" style="display:block;margin-top:8px;"><input type="checkbox" class="rolagem-concentracao-mod" data-delta="${delta}"> ${rotulo} (${delta > 0 ? "+" : ""}${delta})</label>`);
+    });
+    return partes.join("");
 }
 
 export function deltaConcentrado(container) {
-    return container?.querySelector(".rolagem-concentrado")?.checked ? 1 : 0;
+    if (!container) return 0;
+    let delta = container.querySelector(".rolagem-concentrado")?.checked ? 1 : 0;
+    container.querySelectorAll(".rolagem-concentracao-mod:checked").forEach(chk => {
+        delta += Number(chk.dataset.delta) || 0;
+    });
+    return delta;
 }
 
 function salvarPericias() {
@@ -78,7 +99,7 @@ export function abrirEditorVinculoConcentracao(ponto = null, existente = null, c
       <div class="combate-painel-topo"><span class="eyebrow">Concentração — ponto ${pontoEscolhido}</span><button type="button" class="combate-fechar" aria-label="Fechar">×</button></div>
       <p class="hint">${nivelEspecial ? "A partir do nível 3, registre a especialização vinculada. O vínculo não consome uma compra da aba Especializações." : "Escolha a perícia que receberá +1 quando você marcar Concentrado na rolagem."}</p>
       <div class="modal-field"><label>Perícia vinculada</label><select id="concentracao-pericia"><option value="">— escolha —</option>${opcoes.map(p => `<option value="${escapeHtml(p.nome)}">${escapeHtml(p.nome)} (nível ${Number(p.nivel) || 0})</option>`).join("")}</select></div>
-      ${nivelEspecial ? `<div class="modal-field"><label>Nome da especialização</label><input id="concentracao-nome" maxlength="100" placeholder="Nome livre" value="${escapeHtml(existente?.nome || "")}"></div><div class="modal-field"><label>Descrição / efeito</label><textarea id="concentracao-descricao" rows="4" placeholder="Descreva livremente a especialização">${escapeHtml(existente?.descricao || "")}</textarea></div><div class="modal-field"><label>Modificadores automáticos</label><div id="concentracao-lista-modificadores"></div><button type="button" class="btn-blue" id="concentracao-add-modificador">+ Adicionar modificador</button><p class="hint">Use os mesmos alvos e valores disponíveis para itens, vantagens e especializações.</p></div>` : ""}
+      ${nivelEspecial ? `<div class="modal-field"><label>Nome da especialização</label><input id="concentracao-nome" maxlength="100" placeholder="Nome livre" value="${escapeHtml(existente?.nome || "")}"></div><div class="modal-field"><label>Descrição / efeito</label><textarea id="concentracao-descricao" rows="4" placeholder="Descreva livremente a especialização">${escapeHtml(existente?.descricao || "")}</textarea></div><div class="modal-field"><label>Modificadores automáticos</label><div id="concentracao-lista-modificadores"></div><button type="button" class="btn-blue" id="concentracao-add-modificador">+ Adicionar modificador</button><p class="hint">Use os mesmos alvos e valores disponíveis para itens, vantagens e especializações. Modificadores direcionados à perícia vinculada aparecem como checkbox na hora da rolagem; os demais alvos seguem o funcionamento normal.</p></div>` : ""}
       <div class="modal-btns"><button type="button" class="btn-lime" id="concentracao-salvar">Salvar vínculo</button></div>`;
     const fechar = () => modal.remove();
     modal.querySelector("#concentracao-pericia").value = existente?.pericia || "";

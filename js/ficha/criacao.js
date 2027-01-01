@@ -6,12 +6,12 @@
 // de "criacao.concluida = true", os campos de atributo primário e
 // perícia ficam travados pro jogador na ficha normal.
 
-import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-p2k9";
-import { MAX_ATRIBUTO_CRIACAO } from "../base/regras-rolagem.js?v=20270101-p2k9";
+import { ATRIBUTOS_PRIMARIOS } from "./regras-atributos.js?v=20270101-p2k10";
+import { MAX_ATRIBUTO_CRIACAO } from "../base/regras-rolagem.js?v=20270101-p2k10";
 import {
     FUNCOES, listaFuncoes, PERICIAS_MANUAL, listaPericiasPorCategoria,
     CATEGORIAS_PERICIA, buscarPericiaPorNome
-} from "../dados/dados-manual.js?v=20270101-p2k9";
+} from "../dados/dados-manual.js?v=20270101-p2k10";
 
 const MAX_PERICIA_CRIACAO = 3;
 const PONTOS_ATRIBUTOS_BASE = 7;

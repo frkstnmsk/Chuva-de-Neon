@@ -1,15 +1,15 @@
 // CHUVA DE NEON — aba-combate (recortado do antigo abas/combate.js)
-import { estado } from "../base/estado.js?v=20270101-p2k9";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k9";
-import { escapeHtml, alternarEquipadaItem, modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k9";
-import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k9";
-import { armaUsaCarregador, carregarCamaraArma, recarregarArma, retirarCarregadorArma } from "../inventario/municao-acessorios.js?v=20270101-p2k9";
-import { iniciarUsoItem } from "../inventario/usar-item.js?v=20270101-p2k9";
-import { abrirModalSelecionarAlvo } from "./selecao-alvos.js?v=20270101-p2k9";
-import { combateTemParticipantes } from "./turnos-travas.js?v=20270101-p2k9";
-import { TIPOS_DANO, ESCALAS_ARMA, ehArma, ehArmaDeFogo, rotuloAlcanceArmaFogo, rotuloCalibre, rotuloClasseProtecao, rotuloPadraoRecuo } from "../dados/dados-manual.js?v=20270101-p2k9";
-import { itemPodeEquipar, itemPodeSerLevadoSolto, itemPodeUsar, listaArmasInventario, listaItensNasMaos, maosDisponiveis } from "../inventario/regras-inventario.js?v=20270101-p2k9";
-import { renderizarManobrasCombate } from "./manobras-aba.js?v=20270101-p2k9";
+import { estado } from "../base/estado.js?v=20270101-p2k10";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k10";
+import { escapeHtml, alternarEquipadaItem, modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k10";
+import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k10";
+import { armaUsaCarregador, carregarCamaraArma, recarregarArma, retirarCarregadorArma } from "../inventario/municao-acessorios.js?v=20270101-p2k10";
+import { iniciarUsoItem } from "../inventario/usar-item.js?v=20270101-p2k10";
+import { abrirModalSelecionarAlvo } from "./selecao-alvos.js?v=20270101-p2k10";
+import { combateTemParticipantes } from "./turnos-travas.js?v=20270101-p2k10";
+import { TIPOS_DANO, ESCALAS_ARMA, ehArma, ehArmaDeFogo, rotuloAlcanceArmaFogo, rotuloCalibre, rotuloClasseProtecao, rotuloPadraoRecuo } from "../dados/dados-manual.js?v=20270101-p2k10";
+import { itemPodeEquipar, itemPodeSerLevadoSolto, itemPodeUsar, listaArmasInventario, listaItensNasMaos, maosDisponiveis } from "../inventario/regras-inventario.js?v=20270101-p2k10";
+import { renderizarManobrasCombate } from "./manobras-aba.js?v=20270101-p2k10";
 
 // abas/combate.js
 // ---------------------------------------------------------------------

@@ -1,19 +1,19 @@
 // CHUVA DE NEON — aba-darknet (recortado do antigo abas/darknet.js)
-import { estado } from "../base/estado.js?v=20270101-p2k9";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k9";
-import { idAtivo } from "../ficha/sincronizacao.js?v=20270101-p2k9";
-import { agendarSalvamento } from "../ficha/salvamento.js?v=20270101-p2k9";
-import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k9";
-import { rolarERegistrar } from "../pericias/rolagem-testes.js?v=20270101-p2k9";
-import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k9";
-import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20270101-p2k9";
-import { renderizarNotas } from "./aba-notas.js?v=20270101-p2k9";
-import { modificadorDarknet, sortearItemPorResultado } from "./regras-darknet.js?v=20270101-p2k9";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k9";
-import { ouvirFatorPrecoDarknet, definirFatorPrecoDarknet } from "../mestre/mestre-config.js?v=20270101-p2k9";
-import { credenciaisDoSite, credenciaisDarknetAbertas, renderizarCredenciaisDarknet, atualizarBadgeCredencialDarknet, resumoModificadorDarknet } from "./darknet-credenciais.js?v=20270101-p2k9";
-import { atualizarStatVoid } from "./darknet-conteudo.js?v=20270101-p2k9";
-import { DIFICULDADE_P2K, CONTRATOS_P2K, sortearNivelContrato, textoPagamento, contratoEmAberto, criarContratoP2K, textoPontos, definirPerfilP2K } from "./p2k-contratos.js?v=20270101-p2k9";
+import { estado } from "../base/estado.js?v=20270101-p2k10";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k10";
+import { idAtivo } from "../ficha/sincronizacao.js?v=20270101-p2k10";
+import { agendarSalvamento } from "../ficha/salvamento.js?v=20270101-p2k10";
+import { gerarIdLocal } from "../inventario/janela-salvar.js?v=20270101-p2k10";
+import { rolarERegistrar } from "../pericias/rolagem-testes.js?v=20270101-p2k10";
+import { nomeDeFicha } from "../base/componentes-lista.js?v=20270101-p2k10";
+import { renderizarDeterminacoes } from "../ficha/aba-determinacoes.js?v=20270101-p2k10";
+import { renderizarNotas } from "./aba-notas.js?v=20270101-p2k10";
+import { modificadorDarknet, sortearItemPorResultado } from "./regras-darknet.js?v=20270101-p2k10";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-p2k10";
+import { ouvirFatorPrecoDarknet, definirFatorPrecoDarknet } from "../mestre/mestre-config.js?v=20270101-p2k10";
+import { credenciaisDoSite, credenciaisDarknetAbertas, renderizarCredenciaisDarknet, atualizarBadgeCredencialDarknet, resumoModificadorDarknet } from "./darknet-credenciais.js?v=20270101-p2k10";
+import { atualizarStatVoid } from "./darknet-conteudo.js?v=20270101-p2k10";
+import { DIFICULDADE_P2K, CONTRATOS_P2K, sortearNivelContrato, textoPagamento, contratoEmAberto, criarContratoP2K, textoPontos, definirPerfilP2K } from "./p2k-contratos.js?v=20270101-p2k10";
 
 // abas/darknet.js
 // ---------------------------------------------------------------------

@@ -1,14 +1,14 @@
 // CHUVA DE NEON — aba-cenario (recortado do antigo abas/cenario.js)
-import { estado } from "../base/estado.js?v=20270101-p2k9";
-import { el } from "../base/elementos-tela.js?v=20270101-p2k9";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k9";
-import { arrombarVeiculoCenario } from "../inventario/usar-item.js?v=20270101-p2k9";
-import { abrirModalMecanicoVeiculoTerceiro, abrirModalManobraVeiculo } from "../veiculos/veiculo-mecanico-manobras.js?v=20270101-p2k9";
-import { pegarItemCenario, pegarDinheiroCenario, testarDirigirVeiculosPerseguicao, tentarRotaFugaPerseguicao } from "../veiculos/veiculo-cenario.js?v=20270101-p2k9";
-import { rotuloTag, rotuloTipoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20270101-p2k9";
-import { ouvirCenarios } from "../mestre/banco-cenarios.js?v=20270101-p2k9";
-import { ouvirPerseguicaoAtiva } from "../mestre/banco-perseguicao.js?v=20270101-p2k9";
-import { montarGerenciadorCenario } from "./gerenciador-cenario.js?v=20270101-p2k9";
+import { estado } from "../base/estado.js?v=20270101-p2k10";
+import { el } from "../base/elementos-tela.js?v=20270101-p2k10";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k10";
+import { arrombarVeiculoCenario } from "../inventario/usar-item.js?v=20270101-p2k10";
+import { abrirModalMecanicoVeiculoTerceiro, abrirModalManobraVeiculo } from "../veiculos/veiculo-mecanico-manobras.js?v=20270101-p2k10";
+import { pegarItemCenario, pegarDinheiroCenario, testarDirigirVeiculosPerseguicao, tentarRotaFugaPerseguicao } from "../veiculos/veiculo-cenario.js?v=20270101-p2k10";
+import { rotuloTag, rotuloTipoVeiculo, bairroPerseguicao, tabelaPontuacaoFugaCadastrada, bairroTemDificuldadeRotaFuga } from "../dados/dados-manual.js?v=20270101-p2k10";
+import { ouvirCenarios } from "../mestre/banco-cenarios.js?v=20270101-p2k10";
+import { ouvirPerseguicaoAtiva } from "../mestre/banco-perseguicao.js?v=20270101-p2k10";
+import { montarGerenciadorCenario } from "./gerenciador-cenario.js?v=20270101-p2k10";
 
 // abas/cenario.js
 // ---------------------------------------------------------------------
