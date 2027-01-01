@@ -1,6 +1,6 @@
 // CHUVA DE NEON — regras-veiculos-uso (recortado do antigo regras.js)
-import { custoUpgradeVeiculoTabela, ehFerramentaCriacaoGeral, TABELA_PONTUACAO_FUGA, ehArma } from "../dados/dados-manual.js?v=20270101-concentracao1";
-import { atributoEfetivoVeiculo, podeInstalarAcessorio } from "./regras-veiculos.js?v=20270101-concentracao1";
+import { custoUpgradeVeiculoTabela, ehFerramentaCriacaoGeral, TABELA_PONTUACAO_FUGA, ehArma } from "../dados/dados-manual.js?v=20270101-armas1";
+import { atributoEfetivoVeiculo, podeInstalarAcessorio } from "./regras-veiculos.js?v=20270101-armas1";
 
 // =====================================================================
 // ACESSÓRIOS-ARMA (Truck Pistol, Metralhadora de Teto, Torreta Tática —

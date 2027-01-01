@@ -1,19 +1,19 @@
 // CHUVA DE NEON — sincronizacao (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
+import { db } from "../base/firebase-config.js?v=20270101-armas1";
 import { ref, onValue, off } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-concentracao1";
-import { estado } from "../base/estado.js?v=20270101-concentracao1";
-import { configurarSaude } from "../saude/aba-saude.js?v=20270101-concentracao1";
-import { normalizarFicha, normalizarNpcComoFicha } from "./normalizacao-ficha.js?v=20270101-concentracao1";
-import { ouvirNpcs } from "../mestre/banco-npcs.js?v=20270101-concentracao1";
-import { dispararFlashbang, ouvirFlashbang } from "../mestre/passar-dia.js?v=20270101-concentracao1";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
-import { aplicarVisibilidadeAbasNpc } from "./navegacao-abas.js?v=20270101-concentracao1";
-import { renderizarTudo } from "./tela-geral.js?v=20270101-concentracao1";
-import { configurarXpHistorico } from "../saude/feridas-tratamento.js?v=20270101-concentracao1";
-import { avaliarAvisoCustoVida } from "./topo-avisos.js?v=20270101-concentracao1";
-import { verificarCriacaoPendente, renderEtapaCriacao } from "./assistente-criacao.js?v=20270101-concentracao1";
-import { verificarLevelUpPendente } from "./assistente-levelup.js?v=20270101-concentracao1";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-armas1";
+import { estado } from "../base/estado.js?v=20270101-armas1";
+import { configurarSaude } from "../saude/aba-saude.js?v=20270101-armas1";
+import { normalizarFicha, normalizarNpcComoFicha } from "./normalizacao-ficha.js?v=20270101-armas1";
+import { ouvirNpcs } from "../mestre/banco-npcs.js?v=20270101-armas1";
+import { dispararFlashbang, ouvirFlashbang } from "../mestre/passar-dia.js?v=20270101-armas1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-armas1";
+import { aplicarVisibilidadeAbasNpc } from "./navegacao-abas.js?v=20270101-armas1";
+import { renderizarTudo } from "./tela-geral.js?v=20270101-armas1";
+import { configurarXpHistorico } from "../saude/feridas-tratamento.js?v=20270101-armas1";
+import { avaliarAvisoCustoVida } from "./topo-avisos.js?v=20270101-armas1";
+import { verificarCriacaoPendente, renderEtapaCriacao } from "./assistente-criacao.js?v=20270101-armas1";
+import { verificarLevelUpPendente } from "./assistente-levelup.js?v=20270101-armas1";
 
 
 // Roda uma função de setup isoladamente: se ela lançar erro (síncrono ou

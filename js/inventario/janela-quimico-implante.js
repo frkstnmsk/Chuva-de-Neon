@@ -1,17 +1,17 @@
 // CHUVA DE NEON — janela-quimico-implante (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-concentracao1";
-import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-concentracao1";
-import { tomadaSlotsOcupados } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
-import { PERICIAS_MANUAL, ehArmaOuExplosivo, ehProdutoQuimico, ehProjetil, tagTemNivel, tagPermiteLimiteRolagemPorNivel, tagExigePericiaUso, tagTemPericiaUso, ehTagMultiPericia, tagTemQuantidadeGeral, ehTagQuePodeSerSaldo, tagExigeClasseProtecao, tagUsaCalibreEspecifico, tagExigeCapacidadeCarregador, tagExigeQuantidadeProjetil, tagPodeReduzirDano, tagExigeLocalProtegido, LOCAIS_MIRA, qualidadesDoMaterial, calcularDificuldadeQuimico, EFEITOS_MATERIAL_QUIMICO, resolverNivelMaterial, NOME_MATERIAL_VEICULO_TRANSPORTE, resolverTipoEntregaQuimico, TOMADA_NIVEIS, CHIP_NIVEIS, slotsTomada, efeitoChip } from "../dados/dados-manual.js?v=20270101-concentracao1";
-import { ehContainer } from "./regras-inventario.js?v=20270101-concentracao1";
-import { adicionarItemCenario } from "../mestre/banco-cenarios.js?v=20270101-concentracao1";
-import { salvarItemNoBanco, atualizarItemBanco } from "../dados/itens-globais.js?v=20270101-concentracao1";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-concentracao1";
-import { fecharModal, lerCompartimentosDoModal } from "./janela-base.js?v=20270101-concentracao1";
-import { lerCamposImproviso, lerReducaoDanoDoModal } from "./janela-item-campos.js?v=20270101-concentracao1";
-import { lerModificadoresDoModal, lerEfeitosMedicosDoModal } from "./janela-modificadores.js?v=20270101-concentracao1";
-import { lerConfigArmaDoModal } from "./janela-salvar.js?v=20270101-concentracao1";
+import { estado } from "../base/estado.js?v=20270101-armas1";
+import { listaAlvosModificador } from "../ficha/regras-atributos.js?v=20270101-armas1";
+import { tomadaSlotsOcupados } from "../ficha/regras-modificadores.js?v=20270101-armas1";
+import { PERICIAS_MANUAL, ehArmaOuExplosivo, ehProdutoQuimico, ehProjetil, tagTemNivel, tagPermiteLimiteRolagemPorNivel, tagExigePericiaUso, tagTemPericiaUso, ehTagMultiPericia, tagTemQuantidadeGeral, ehTagQuePodeSerSaldo, tagExigeClasseProtecao, tagUsaCalibreEspecifico, tagExigeCapacidadeCarregador, tagExigeQuantidadeProjetil, tagPodeReduzirDano, tagExigeLocalProtegido, LOCAIS_MIRA, qualidadesDoMaterial, calcularDificuldadeQuimico, EFEITOS_MATERIAL_QUIMICO, resolverNivelMaterial, NOME_MATERIAL_VEICULO_TRANSPORTE, resolverTipoEntregaQuimico, TOMADA_NIVEIS, CHIP_NIVEIS, slotsTomada, efeitoChip } from "../dados/dados-manual.js?v=20270101-armas1";
+import { ehContainer } from "./regras-inventario.js?v=20270101-armas1";
+import { adicionarItemCenario } from "../mestre/banco-cenarios.js?v=20270101-armas1";
+import { salvarItemNoBanco, atualizarItemBanco } from "../dados/itens-globais.js?v=20270101-armas1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-armas1";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-armas1";
+import { fecharModal, lerCompartimentosDoModal } from "./janela-base.js?v=20270101-armas1";
+import { lerCamposImproviso, lerReducaoDanoDoModal } from "./janela-item-campos.js?v=20270101-armas1";
+import { lerModificadoresDoModal, lerEfeitosMedicosDoModal } from "./janela-modificadores.js?v=20270101-armas1";
+import { lerConfigArmaDoModal } from "./janela-salvar.js?v=20270101-armas1";
 
 
 // Produto Químico (Parte 4 do plano de automação dos materiais

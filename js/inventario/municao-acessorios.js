@@ -1,11 +1,11 @@
 // CHUVA DE NEON — municao-acessorios (recortado do antigo ficha.js)
-import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
+import { db } from "../base/firebase-config.js?v=20270101-armas1";
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { estado } from "../base/estado.js?v=20270101-concentracao1";
-import { ehArma, ehAcessorioArma, ehExplosivo, MODULOS_DETONACAO, ehArmaDeFogo, rotuloCalibre, ehCalibreEscopeta } from "../dados/dados-manual.js?v=20270101-concentracao1";
-import { itemPodeUsar, listaCarregadoresInventario, listaProjeteisInventario, limiteAcessoriosArma } from "./regras-inventario.js?v=20270101-concentracao1";
-import { toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-concentracao1";
+import { estado } from "../base/estado.js?v=20270101-armas1";
+import { ehArma, ehAcessorioArma, ehExplosivo, MODULOS_DETONACAO, ehArmaDeFogo, rotuloCalibre, ehCalibreEscopeta } from "../dados/dados-manual.js?v=20270101-armas1";
+import { itemPodeUsar, listaCarregadoresInventario, listaProjeteisInventario, limiteAcessoriosArma } from "./regras-inventario.js?v=20270101-armas1";
+import { toast } from "../base/elementos-tela.js?v=20270101-armas1";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-armas1";
 
 
 // Só armas de fogo de verdade (não golpe desarmado nem arma branca) tem
@@ -300,7 +300,20 @@ export async function recarregarArma(armaId, armaItem) {
         .sort((a, b) => (b.carregador?.municaoAtual || 0) - (a.carregador?.municaoAtual || 0));
 
     if (!candidatos.length) {
-        toast("Não há outro carregador desse calibre com mais munição pra recarregar.", "erro");
+        // Diz o motivo real: a mensagem genérica escondia carregador
+        // vazio, guardado ou fora de "Levando consigo".
+        const outros = listaCarregadoresInventario(estado.fichaAtual, calibre).filter(c => c.id !== carregadorAtualId);
+        const disponiveis = outros.filter(c => c.categoria === "levando");
+        let motivo = "Não achei outro carregador desse calibre fora de recipientes.";
+        if (outros.length && !disponiveis.length) {
+            motivo = `${outros[0].nome} precisa estar em "Levando consigo".`;
+        } else if (disponiveis.length) {
+            const melhor = Math.max(...disponiveis.map(c => Number(c.carregador?.municaoAtual) || 0));
+            motivo = melhor <= 0
+                ? "O carregador desse calibre está vazio. Carregue os projéteis nele primeiro."
+                : `A arma já tem um carregador com ${municaoAtualAnexada} munições; o outro tem ${melhor}.`;
+        }
+        toast(motivo, "erro");
         return;
     }
 

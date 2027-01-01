@@ -18,10 +18,10 @@
 // próximo item da fila daquele tipo (puxarProximoDaFila), podendo
 // inclusive concluir vários treinos em sequência num único Timeskip.
 
-import { ATRIBUTOS_FISICOS_TREINO, ATRIBUTOS_MENTAIS_TREINO, tempoTreinoAtributo, tempoTreinoPericia } from "../base/regras-rolagem.js?v=20270101-concentracao1";
-import { listaPericiasPorCategoria, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-concentracao1";
-import { ATRIBUTOS_PRIMARIOS } from "../ficha/regras-atributos.js?v=20270101-concentracao1";
-import { limiteTreinoAtributo } from "../base/regras-rolagem.js?v=20270101-concentracao1";
+import { ATRIBUTOS_FISICOS_TREINO, ATRIBUTOS_MENTAIS_TREINO, tempoTreinoAtributo, tempoTreinoPericia } from "../base/regras-rolagem.js?v=20270101-armas1";
+import { listaPericiasPorCategoria, atendeRequisitoPericia } from "../dados/dados-manual.js?v=20270101-armas1";
+import { ATRIBUTOS_PRIMARIOS } from "../ficha/regras-atributos.js?v=20270101-armas1";
+import { limiteTreinoAtributo } from "../base/regras-rolagem.js?v=20270101-armas1";
 
 const TIPOS = ["periciaFisica", "periciaMental", "atributoFisico", "atributoMental"];
 const TIPOS_FISICOS = ["periciaFisica", "atributoFisico"];

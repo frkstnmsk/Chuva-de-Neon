@@ -1,17 +1,17 @@
 // CHUVA DE NEON — saude-tratamento (recortado do antigo abas/saude.js)
 import { ref, update } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-concentracao1";
-import { estado } from "../base/estado.js?v=20270101-concentracao1";
-import { toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
-import { escapeHtml, modificadoresAtuais, alternarModificadorOcasional } from "../ficha/tela-geral.js?v=20270101-concentracao1";
-import { tituloTipoFerida, tituloLocalFerida, decrementarItemMedico } from "./feridas-tratamento.js?v=20270101-concentracao1";
-import { normalizarTextoBusca } from "./drogas-medicamentos.js?v=20270101-concentracao1";
-import { TRATAMENTOS_FERIDA } from "./regras-ferimentos.js?v=20270101-concentracao1";
-import { DIFICULDADE_INFECCAO_MINIMA, DIFICULDADE_INFECCAO_MAXIMA } from "../base/regras-rolagem.js?v=20270101-concentracao1";
-import { somaModificadoresPara, modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
-import { tratarFerida, testarInfeccaoFerida, isentarInfeccaoFerida } from "./regras-saude.js?v=20270101-concentracao1";
-import { registrarRolagem } from "../ficha/calendario.js?v=20270101-concentracao1";
+import { db } from "../base/firebase-config.js?v=20270101-armas1";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-armas1";
+import { estado } from "../base/estado.js?v=20270101-armas1";
+import { toast } from "../base/elementos-tela.js?v=20270101-armas1";
+import { escapeHtml, modificadoresAtuais, alternarModificadorOcasional } from "../ficha/tela-geral.js?v=20270101-armas1";
+import { tituloTipoFerida, tituloLocalFerida, decrementarItemMedico } from "./feridas-tratamento.js?v=20270101-armas1";
+import { normalizarTextoBusca } from "./drogas-medicamentos.js?v=20270101-armas1";
+import { TRATAMENTOS_FERIDA } from "./regras-ferimentos.js?v=20270101-armas1";
+import { DIFICULDADE_INFECCAO_MINIMA, DIFICULDADE_INFECCAO_MAXIMA } from "../base/regras-rolagem.js?v=20270101-armas1";
+import { somaModificadoresPara, modificadoresOcasionaisDoAlvo, horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-armas1";
+import { tratarFerida, testarInfeccaoFerida, isentarInfeccaoFerida } from "./regras-saude.js?v=20270101-armas1";
+import { registrarRolagem } from "../ficha/calendario.js?v=20270101-armas1";
 
 
 // Resume os efeitos médicos de UM item que se aplicam à ação de

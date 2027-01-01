@@ -1,14 +1,14 @@
 // CHUVA DE NEON — ataque-estados (recortado do antigo abas/inventario.js)
-import { estado } from "../base/estado.js?v=20270101-concentracao1";
-import { toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
-import { caminhoBase, pausarSync, retornarSync } from "../ficha/sincronizacao.js?v=20270101-concentracao1";
-import { pidDaFichaAberta } from "../combate/turnos-travas.js?v=20270101-concentracao1";
+import { estado } from "../base/estado.js?v=20270101-armas1";
+import { toast } from "../base/elementos-tela.js?v=20270101-armas1";
+import { caminhoBase, pausarSync, retornarSync } from "../ficha/sincronizacao.js?v=20270101-armas1";
+import { pidDaFichaAberta } from "../combate/turnos-travas.js?v=20270101-armas1";
 import { ref, get, update, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
-import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-concentracao1";
-import { colocarItensArremessadosNoCenario } from "../mestre/banco-cenarios.js?v=20270101-concentracao1";
-import { MANOBRAS_COMBATE } from "../dados/dados-manual.js?v=20270101-concentracao1";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-concentracao1";
+import { db } from "../base/firebase-config.js?v=20270101-armas1";
+import { criarAcaoPendente } from "../mestre/pedidos-mestre.js?v=20270101-armas1";
+import { colocarItensArremessadosNoCenario } from "../mestre/banco-cenarios.js?v=20270101-armas1";
+import { MANOBRAS_COMBATE } from "../dados/dados-manual.js?v=20270101-armas1";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-armas1";
 
 
 

@@ -1,15 +1,15 @@
 // CHUVA DE NEON — aba-inventario (recortado do antigo abas/inventario.js)
-import { estado } from "../base/estado.js?v=20270101-concentracao1";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-concentracao1";
-import { textoDetalhamento, modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-concentracao1";
-import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-concentracao1";
-import { moduloEstaAcoplado } from "./municao-acessorios.js?v=20270101-concentracao1";
+import { estado } from "../base/estado.js?v=20270101-armas1";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-armas1";
+import { textoDetalhamento, modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-armas1";
+import { caminhoBase } from "../ficha/sincronizacao.js?v=20270101-armas1";
+import { moduloEstaAcoplado } from "./municao-acessorios.js?v=20270101-armas1";
 import { ref, remove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { db } from "../base/firebase-config.js?v=20270101-concentracao1";
-import { listaCategorias, nomeCategoria, pesoTotalPorCategoria, calcularCargaAtual, listaSubcategorias, nomeSubcategoria, pesoComFilhos, carregadorEstaAnexado, acessorioEstaAnexado, maosDisponiveis } from "./regras-inventario.js?v=20270101-concentracao1";
-import { ehCarregador, ehAcessorioArma, itemOcupaMao } from "../dados/dados-manual.js?v=20270101-concentracao1";
-import { modificadoresQueAfetam } from "../ficha/regras-modificadores.js?v=20270101-concentracao1";
-import { itemPopupAbertoId, itemPopupFoiRenderizadoNesteCiclo, marcarPopupNaoRenderizado, fecharItemPopup, criarLiItem } from "./cartao-item.js?v=20270101-concentracao1";
+import { db } from "../base/firebase-config.js?v=20270101-armas1";
+import { listaCategorias, nomeCategoria, pesoTotalPorCategoria, calcularCargaAtual, listaSubcategorias, nomeSubcategoria, pesoComFilhos, carregadorEstaAnexado, acessorioEstaAnexado, maosDisponiveis } from "./regras-inventario.js?v=20270101-armas1";
+import { ehCarregador, ehAcessorioArma, itemOcupaMao } from "../dados/dados-manual.js?v=20270101-armas1";
+import { modificadoresQueAfetam } from "../ficha/regras-modificadores.js?v=20270101-armas1";
+import { itemPopupAbertoId, itemPopupFoiRenderizadoNesteCiclo, marcarPopupNaoRenderizado, fecharItemPopup, criarLiItem } from "./cartao-item.js?v=20270101-armas1";
 
 // abas/inventario.js
 // ---------------------------------------------------------------------
