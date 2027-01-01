@@ -1,13 +1,13 @@
 // CHUVA DE NEON — gerenciador-cenario (recortado do antigo abas/cenario.js)
-import { estado } from "../base/estado.js?v=20270101-p2k4";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k4";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k4";
-import { nomeDeFicha, criarSelectFichas } from "../base/componentes-lista.js?v=20270101-p2k4";
-import { abrirModalNovoItemParaCenario } from "../inventario/janela-base.js?v=20270101-p2k4";
-import { rotuloTag, rotuloTipoVeiculo } from "../dados/dados-manual.js?v=20270101-p2k4";
-import { ouvirNpcs } from "../mestre/banco-npcs.js?v=20270101-p2k4";
-import { criarCenario, renomearCenario, excluirCenario, adicionarParticipanteCenario, removerParticipanteCenario, adicionarItemCenario, removerItemCenario, adicionarDinheiroCenario, removerDinheiroCenario, liberarQuimicoCenario, removerQuimicoCenario, detonarExplosivoCenario, removerExplosivoCenario, editarVeiculoCenario, removerVeiculoCenario, removerVeiculoDoCenario, definirTrancaVeiculoJogador } from "../mestre/banco-cenarios.js?v=20270101-p2k4";
-import { montarSecaoPerseguicaoCenario, montarFormularioVeiculoCenario } from "./cenario-perseguicao.js?v=20270101-p2k4";
+import { estado } from "../base/estado.js?v=20270101-p2k5";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k5";
+import { nomeDeFicha, criarSelectFichas } from "../base/componentes-lista.js?v=20270101-p2k5";
+import { abrirModalNovoItemParaCenario } from "../inventario/janela-base.js?v=20270101-p2k5";
+import { rotuloTag, rotuloTipoVeiculo } from "../dados/dados-manual.js?v=20270101-p2k5";
+import { ouvirNpcs } from "../mestre/banco-npcs.js?v=20270101-p2k5";
+import { criarCenario, renomearCenario, excluirCenario, adicionarParticipanteCenario, removerParticipanteCenario, adicionarItemCenario, removerItemCenario, adicionarDinheiroCenario, removerDinheiroCenario, liberarQuimicoCenario, removerQuimicoCenario, detonarExplosivoCenario, removerExplosivoCenario, editarVeiculoCenario, removerVeiculoCenario, removerVeiculoDoCenario, definirTrancaVeiculoJogador } from "../mestre/banco-cenarios.js?v=20270101-p2k5";
+import { montarSecaoPerseguicaoCenario, montarFormularioVeiculoCenario } from "./cenario-perseguicao.js?v=20270101-p2k5";
 
 
 // =====================================================================

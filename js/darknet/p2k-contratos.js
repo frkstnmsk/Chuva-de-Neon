@@ -2,10 +2,10 @@
 // Rolagem com sucesso gera um contrato (nível 1 a 5) que fica na fila do
 // Mestre. Quando ele confirma, a pontuação (= nível) e o pagamento (se
 // houver) caem direto na ficha.
-import { db } from "../base/firebase-config.js?v=20270101-p2k4";
+import { db } from "../base/firebase-config.js?v=20270101-p2k5";
 import { ref, get, set, update, push, serverTimestamp, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa, obterMesaIdAtual } from "../base/mesa.js?v=20270101-p2k4";
-import { todosOsSaldos, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, subtipoSaldoDoId, arredondarMoeda } from "../dados/dados-saldos.js?v=20270101-p2k4";
+import { caminhoMesa, obterMesaIdAtual } from "../base/mesa.js?v=20270101-p2k5";
+import { todosOsSaldos, ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem, subtipoSaldoDoId, arredondarMoeda } from "../dados/dados-saldos.js?v=20270101-p2k5";
 
 export const DIFICULDADE_P2K = 15;
 
@@ -20,11 +20,11 @@ export const CONTRATOS_P2K = {
 
 // A rolagem só decide SE aparece trabalho (sucesso contra a dificuldade 15).
 // O nível é sorteado, com chances iguais, entre os que o jogador aceita; com
-// um só, é ele. Nível 4 (profissional) só entra pra perfil verificado (manual).
+// um só, é ele. Níveis 4 e 5 só entram pra perfil verificado pela administração.
 // Devolve 0 quando não há nenhum nível possível.
 export function sortearNivelContrato(credencial = {}) {
     const recusados = credencial.niveisRecusados || [];
-    const niveis = [1, 2, 3, 4, 5].filter(n => !recusados.includes(n) && (n !== 4 || credencial.verificado));
+    const niveis = [1, 2, 3, 4, 5].filter(n => !recusados.includes(n) && (n < 4 || credencial.verificado));
     return niveis.length ? niveis[Math.floor(Math.random() * niveis.length)] : 0;
 }
 
@@ -133,13 +133,13 @@ export async function confirmarContratoP2K(acao, extras = {}) {
 
     const base = `fichas/${fichaId}`;
     const pontos = CONTRATOS_P2K[nivel].pontos ?? Math.floor(Number(extras.pontos));
-    if (!(pontos >= 0) || extras.pontos === "") throw new Error("Informe a pontuação desse serviço.");
+    if (!(pontos >= 0) || (CONTRATOS_P2K[nivel].pontos === null && extras.pontos === "")) throw new Error("Informe a pontuação desse serviço.");
     const perfil = (await get(ref(db, caminhoMesa(`p2kPerfis/${fichaId}/${credencial.id}`)))).val();
     const migrado = (await get(ref(db, caminhoMesa("p2kPerfis/_migrado")))).exists();
     const antes = Number(perfil ? perfil.pontos : (!migrado && credencial.pontuacao)) || 0;
     const verificado = perfil ? perfil.verificado === true : (!migrado && credencial.verificado === true);
-    if (nivel === 4 && !verificado) throw new Error("Nível 4 exige perfil verificado. Verifique o perfil ou recuse o pedido.");
-    if (extras.valorSemSaldo) throw new Error("Você mudou o valor: escolha o saldo que vai receber.");
+    if (nivel >= 4 && !verificado) throw new Error(`Nível ${nivel} exige perfil verificado. Verifique o perfil ou recuse o pedido.`);
+    if (extras.faltaDestino) throw new Error("Escolha a forma de pagamento e a carteira que vai receber.");
     let pago = "sem pagamento agora";
     const gravacoes = {
         [`p2kPerfis/${fichaId}/${credencial.id}/pontos`]: antes + pontos,
@@ -151,7 +151,7 @@ export async function confirmarContratoP2K(acao, extras = {}) {
     if (saldoId) {
         const valor = arredondarMoeda(extras.valor);
         if (!(valor > 0)) throw new Error("Informe o valor do pagamento.");
-        const saldo = todosOsSaldos(ficha).find(s => s.id === saldoId);
+        const saldo = saldosDaFicha(ficha).find(s => s.id === saldoId);
         if (!saldo) throw new Error("Esse saldo não existe mais na ficha. Escolha outro.");
         const caminho = ehIdSaldoDeItem(saldoId)
             ? `${base}/inventario/${idItemDoSaldo(saldoId)}/${campoSaldoDoItem(saldoId)}`
@@ -164,56 +164,68 @@ export async function confirmarContratoP2K(acao, extras = {}) {
     await registrarLogP2K(fichaId, `P2K${credencial.nome ? ` (${credencial.nome})` : ""}: contrato nível ${nivel} — ${CONTRATOS_P2K[nivel].nome} CONCLUÍDO (rolagem ${payload.resultado}). Pontuação ${antes} → ${antes + pontos}; ${pago}.`);
 }
 
-// Miolo do cartão do Mestre: contrato, pagamento, saldo de destino e valor.
-// Devolve ler() com o que foi escolhido.
+// Carteira antiga só tinha saldoValor: conta como notas (mesma regra de
+// normalizacao-inventario.js), pra um pagamento não apagar o que já havia.
+function saldosDaFicha(ficha) {
+    const inventario = Object.fromEntries(Object.entries(ficha.inventario || {}).map(([id, it]) =>
+        [id, it.tag === "eletronico" ? { ...it, saldoNotas: it.saldoNotas ?? it.saldoValor ?? 0 } : it]));
+    return todosOsSaldos({ ...ficha, inventario });
+}
+
+const FORMAS_PAGAMENTO = {
+    moedas: "Moedas (carteira digital)",
+    notas: "Notas (carteira digital)",
+    cn: "CN$ (coroas)"
+};
+
+// Miolo do cartão do Mestre: contrato, forma de pagamento, carteira (ou
+// saldo) de destino e valor. Devolve ler() com o que foi escolhido.
 export function montarCamposContratoP2K(card, acao, ficha) {
     const nivel = Number(acao.payload?.nivel);
     const contrato = CONTRATOS_P2K[nivel];
     if (!contrato) return { ler: () => ({}) };
 
-    const info = document.createElement("div");
-    info.className = "hint";
-    info.textContent = `Contrato nível ${nivel} — ${contrato.nome} · ${textoPontos(nivel)} · pagamento do manual: ${textoPagamento(nivel)}`;
+    const criar = (tag, props = {}) => {
+        const el = Object.assign(document.createElement(tag), props);
+        if (tag !== "div") el.style.width = "100%";
+        return el;
+    };
+    const info = criar("div", { className: "hint", textContent: `Contrato nível ${nivel} — ${contrato.nome} · ${textoPontos(nivel)} · pagamento do manual: ${textoPagamento(nivel)}` });
 
-    const select = document.createElement("select");
-    select.style.width = "100%";
-    select.add(new Option("Sem pagamento agora (só pontuação)", ""));
-    const saldos = ficha ? todosOsSaldos(ficha) : [];
-    [["Dinheiro virtual", true], ["CN$", false]].forEach(([titulo, virtual]) => {
-        const doGrupo = saldos.filter(s => s.virtual === virtual);
-        if (!doGrupo.length) return;
-        const grupo = document.createElement("optgroup");
-        grupo.label = titulo;
-        doGrupo.forEach(s => grupo.appendChild(new Option(`${s.nome} (${s.valor})`, s.id)));
-        select.appendChild(grupo);
+    const forma = criar("select");
+    forma.add(new Option("Sem pagamento agora (só pontuação)", ""));
+    for (const [id, nome] of Object.entries(FORMAS_PAGAMENTO)) forma.add(new Option(`Pagar em ${nome}`, id));
+
+    const destino = criar("select", { hidden: true });
+    const aviso = criar("div", { className: "hint", hidden: true });
+    const valor = criar("input", { type: "number", min: "0", step: "0.1", placeholder: "Valor a pagar", hidden: true });
+    const pontos = criar("input", { type: "number", min: "0", step: "1", placeholder: "Pontuação desse serviço", hidden: contrato.pontos !== null });
+
+    const saldos = ficha ? saldosDaFicha(ficha) : [];
+
+    forma.addEventListener("change", () => {
+        const escolhida = forma.value;
+        const opcoes = saldos.filter(s => escolhida === "cn" ? !s.virtual : subtipoSaldoDoId(s.id) === escolhida);
+        destino.length = 0;
+        if (opcoes.length !== 1) destino.add(new Option(escolhida === "cn" ? "-- em qual saldo? --" : "-- em qual carteira digital? --", ""));
+        opcoes.forEach(s => destino.add(new Option(`${s.nome} (${s.valor})`, s.id)));
+        destino.hidden = !escolhida || !opcoes.length;
+        valor.hidden = destino.hidden;
+        aviso.hidden = !escolhida || opcoes.length > 0;
+        aviso.textContent = escolhida === "cn"
+            ? "Esse personagem não tem nenhum saldo em CN$."
+            : "Esse personagem não tem carteira digital. No inventário, edite um item Eletrônico dele e marque como carteira digital.";
+        // Só sugere o valor do manual na mesma moeda; não há conversão definida.
+        valor.value = escolhida === contrato.unidade ? contrato.pagamento : "";
     });
 
-    const valor = document.createElement("input");
-    valor.type = "number";
-    valor.min = "0";
-    valor.step = "0.1";
-    valor.placeholder = "Valor a pagar";
-    valor.style.width = "100%";
-    valor.value = contrato.pagamento;
-
-    const pontos = document.createElement("input");
-    pontos.type = "number";
-    pontos.min = "0";
-    pontos.step = "1";
-    pontos.placeholder = "Pontuação desse serviço";
-    pontos.style.width = "100%";
-    pontos.hidden = contrato.pontos !== null;
-
-    let valorEditado = false;
-    valor.addEventListener("input", () => { valorEditado = true; });
-
-    // Só preenche sozinho quando o saldo é da mesma moeda do manual; pra
-    // CN$ (ou notas x moedas) não há conversão definida: o Mestre digita.
-    select.addEventListener("change", () => {
-        if (valorEditado || !select.value) return;
-        valor.value = subtipoSaldoDoId(select.value) === contrato.unidade ? contrato.pagamento : "";
-    });
-
-    card.append(info, select, valor, pontos);
-    return { ler: () => ({ pontos: pontos.value, ...(select.value ? { saldoDestinoId: select.value, valor: Number(valor.value) } : { valorSemSaldo: valorEditado }) }) };
+    card.append(info, forma, destino, aviso, valor, pontos);
+    return {
+        ler: () => ({
+            pontos: pontos.value,
+            ...(!forma.value ? {} : destino.value
+                ? { saldoDestinoId: destino.value, valor: Number(valor.value) }
+                : { faltaDestino: true })
+        })
+    };
 }

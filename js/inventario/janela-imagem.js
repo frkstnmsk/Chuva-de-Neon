@@ -1,7 +1,7 @@
 // CHUVA DE NEON — janela-imagem (recortado do antigo ficha.js)
-import { estado } from "../base/estado.js?v=20270101-p2k4";
-import { listaSubcategorias } from "./regras-inventario.js?v=20270101-p2k4";
-import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k4";
+import { estado } from "../base/estado.js?v=20270101-p2k5";
+import { listaSubcategorias } from "./regras-inventario.js?v=20270101-p2k5";
+import { el, toast } from "../base/elementos-tela.js?v=20270101-p2k5";
 
 
 // ---------------------------------------------------------------------

@@ -28,24 +28,24 @@
 // fizer sentido.
 // ---------------------------------------------------------------------
 
-import { estado } from "../base/estado.js?v=20270101-p2k4";
-import { el } from "../base/elementos-tela.js?v=20270101-p2k4";
-import { escapeHtml, modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k4";
-import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k4";
-import { cenarioAtualDoPersonagem } from "../saude/implantes-cirurgia.js?v=20270101-p2k4";
-import { iniciarUsoItem } from "../inventario/usar-item.js?v=20270101-p2k4";
-import { aplicarDanoManualVeiculo, solicitarManutencaoVeiculo, alternarTrancaVeiculo, motivoMecanicoVeiculoIndisponivel } from "./veiculo-cenario.js?v=20270101-p2k4";
-import { limparBonusTemporariosVeiculo, abrirModalMecanicoVeiculo, abrirModalManobraVeiculo } from "./veiculo-mecanico-manobras.js?v=20270101-p2k4";
-import { resetarUsosAcessoriosVeiculo, alternarVeiculoNoCenario, abrirModalInstalarAcessorioVeiculo, removerAcessorioVeiculo, testarAcessorioVeiculo, usarAcessorioVeiculo, abrirModalInstalarArmaVeiculo, removerArmaDoVeiculo } from "./veiculo-acessorios.js?v=20270101-p2k4";
-import { calcularModificadoresVeiculo, slotsAcessoriosUsados, valorManutencaoVeiculo } from "./regras-veiculos.js?v=20270101-p2k4";
-import { custoReparoVeiculo, custoUpgradeVeiculo, itensArmaInstaladosEmVeiculo, veiculoTemChaveDisponivel } from "./regras-veiculos-uso.js?v=20270101-p2k4";
-import { modificadoresQueAfetam } from "../ficha/regras-modificadores.js?v=20270101-p2k4";
+import { estado } from "../base/estado.js?v=20270101-p2k5";
+import { el } from "../base/elementos-tela.js?v=20270101-p2k5";
+import { escapeHtml, modificadoresAtuais } from "../ficha/tela-geral.js?v=20270101-p2k5";
+import { abrirModalEdicao } from "../inventario/janela-base.js?v=20270101-p2k5";
+import { cenarioAtualDoPersonagem } from "../saude/implantes-cirurgia.js?v=20270101-p2k5";
+import { iniciarUsoItem } from "../inventario/usar-item.js?v=20270101-p2k5";
+import { aplicarDanoManualVeiculo, solicitarManutencaoVeiculo, alternarTrancaVeiculo, motivoMecanicoVeiculoIndisponivel } from "./veiculo-cenario.js?v=20270101-p2k5";
+import { limparBonusTemporariosVeiculo, abrirModalMecanicoVeiculo, abrirModalManobraVeiculo } from "./veiculo-mecanico-manobras.js?v=20270101-p2k5";
+import { resetarUsosAcessoriosVeiculo, alternarVeiculoNoCenario, abrirModalInstalarAcessorioVeiculo, removerAcessorioVeiculo, testarAcessorioVeiculo, usarAcessorioVeiculo, abrirModalInstalarArmaVeiculo, removerArmaDoVeiculo } from "./veiculo-acessorios.js?v=20270101-p2k5";
+import { calcularModificadoresVeiculo, slotsAcessoriosUsados, valorManutencaoVeiculo } from "./regras-veiculos.js?v=20270101-p2k5";
+import { custoReparoVeiculo, custoUpgradeVeiculo, itensArmaInstaladosEmVeiculo, veiculoTemChaveDisponivel } from "./regras-veiculos-uso.js?v=20270101-p2k5";
+import { modificadoresQueAfetam } from "../ficha/regras-modificadores.js?v=20270101-p2k5";
 import {
     ATRIBUTOS_VEICULO, rotuloAtributoVeiculo, rotuloTipoVeiculo, buscarAcessorioVeiculo,
     periciaUsoComoArray, periodicidadeManutencaoVeiculo, todosOsSaldos
-} from "../dados/dados-manual.js?v=20270101-p2k4";
-import { itemPodeUsar } from "../inventario/regras-inventario.js?v=20270101-p2k4";
-import { ouvirFatorPrecoMateriaisVeiculo, definirFatorPrecoMateriaisVeiculo } from "../mestre/mestre-config.js?v=20270101-p2k4";
+} from "../dados/dados-manual.js?v=20270101-p2k5";
+import { itemPodeUsar } from "../inventario/regras-inventario.js?v=20270101-p2k5";
+import { ouvirFatorPrecoMateriaisVeiculo, definirFatorPrecoMateriaisVeiculo } from "../mestre/mestre-config.js?v=20270101-p2k5";
 
 // ---------------------------------------------------------------------
 // VEÍCULOS (manual pg. 36-43) — Fase 4 do plano (ver plano-veiculos.txt):

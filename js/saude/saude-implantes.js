@@ -1,13 +1,13 @@
 // CHUVA DE NEON — saude-implantes (recortado do antigo abas/saude.js)
-import { estado } from "../base/estado.js?v=20270101-p2k4";
-import { el } from "../base/elementos-tela.js?v=20270101-p2k4";
-import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k4";
-import { testarAdaptacaoImplante, mestreInstalarImplanteSemTeste, aplicarDanoUsoImplanteGodmode } from "./feridas-tratamento.js?v=20270101-p2k4";
-import { resumoModificadores } from "./drogas-medicamentos.js?v=20270101-p2k4";
-import { implantesContagemELimite } from "./implantes-cirurgia.js?v=20270101-p2k4";
-import { rotuloAlvo } from "../ficha/regras-atributos.js?v=20270101-p2k4";
-import { chipEstaAtivo, tomadaSlotsOcupados } from "../ficha/regras-modificadores.js?v=20270101-p2k4";
-import { subtipoContaComoImplante, slotsTomada, efeitoChip, rotuloSubtipoImplante, localMiraPorKey } from "../dados/dados-manual.js?v=20270101-p2k4";
+import { estado } from "../base/estado.js?v=20270101-p2k5";
+import { el } from "../base/elementos-tela.js?v=20270101-p2k5";
+import { escapeHtml } from "../ficha/tela-geral.js?v=20270101-p2k5";
+import { testarAdaptacaoImplante, mestreInstalarImplanteSemTeste, aplicarDanoUsoImplanteGodmode } from "./feridas-tratamento.js?v=20270101-p2k5";
+import { resumoModificadores } from "./drogas-medicamentos.js?v=20270101-p2k5";
+import { implantesContagemELimite } from "./implantes-cirurgia.js?v=20270101-p2k5";
+import { rotuloAlvo } from "../ficha/regras-atributos.js?v=20270101-p2k5";
+import { chipEstaAtivo, tomadaSlotsOcupados } from "../ficha/regras-modificadores.js?v=20270101-p2k5";
+import { subtipoContaComoImplante, slotsTomada, efeitoChip, rotuloSubtipoImplante, localMiraPorKey } from "../dados/dados-manual.js?v=20270101-p2k5";
 
 
 // =====================================================================

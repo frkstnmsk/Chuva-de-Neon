@@ -1,14 +1,14 @@
 // CHUVA DE NEON — passar-dia (recortado do antigo mestre.js)
-import { db } from "../base/firebase-config.js?v=20270101-p2k4";
+import { db } from "../base/firebase-config.js?v=20270101-p2k5";
 import { ref, set, get, update, remove, onValue } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
-import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k4";
-import { calcularPvMaximo } from "../ficha/regras-atributos.js?v=20270101-p2k4";
-import { avancarRecuperacaoPV } from "../saude/regras-estado.js?v=20270101-p2k4";
-import { horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-p2k4";
-import { passarUmDia, avancarNDias, dispararAvisoCustoVida } from "../ficha/calendario.js?v=20270101-p2k4";
-import { avancarDiasTreinamento } from "../pericias/regras-treinamento.js?v=20270101-p2k4";
-import { ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem } from "../dados/dados-manual.js?v=20270101-p2k4";
-import { custoSemanalPadraoDeVida } from "./mestre-config.js?v=20270101-p2k4";
+import { caminhoMesa } from "../base/mesa.js?v=20270101-p2k5";
+import { calcularPvMaximo } from "../ficha/regras-atributos.js?v=20270101-p2k5";
+import { avancarRecuperacaoPV } from "../saude/regras-estado.js?v=20270101-p2k5";
+import { horasTotaisCalendario } from "../ficha/regras-modificadores.js?v=20270101-p2k5";
+import { passarUmDia, avancarNDias, dispararAvisoCustoVida } from "../ficha/calendario.js?v=20270101-p2k5";
+import { avancarDiasTreinamento } from "../pericias/regras-treinamento.js?v=20270101-p2k5";
+import { ehIdSaldoDeItem, idItemDoSaldo, campoSaldoDoItem } from "../dados/dados-manual.js?v=20270101-p2k5";
+import { custoSemanalPadraoDeVida } from "./mestre-config.js?v=20270101-p2k5";
 
 
 // Recuperação de PVs (manual) — usado tanto por "Passar o dia" (1 dia)
